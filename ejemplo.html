@@ -5746,6 +5746,9 @@
   .eg-pin {
     border-color: var(--accent) !important;
   }
+  .card-ui {
+    padding-bottom: 92px !important;
+  }
   /* Barra Selectora de las 5 Paletas */
   #paletteSwitcher {
     position: fixed;
@@ -5761,24 +5764,25 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 8px;
-    gap: 4px;
+    padding: 0 5px;
+    gap: 3px;
     box-sizing: border-box;
   }
   .pal-btn {
     flex: 1;
+    min-width: 0;
     border: 1px solid #E2E8F0;
     background: #F8FAFC;
     color: #334155;
-    font-size: 10.5px;
+    font-size: 9.5px;
     font-weight: 800;
-    padding: 5px 4px;
+    padding: 5px 2px;
     border-radius: 999px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
     transition: all 0.15s ease;
   }
@@ -5789,8 +5793,8 @@
     box-shadow: 0 2px 8px var(--accent-shadow);
   }
   .pal-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     display: inline-block;
     flex-shrink: 0;
