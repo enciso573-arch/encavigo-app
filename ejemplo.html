@@ -5819,6 +5819,252 @@
   .pal-btn.active .pal-dot {
     background: #FFFFFF !important;
   }
+
+  /* ====== CAJÓN DE WI-FI ANIMADO (ESTILO APPLE AIRPODS / RADAR EN VIVO) ====== */
+  #wifiModal {
+    position: fixed;
+    top: 42px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+  #wifiModal.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .wifi-drawer-card {
+    width: 100%;
+    max-width: 385px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 30px;
+    padding: 14px 22px 24px 22px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(48px) scale(0.95);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-bottom: 8px;
+  }
+  #wifiModal.open .wifi-drawer-card {
+    transform: translateY(0) scale(1);
+  }
+  .wifi-handle {
+    width: 42px;
+    height: 5px;
+    border-radius: 999px;
+    background: #CBD5E1;
+    margin: 0 auto 16px auto;
+  }
+  /* Radar Wi-Fi con ondas expansivas animadas */
+  .wifi-radar-wrap {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    margin: 4px auto 16px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .wifi-ring {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    opacity: 0;
+    animation: wifiPulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+  .wifi-ring.r2 {
+    animation-delay: 0.85s;
+  }
+  .wifi-ring.r3 {
+    animation-delay: 1.7s;
+  }
+  @keyframes wifiPulseRing {
+    0% {
+      transform: scale(0.65);
+      opacity: 0.75;
+    }
+    100% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+  }
+  .wifi-core-icon {
+    position: relative;
+    z-index: 2;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px var(--accent-shadow);
+    animation: wifiCoreFloat 2.4s ease-in-out infinite;
+  }
+  @keyframes wifiCoreFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  /* Arcos del ícono Wi-Fi que se iluminan en secuencia */
+  .wifi-arc-1 { animation: wifiArcGlow 1.8s infinite 0.1s; }
+  .wifi-arc-2 { animation: wifiArcGlow 1.8s infinite 0.35s; }
+  .wifi-arc-3 { animation: wifiArcGlow 1.8s infinite 0.6s; }
+  @keyframes wifiArcGlow {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  .wifi-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .wifi-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent);
+    animation: wifiDotBlink 1.5s infinite;
+  }
+  @keyframes wifiDotBlink {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 var(--accent-shadow); }
+    70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+  }
+  /* Barras de intensidad de señal animadas */
+  .signal-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 13px;
+    margin-left: 4px;
+  }
+  .signal-bars span {
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: barBounce 1.4s ease-in-out infinite;
+  }
+  .signal-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
+  .signal-bars span:nth-child(2) { height: 8px; animation-delay: 0.15s; }
+  .signal-bars span:nth-child(3) { height: 11px; animation-delay: 0.3s; }
+  .signal-bars span:nth-child(4) { height: 13px; animation-delay: 0.45s; }
+  @keyframes barBounce {
+    0%, 100% { opacity: 1; transform: scaleY(1); }
+    50% { opacity: 0.55; transform: scaleY(0.78); }
+  }
+  .wifi-cred-box {
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    text-align: left;
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+  .wifi-cred-box.copied {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .wifi-pass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1px dashed var(--accent);
+    color: var(--accent);
+    padding: 4px 11px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 900;
+    font-family: monospace;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .wifi-pass-pill:active {
+    transform: scale(0.95);
+  }
+  .wifi-copy-btn {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    padding: 15px 24px;
+    border-radius: 999px;
+    font-size: 15.5px;
+    font-weight: 800;
+    width: 100%;
+    margin-bottom: 8px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px var(--accent-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.18s ease, background 0.25s ease;
+  }
+  .wifi-copy-btn:active {
+    transform: scale(0.97);
+  }
+  .wifi-copy-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    transform: skewX(-20deg);
+    animation: btnShine 3.2s infinite;
+  }
+  @keyframes btnShine {
+    0% { left: -120%; }
+    45%, 100% { left: 160%; }
+  }
+  /* Animación del ícono Wi-Fi en el header superior */
+  .wifi-header-btn {
+    position: relative;
+  }
+  .wifi-header-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px #FFFFFF;
+    animation: wifiDotBlink 1.8s infinite;
+  }
 </style>
 
 </head>
@@ -5890,10 +6136,11 @@
         </div>
 
         <div class="header-right">
-            <button onclick="abrirModalWifi()" aria-label="Conectar Wi-Fi" class="header-icon-btn" title="Wi-Fi a bordo" type="button">
+            <button id="busWifiQuickBtn" onclick="abrirModalWifi()" aria-label="Conectar Wi-Fi" class="header-icon-btn wifi-header-btn" title="Wi-Fi a bordo" type="button">
+                <span class="wifi-header-dot"></span>
                 <svg viewBox="0 0 24 24"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 12.8 9.5 12 12 12s4.7.8 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.8 7.6 16.1 6 12 6S4.2 7.6 1.5 10.1z"/></svg>
             </button>
-            <button onclick="openMap()" aria-label="Ver ruta en mapa" class="header-icon-btn" title="Ver ruta en vivo" type="button">
+            <button id="busMapToggleBtn" onclick="openMap()" aria-label="Ver ruta en mapa" class="header-icon-btn" title="Ver ruta en vivo" type="button">
                 <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
             </button>
         </div>
@@ -5944,29 +6191,60 @@
     </div>
 </div>
 
-<!-- MODAL DE WI-FI A BORDO -->
-<div id="wifiModal" style="position:fixed;top:42px;left:0;right:0;bottom:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
-    <div style="width:100%;max-width:340px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:24px;padding:26px 22px;box-shadow:0 20px 40px rgba(15,23,42,0.18);">
-        <div style="width:52px;height:52px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 14px auto;">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 12.8 9.5 12 12 12s4.7.8 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.8 7.6 16.1 6 12 6S4.2 7.6 1.5 10.1z"/></svg>
+<!-- CAJÓN ANIMADO DE WI-FI A BORDO -->
+<div id="wifiModal" onclick="if(event.target.id==='wifiModal') cerrarModalWifi()">
+    <div class="wifi-drawer-card">
+        <div class="wifi-handle"></div>
+
+        <!-- Radar animado con ondas expansivas -->
+        <div class="wifi-radar-wrap">
+            <div class="wifi-ring r1"></div>
+            <div class="wifi-ring r2"></div>
+            <div class="wifi-ring r3"></div>
+            <div class="wifi-core-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="19" r="2"/>
+                    <path class="wifi-arc-1" d="M7.1 15.7l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7z"/>
+                    <path class="wifi-arc-2" d="M4.3 12.9l1.4 1.4C7.3 12.8 9.5 12 12 12s4.7.8 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/>
+                    <path class="wifi-arc-3" d="M1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.8 7.6 16.1 6 12 6S4.2 7.6 1.5 10.1z"/>
+                </svg>
+            </div>
         </div>
 
-        <h2 style="color:#0F172A;font-size:20px;font-weight:900;margin:0 0 4px 0;">Wi-Fi a Bordo</h2>
-        <p style="color:#64748B;font-size:13px;margin:0 0 18px 0;">Copia la clave y conéctate a la red de tu unidad</p>
+        <div class="wifi-status-pill">
+            <span class="wifi-live-dot"></span>
+            Señal Activa &middot; Unidad #04
+            <span class="signal-bars"><span></span><span></span><span></span><span></span></span>
+        </div>
 
-        <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:16px;margin-bottom:20px;text-align:left;">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #E2E8F0;margin-bottom:10px;">
-                <span style="color:#64748B;font-size:12px;font-weight:600;">Red Wi-Fi</span>
-                <span style="color:#0F172A;font-size:14px;font-weight:800;">Red-Unidad-04</span>
+        <h2 style="color:#0F172A;font-size:21px;font-weight:900;margin:0 0 4px 0;letter-spacing:-0.3px;">Wi-Fi de Alta Velocidad</h2>
+        <p style="color:#64748B;font-size:13px;margin:0 0 18px 0;">Toca el botón para copiar la clave y conectarte en 1 paso</p>
+
+        <div id="wifiCredBox" class="wifi-cred-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #E2E8F0;margin-bottom:12px;">
+                <div>
+                    <div style="color:#64748B;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Red del Autobús</div>
+                    <div style="color:#0F172A;font-size:15px;font-weight:900;margin-top:2px;">Red-Unidad-04</div>
+                </div>
+                <span style="background:#FFFFFF;border:1px solid #E2E8F0;color:#0F172A;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">5 GHz &middot; Rápida</span>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="color:#64748B;font-size:12px;font-weight:600;">Contraseña</span>
-                <span id="claveWifiTexto" style="color:var(--accent);font-size:16px;font-weight:900;font-family:monospace;letter-spacing:1px;">viaje2026</span>
+                <div>
+                    <div style="color:#64748B;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Contraseña</div>
+                    <div style="color:#64748B;font-size:11.5px;margin-top:2px;">Toca para copiar</div>
+                </div>
+                <div class="wifi-pass-pill" onclick="copiarClaveWifi()" title="Copiar contraseña">
+                    <span id="claveWifiTexto">viaje2026</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </div>
             </div>
         </div>
 
-        <button id="btnCopiarWifi" onclick="copiarClaveWifi()" style="background:var(--accent);color:#FFFFFF;border:none;padding:14px 24px;border-radius:999px;font-size:15px;font-weight:800;width:100%;margin-bottom:8px;cursor:pointer;box-shadow:0 6px 16px var(--accent-shadow);">Copiar contraseña</button>
-        <button onclick="document.getElementById('wifiModal').style.display='none'" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:700;width:100%;cursor:pointer;">Cerrar</button>
+        <button id="btnCopiarWifi" class="wifi-copy-btn" onclick="copiarClaveWifi()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span id="btnCopiarWifiLabel">Copiar contraseña y conectar</span>
+        </button>
+        <button id="busWifiCloseBtn" onclick="cerrarModalWifi()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:700;width:100%;cursor:pointer;">Listo, cerrar</button>
     </div>
 </div>
 
@@ -6039,15 +6317,25 @@
     }
 
     function abrirModalWifi() {
-        document.getElementById('wifiModal').style.display = 'flex';
+        document.getElementById('wifiModal').classList.add('open');
+    }
+
+    function cerrarModalWifi() {
+        document.getElementById('wifiModal').classList.remove('open');
     }
 
     function copiarClaveWifi() {
-        const btn = document.getElementById('btnCopiarWifi');
+        const label = document.getElementById('btnCopiarWifiLabel');
+        const box = document.getElementById('wifiCredBox');
         if (navigator.clipboard) {
             navigator.clipboard.writeText('viaje2026').catch(() => {});
         }
-        btn.textContent = '✓ Contraseña copiada';
+        if (label) label.textContent = '✓ ¡Clave copiada! Abre tu Wi-Fi';
+        if (box) box.classList.add('copied');
+        setTimeout(() => {
+            if (label) label.textContent = 'Copiar contraseña y conectar';
+            if (box) box.classList.remove('copied');
+        }, 3200);
     }
 
     const TARJETAS_EJEMPLO = [
