@@ -5662,9 +5662,9 @@
 
     <h1 style="color: white; font-size: 22px; margin-bottom: 12px;">¡Bienvenido a bordo!</h1>
 
-    <p style="color: #94A3B8; font-size: 15px; line-height: 1.55; max-width: 320px; margin-bottom: 34px;">
-        Conéctate al Wi-Fi Starlink de tu autobús, consulta el itinerario, el mapa con la ruta en vivo y cuánto tiempo falta para llegar.<br><br>
-        <strong>Además, disfruta cupones exclusivos de www.encavigo.com/negocios durante tu viaje.</strong>
+    <p style="color: #94A3B8; font-size: 15px; line-height: 1.55; max-width: 325px; margin-bottom: 34px;">
+        Conéctate al Wi-Fi Starlink de tu autobús, consulta el itinerario del viaje, el mapa con la ruta en vivo y cuánto tiempo falta para llegar.<br><br>
+        <strong>Además, obtén cupones exclusivos de www.encavigo.com/negocios para usar al regresar a Puerto Vallarta y Bahía de Banderas.</strong>
     </p>
 
     <button onclick="cerrarSplash()" style="background: #F97316; color: white; border: none; padding: 15px 32px; border-radius: 30px; font-size: 17px; font-weight: bold; box-shadow: 0 4px 15px rgba(249,115,22,0.4); cursor: pointer;">
@@ -5726,7 +5726,7 @@
         <div style="display: flex; align-items: center; justify-content: space-between;">
             <div>
                 <div style="font-weight: 900; font-size: 16px; color: #FFFFFF;">Ruta del Viaje en Vivo</div>
-                <div style="font-size: 12px; color: #94A3B8;">Puerto Vallarta &#10132; Guadalajara &middot; Unidad #04</div>
+                <div style="font-size: 12px; color: #94A3B8;">Regreso a Puerto Vallarta y Bahía &middot; Unidad #04</div>
             </div>
             <button class="map-close" onclick="closeMap()">&times;</button>
         </div>
@@ -5741,8 +5741,8 @@
                 <div id="mapCountdown" style="font-size: 14px; font-weight: 900; color: #F97316; font-family: monospace;">01h 40m 19s</div>
             </div>
             <div>
-                <div style="font-size: 10px; color: #94A3B8; text-transform: uppercase; font-weight: 700;">Próx. Parada</div>
-                <div style="font-size: 13px; font-weight: 800; color: #10B981;">25 min</div>
+                <div style="font-size: 10px; color: #94A3B8; text-transform: uppercase; font-weight: 700;">Trayecto</div>
+                <div style="font-size: 13px; font-weight: 800; color: #10B981;">Directo</div>
             </div>
         </div>
     </div>
@@ -5763,13 +5763,13 @@
             <div id="claveWifiTexto" style="color:#F97316;font-size:24px;font-weight:900;font-family:monospace;letter-spacing:2px;">VIAJEVIP2026</div>
         </div>
 
-        <!-- Itinerario resumido del viaje -->
+        <!-- Itinerario resumido del viaje (Directo ida y regreso) -->
         <div style="text-align:left;background:#0A1121;border-radius:14px;padding:14px;margin-bottom:18px;font-size:12.5px;color:#CBD5E1;line-height:1.6;">
-            <div style="font-weight:800;color:#FFFFFF;margin-bottom:6px;font-size:13px;">Itinerario del Viaje:</div>
-            <div>&bull; <strong>08:00 hrs</strong> &mdash; Salida Puerto Vallarta</div>
-            <div>&bull; <strong>10:30 hrs</strong> &mdash; Parada Comida (Fonda Doña Rosa)</div>
-            <div>&bull; <strong>12:10 hrs</strong> &mdash; Llegada estimada al destino</div>
-            <div style="margin-top:6px;color:#FBBF24;font-weight:700;">Tiempo restante: <span id="modalCountdown">01h 40m 19s</span></div>
+            <div style="font-weight:800;color:#FFFFFF;margin-bottom:6px;font-size:13px;">Información e Itinerario del Viaje:</div>
+            <div>&bull; <strong>Salida de grupo:</strong> 08:00 hrs (Trayecto directo)</div>
+            <div>&bull; <strong>Regreso a Vallarta / Bahía:</strong>Llegada estimada 18:30 hrs</div>
+            <div>&bull; <strong>Beneficio:</strong> Cupones activos al volver a la ciudad</div>
+            <div style="margin-top:6px;color:#FBBF24;font-weight:700;">Tiempo restante de ruta: <span id="modalCountdown">01h 40m 19s</span></div>
         </div>
 
         <button id="btnCopiarWifi" onclick="copiarClaveWifi()" style="background:#F97316;color:white;border:none;padding:15px 28px;border-radius:30px;font-size:16px;font-weight:bold;width:100%;margin-bottom:10px;cursor:pointer;">Copiar contraseña Wi-Fi</button>
@@ -5779,23 +5779,23 @@
 
 <!-- CODIGO MODAL (Mismo diseño nativo de encavigo.com) -->
 <div id="codigoModal" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.92);z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;">
-    <p style="color:#94A3B8;font-size:14px;margin-bottom:5px;">Tu cup&oacute;n para</p>
+    <p style="color:#94A3B8;font-size:14px;margin-bottom:5px;">Tu cup&oacute;n para usar en Vallarta / Bah&iacute;a</p>
     <h2 id="codigoNegocio" style="color:white;font-size:22px;margin:0 0 25px 0;"></h2>
     <div style="background:#1F2937;border:2px solid #F97316;border-radius:16px;padding:25px 40px;margin-bottom:10px;">
         <p style="color:#94A3B8;font-size:12px;margin:0 0 8px 0;letter-spacing:2px;">TU C&Oacute;DIGO</p>
         <div id="codigoTexto" style="color:#F97316;font-size:clamp(20px,6vw,32px);font-weight:900;font-family:monospace;letter-spacing:2px;">VIAJE-001</div>
     </div>
-    <p style="color:#64748B;font-size:12px;margin-bottom:30px;">V&aacute;lido por 24 hrs &middot; www.encavigo.com/negocios</p>
+    <p style="color:#64748B;font-size:12px;margin-bottom:30px;">Canj&eacute;alo al regresar &middot; www.encavigo.com/negocios</p>
     <button id="btnEscanearCaja" onclick="simularCanjeDemo()" style="background:#F97316;color:white;border:none;padding:16px 40px;border-radius:30px;font-size:18px;font-weight:bold;width:100%;max-width:320px;margin-bottom:12px;cursor:pointer;">Simular canje</button>
     <button onclick="document.getElementById('codigoModal').style.display='none'" style="background:transparent;color:#64748B;border:1px solid #374151;padding:12px 30px;border-radius:30px;font-size:15px;cursor:pointer;">Cerrar</button>
 </div>
 
 <!-- SUCCESS MODAL -->
 <div id="successModal" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #10B981; z-index: 11000; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px;">
-    <h1 id="successTitulo" style="color: white; font-size: 30px; margin-bottom: 10px; font-weight: 900;">CUPÓN APROBADO</h1>
+    <h1 id="successTitulo" style="color: white; font-size: 30px; margin-bottom: 10px; font-weight: 900;">CUPÓN GUARDADO</h1>
     <h2 id="successRestaurante" style="color: rgba(255,255,255,0.92); font-size: 22px; margin-bottom: 26px;">Restaurante</h2>
     <div style="background: rgba(0,0,0,0.2); padding: 14px 28px; border-radius: 12px; color: white; font-size: 19px; font-weight: bold; font-family: monospace;" id="successTime">
-        10:35 hrs
+        Listo para usar en Vallarta / Bahía
     </div>
     <button onclick="document.getElementById('successModal').style.display='none'" style="background: white; color: #10B981; border: none; padding: 15px 40px; border-radius: 30px; font-size: 17px; font-weight: bold; margin-top: 40px; cursor: pointer;">Aceptar</button>
 </div>
@@ -5830,7 +5830,7 @@
             id: 'wifi-itinerario',
             badge: 'WI-FI STARLINK · ITINERARIO EN VIVO',
             title: 'Wi-Fi Starlink y Ruta',
-            desc: 'Conéctate gratis al internet satelital del autobús y revisa las paradas y horario de llegada.',
+            desc: 'Conéctate gratis al internet satelital del autobús y consulta el tiempo restante de tu trayecto directo.',
             img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900&auto=format&fit=crop&q=80',
             accion: 'wifi',
             btnText: 'Conectar Wi-Fi y Ver Itinerario',
@@ -5839,9 +5839,9 @@
         },
         {
             id: 'fonda-rosa',
-            badge: 'PARADA EN RUTA · 15% OFF',
+            badge: 'AL REGRESAR A VALLARTA · 15% OFF',
             title: 'Fonda Doña Rosa',
-            desc: '15% de descuento en desayunos tradicionales presentando este cupón en nuestra parada. Exclusivo en www.encavigo.com/negocios.',
+            desc: '15% de descuento en desayunos tradicionales al regresar de tu viaje a Puerto Vallarta y Bahía.',
             img: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&auto=format&fit=crop&q=80',
             accion: 'cupon',
             btnText: 'Reclamar',
@@ -5850,9 +5850,9 @@
         },
         {
             id: 'tacos-pastorcito',
-            badge: 'CUPÓN EXCLUSIVO · COMBO $85',
+            badge: 'VALLARTA Y BAHÍA · COMBO $85',
             title: 'Tacos El Pastorcito',
-            desc: 'Orden de 5 tacos al pastor + agua fresca por $85 MXN presentando tu código de pasajero. Disponible en www.encavigo.com/negocios.',
+            desc: 'Orden de 5 tacos al pastor + agua fresca por $85 MXN para disfrutar llegando de tu viaje.',
             img: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=900&auto=format&fit=crop&q=80',
             accion: 'cupon',
             btnText: 'Reclamar',
@@ -5861,9 +5861,9 @@
         },
         {
             id: 'cafe-puerto',
-            badge: 'CAFETERÍA · 2x1 VIAJEROS',
+            badge: 'EN TU CIUDAD · 2x1 VIAJEROS',
             title: 'Café del Puerto',
-            desc: '2x1 en café americano o capuccino de 8am a 12pm exclusivo para pasajeros de la unidad.',
+            desc: '2x1 en café americano o capuccino en Puerto Vallarta presentando tu código digital de viajero.',
             img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=900&auto=format&fit=crop&q=80',
             accion: 'cupon',
             btnText: 'Reclamar',
@@ -5928,7 +5928,6 @@
     function simularCanjeDemo() {
         document.getElementById('codigoModal').style.display = 'none';
         document.getElementById('successRestaurante').innerText = negocioActual || 'Fonda Doña Rosa';
-        document.getElementById('successTime').innerText = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + ' hrs';
         document.getElementById('successModal').style.display = 'flex';
     }
 
