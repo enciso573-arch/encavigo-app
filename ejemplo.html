@@ -5835,197 +5835,136 @@
     background: #FFFFFF !important;
   }
 
-  /* ====== CAJÓN DE WI-FI ANIMADO (ESTILO APPLE AIRPODS / RADAR EN VIVO) ====== */
-  #wifiModal {
+  /* ====== SISTEMA DE CAJONES PERSONALIZADOS (TOP WORLD APPS: APPLE / UBER / NETFLIX) ====== */
+  #wifiModal,
+  .soft-sheet-backdrop {
     position: fixed;
     top: 42px;
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     z-index: 10000;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    padding: 16px;
+    padding: 12px;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transition: opacity 0.28s ease, visibility 0.28s ease;
   }
-  #wifiModal.open {
+  #wifiModal.open,
+  .soft-sheet-backdrop.open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
   }
-  .wifi-drawer-card {
+  .wifi-drawer-card,
+  .soft-sheet-card {
     width: 100%;
-    max-width: 385px;
+    max-width: 402px;
     background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 30px;
-    padding: 14px 22px 24px 22px;
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
-    text-align: center;
+    border-radius: 32px;
+    padding: 0;
+    box-shadow: 0 28px 70px rgba(15, 23, 42, 0.35);
+    text-align: left;
     position: relative;
     overflow: hidden;
-    transform: translateY(48px) scale(0.95);
+    transform: translateY(48px) scale(0.96);
     transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    margin-bottom: 8px;
+    margin-bottom: 4px;
   }
-  #wifiModal.open .wifi-drawer-card {
+  #wifiModal.open .wifi-drawer-card,
+  .soft-sheet-backdrop.open .soft-sheet-card {
     transform: translateY(0) scale(1);
   }
-  .wifi-handle {
-    width: 42px;
-    height: 5px;
-    border-radius: 999px;
-    background: #CBD5E1;
-    margin: 0 auto 16px auto;
-  }
-  /* Radar Wi-Fi con ondas expansivas animadas */
-  .wifi-radar-wrap {
-    position: relative;
-    width: 86px;
-    height: 86px;
-    margin: 4px auto 16px auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .wifi-ring {
+  .sheet-close-x {
     position: absolute;
-    inset: 10px;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    border: 2px solid var(--accent);
-    opacity: 0;
-    animation: wifiPulseRing 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  }
-  .wifi-ring.r2 {
-    animation-delay: 0.85s;
-  }
-  .wifi-ring.r3 {
-    animation-delay: 1.7s;
-  }
-  @keyframes wifiPulseRing {
-    0% {
-      transform: scale(0.65);
-      opacity: 0.75;
-    }
-    100% {
-      transform: scale(1.65);
-      opacity: 0;
-    }
-  }
-  .wifi-core-icon {
-    position: relative;
-    z-index: 2;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #FFFFFF;
+    border: none;
+    background: rgba(15, 23, 42, 0.08);
+    color: #334155;
+    font-size: 18px;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 10px 24px var(--accent-shadow);
-    animation: wifiCoreFloat 2.4s ease-in-out infinite;
+    cursor: pointer;
+    z-index: 10;
   }
-  @keyframes wifiCoreFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
+  .sheet-close-x.light {
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    backdrop-filter: blur(8px);
   }
-  /* Arcos del ícono Wi-Fi que se iluminan en secuencia */
-  .wifi-arc-1 { animation: wifiArcGlow 1.8s infinite 0.1s; }
-  .wifi-arc-2 { animation: wifiArcGlow 1.8s infinite 0.35s; }
-  .wifi-arc-3 { animation: wifiArcGlow 1.8s infinite 0.6s; }
-  @keyframes wifiArcGlow {
-    0%, 100% { opacity: 0.45; }
-    50% { opacity: 1; }
+
+  /* 1. WI-FI: APPLE WALLET / STARLINK LIVE POD */
+  .wifi-hero-pod {
+    background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
+    color: #FFFFFF;
+    padding: 24px 22px 20px 22px;
+    position: relative;
+    overflow: hidden;
   }
-  .wifi-status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 999px;
-    letter-spacing: 0.25px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-  .wifi-live-dot {
-    width: 7px;
-    height: 7px;
+  .wifi-hero-glow {
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 150px;
+    height: 150px;
     border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 0 var(--accent);
-    animation: wifiDotBlink 1.5s infinite;
+    opacity: 0.28;
+    filter: blur(28px);
+    pointer-events: none;
   }
-  @keyframes wifiDotBlink {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 var(--accent-shadow); }
-    70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(0, 0, 0, 0); }
-    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
-  }
-  /* Barras de intensidad de señal animadas */
-  .signal-bars {
+  .wifi-wave-bars {
     display: inline-flex;
     align-items: flex-end;
-    gap: 2.5px;
-    height: 13px;
-    margin-left: 4px;
+    gap: 3px;
+    height: 16px;
   }
-  .signal-bars span {
-    width: 3px;
-    border-radius: 2px;
-    background: var(--accent);
-    animation: barBounce 1.4s ease-in-out infinite;
+  .wifi-wave-bars span {
+    width: 3.5px;
+    border-radius: 3px;
+    background: #34D399;
+    animation: barBounce 1.2s ease-in-out infinite;
   }
-  .signal-bars span:nth-child(1) { height: 5px; animation-delay: 0s; }
-  .signal-bars span:nth-child(2) { height: 8px; animation-delay: 0.15s; }
-  .signal-bars span:nth-child(3) { height: 11px; animation-delay: 0.3s; }
-  .signal-bars span:nth-child(4) { height: 13px; animation-delay: 0.45s; }
+  .wifi-wave-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+  .wifi-wave-bars span:nth-child(2) { height: 10px; animation-delay: 0.15s; }
+  .wifi-wave-bars span:nth-child(3) { height: 13px; animation-delay: 0.3s; }
+  .wifi-wave-bars span:nth-child(4) { height: 16px; animation-delay: 0.45s; }
   @keyframes barBounce {
     0%, 100% { opacity: 1; transform: scaleY(1); }
-    50% { opacity: 0.55; transform: scaleY(0.78); }
+    50% { opacity: 0.45; transform: scaleY(0.65); }
   }
-  .wifi-cred-box {
+  .wifi-key-surface {
+    padding: 20px 22px 22px 22px;
+    background: #FFFFFF;
+  }
+  .wifi-big-key {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     background: #F8FAFC;
     border: 1.5px solid #E2E8F0;
     border-radius: 20px;
-    padding: 14px 16px;
-    margin-bottom: 18px;
-    text-align: left;
-    transition: border-color 0.25s ease, background 0.25s ease;
-  }
-  .wifi-cred-box.copied {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .wifi-pass-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #FFFFFF;
-    border: 1.5px dashed var(--accent);
-    color: var(--accent);
-    padding: 5px 12px;
-    border-radius: 10px;
-    font-size: 15.5px;
-    font-weight: 700;
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    letter-spacing: 0.4px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
     cursor: pointer;
-    transition: transform 0.15s ease;
+    transition: all 0.2s ease;
   }
-  .wifi-pass-pill:active {
-    transform: scale(0.95);
+  .wifi-big-key.copied {
+    background: var(--accent-soft);
+    border-color: var(--accent);
   }
   .wifi-copy-btn {
     position: relative;
@@ -6033,40 +5972,183 @@
     background: var(--accent);
     color: #FFFFFF;
     border: none;
-    padding: 15px 24px;
-    border-radius: 999px;
+    padding: 16px 22px;
+    border-radius: 18px;
     font-size: 15px;
     font-weight: 700;
     letter-spacing: -0.1px;
     width: 100%;
-    margin-bottom: 8px;
     cursor: pointer;
-    box-shadow: 0 8px 20px var(--accent-shadow);
+    box-shadow: 0 10px 24px var(--accent-shadow);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: transform 0.18s ease, background 0.25s ease;
+    transition: transform 0.18s ease;
   }
   .wifi-copy-btn:active {
     transform: scale(0.97);
   }
-  .wifi-copy-btn::after {
+
+  /* 2. CARTELERA: APPLE TV+ / NETFLIX IMMERSIVE CINEMA */
+  .cinema-hero {
+    position: relative;
+    height: 195px;
+    background: #0F172A url('https://images.unsplash.com/photo-1635805737707-575885ab0820?w=900&auto=format&fit=crop&q=80') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px 20px;
+    color: #FFFFFF;
+  }
+  .cinema-hero::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: -120%;
-    width: 65%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-    transform: skewX(-20deg);
-    animation: btnShine 3.2s infinite;
+    inset: 0;
+    background: linear-gradient(to top, #0F172A 6%, rgba(15,23,42,0.35) 55%, rgba(15,23,42,0.2) 100%);
   }
-  @keyframes btnShine {
-    0% { left: -120%; }
-    45%, 100% { left: 160%; }
+  .cinema-posters-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0 16px 0;
   }
-  /* Animación del ícono Wi-Fi en el header superior */
+  .poster-card {
+    position: relative;
+    height: 128px;
+    border-radius: 18px;
+    overflow: hidden;
+    cursor: pointer;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 12px;
+    color: #FFFFFF;
+    border: 2.5px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .poster-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.15) 70%);
+  }
+  .poster-card.voted {
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px var(--accent-shadow);
+  }
+
+  /* 3. ITINERARIO: APPLE WALLET BOARDING PASS & UBER DRIVER */
+  .boarding-header {
+    background: var(--accent);
+    color: #FFFFFF;
+    padding: 22px 22px 20px 22px;
+    position: relative;
+  }
+  .route-progress-track {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    position: relative;
+  }
+  .ticket-notch-row {
+    position: relative;
+    height: 20px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ticket-notch-line {
+    width: 86%;
+    border-top: 1.5px dashed #CBD5E1;
+  }
+  .driver-pill-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border-radius: 20px;
+    padding: 12px 14px;
+    margin-top: 14px;
+  }
+
+  /* 4. CALIFICACIÓN: UBER / AIRBNB TACTILE RATING */
+  .mood-face-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 24px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px auto;
+    transition: transform 0.2s ease;
+  }
+  .star-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 18px 0;
+  }
+  .star-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #F8FAFC;
+    font-size: 26px;
+    color: #CBD5E1;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.18s ease;
+  }
+  .star-btn.active {
+    background: #FEF3C7;
+    color: #F59E0B;
+    transform: translateY(-2px);
+  }
+  .vibe-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .vibe-tile {
+    background: #F8FAFC;
+    border-radius: 18px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.18s ease;
+    text-align: left;
+  }
+  .vibe-tile.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .vibe-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.06);
+  }
   .wifi-header-btn {
     position: relative;
   }
@@ -6079,135 +6161,6 @@
     border-radius: 50%;
     background: var(--accent);
     box-shadow: 0 0 0 2px #FFFFFF;
-    animation: wifiDotBlink 1.8s infinite;
-  }
-
-  /* ====== CAJONES ANIMADOS DE ITINERARIO, CARTELERA Y CALIFICACIÓN ====== */
-  .soft-sheet-backdrop {
-    position: fixed;
-    top: 42px;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    z-index: 10000;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 16px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.28s ease, visibility 0.28s ease;
-  }
-  .soft-sheet-backdrop.open {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-  }
-  .soft-sheet-card {
-    width: 100%;
-    max-width: 390px;
-    background: #FFFFFF;
-    border: 1px solid #E2E8F0;
-    border-radius: 30px;
-    padding: 14px 22px 24px 22px;
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    transform: translateY(48px) scale(0.95);
-    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    margin-bottom: 8px;
-  }
-  .soft-sheet-backdrop.open .soft-sheet-card {
-    transform: translateY(0) scale(1);
-  }
-  .itinerary-timeline {
-    text-align: left;
-    background: #F8FAFC;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 20px;
-    padding: 16px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .itin-step {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-  .itin-dot {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--accent-soft);
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-weight: 700;
-    font-size: 12px;
-    margin-top: 1px;
-  }
-  .movie-option {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: #F8FAFC;
-    border: 1.5px solid #E2E8F0;
-    border-radius: 16px;
-    padding: 12px 14px;
-    margin-bottom: 10px;
-    cursor: pointer;
-    text-align: left;
-    transition: all 0.2s ease;
-  }
-  .movie-option.voted {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .star-row {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin: 14px 0 18px 0;
-  }
-  .star-btn {
-    font-size: 36px;
-    color: #CBD5E1;
-    cursor: pointer;
-    background: none;
-    border: none;
-    line-height: 1;
-    transition: transform 0.18s ease, color 0.18s ease;
-  }
-  .star-btn.active {
-    color: #F59E0B;
-    transform: scale(1.12);
-  }
-  .rate-tag {
-    display: inline-block;
-    border: 1px solid #E2E8F0;
-    background: #F8FAFC;
-    color: #475569;
-    font-size: 12.5px;
-    font-weight: 600;
-    padding: 7px 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .rate-tag.selected {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
   }
 </style>
 
@@ -6344,166 +6297,163 @@
     </div>
 </div>
 
-<!-- CAJÓN ANIMADO DE WI-FI A BORDO -->
+<!-- 1. WI-FI A BORDO: ESTILO APPLE WALLET / STARLINK LIVE POD -->
 <div id="wifiModal" onclick="if(event.target.id==='wifiModal') cerrarModalWifi()">
     <div class="wifi-drawer-card">
-        <div class="wifi-handle"></div>
+        <button class="sheet-close-x light" onclick="cerrarModalWifi()">&times;</button>
 
-        <!-- Radar animado con ondas expansivas -->
-        <div class="wifi-radar-wrap">
-            <div class="wifi-ring r1"></div>
-            <div class="wifi-ring r2"></div>
-            <div class="wifi-ring r3"></div>
-            <div class="wifi-core-icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-                    <circle cx="12" cy="19" r="2"/>
-                    <path class="wifi-arc-1" d="M7.1 15.7l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7z"/>
-                    <path class="wifi-arc-2" d="M4.3 12.9l1.4 1.4C7.3 12.8 9.5 12 12 12s4.7.8 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9z"/>
-                    <path class="wifi-arc-3" d="M1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.8 7.6 16.1 6 12 6S4.2 7.6 1.5 10.1z"/>
-                </svg>
-            </div>
-        </div>
-
-        <div class="wifi-status-pill">
-            <span class="wifi-live-dot"></span>
-            Señal Activa &middot; Unidad #04
-            <span class="signal-bars"><span></span><span></span><span></span><span></span></span>
-        </div>
-
-        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 5px 0;letter-spacing:-0.3px;">Wi-Fi de Alta Velocidad</h2>
-        <p style="color:#64748B;font-size:13.5px;font-weight:400;line-height:1.45;margin:0 0 18px 0;">Toca el botón para copiar la clave y conectarte en 1 paso</p>
-
-        <div id="wifiCredBox" class="wifi-cred-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #E2E8F0;margin-bottom:12px;">
+        <div class="wifi-hero-pod">
+            <div class="wifi-hero-glow"></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+                <div style="width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:#FFFFFF;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 12.8 9.5 12 12 12s4.7.8 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.8 7.6 16.1 6 12 6S4.2 7.6 1.5 10.1z"/></svg>
+                </div>
                 <div>
-                    <div style="color:#64748B;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;">Red del Autobús</div>
-                    <div style="color:#0F172A;font-size:15px;font-weight:700;letter-spacing:-0.1px;margin-top:2px;">Red-Unidad-04</div>
+                    <div style="font-size:11px;font-weight:600;color:#94A3B8;letter-spacing:0.3px;">INTERNET DE ALTA VELOCIDAD</div>
+                    <div style="font-size:18px;font-weight:700;color:#FFFFFF;letter-spacing:-0.3px;">Red-Unidad-04</div>
                 </div>
-                <span style="background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;">5 GHz &middot; Rápida</span>
             </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-                <div>
-                    <div style="color:#64748B;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;">Contraseña</div>
-                    <div style="color:#64748B;font-size:11.5px;font-weight:400;margin-top:2px;">Toca para copiar</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.07);border-radius:14px;padding:10px 14px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="wifi-wave-bars"><span></span><span></span><span></span><span></span></span>
+                    <span style="font-size:12.5px;font-weight:600;color:#E2E8F0;">Señal 5 GHz activa</span>
                 </div>
-                <div class="wifi-pass-pill" onclick="copiarClaveWifi()" title="Copiar contraseña">
-                    <span id="claveWifiTexto">viaje2026</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                </div>
+                <span style="font-size:12px;font-weight:700;color:#34D399;">185 Mbps</span>
             </div>
         </div>
 
-        <button id="btnCopiarWifi" class="wifi-copy-btn" onclick="copiarClaveWifi()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            <span id="btnCopiarWifiLabel">Copiar contraseña y conectar</span>
-        </button>
-        <button id="busWifiCloseBtn" onclick="cerrarModalWifi()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Listo, cerrar</button>
+        <div class="wifi-key-surface">
+            <div style="font-size:12px;font-weight:600;color:#64748B;margin-bottom:8px;">Clave de acceso (toca para copiar)</div>
+            <div id="wifiCredBox" class="wifi-big-key" onclick="copiarClaveWifi()">
+                <span id="claveWifiTexto" style="font-size:24px;font-weight:800;color:#0F172A;letter-spacing:1.2px;">viaje2026</span>
+                <span style="background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;padding:6px 12px;border-radius:10px;">Copiar</span>
+            </div>
+
+            <button id="btnCopiarWifi" class="wifi-copy-btn" onclick="copiarClaveWifi()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span id="btnCopiarWifiLabel">Copiar clave y conectar</span>
+            </button>
+        </div>
     </div>
 </div>
 
-<!-- 1. CAJÓN DE ITINERARIO Y AVISO DE REGRESO DEL CHOFER / GUÍA -->
+<!-- 2. ITINERARIO: ESTILO PASE DE ABORDAR APPLE WALLET + UBER TRIP -->
 <div id="itinerarioModal" class="soft-sheet-backdrop" onclick="if(event.target.id==='itinerarioModal') cerrarModalItinerario()">
     <div class="soft-sheet-card">
-        <div class="wifi-handle"></div>
-        <div class="wifi-status-pill">
-            <span class="wifi-live-dot"></span>
-            UNIDAD #04 &middot; OPERADOR: CARLOS M.
-        </div>
-        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 4px 0;letter-spacing:-0.3px;">Itinerario y Regreso</h2>
-        <p style="color:#64748B;font-size:13.5px;font-weight:400;margin:0 0 16px 0;">Horarios oficiales para que nadie se quede</p>
+        <button class="sheet-close-x light" onclick="cerrarModalItinerario()">&times;</button>
 
-        <div class="itinerary-timeline">
-            <div class="itin-step">
-                <div class="itin-dot">01</div>
+        <div class="boarding-header">
+            <div style="font-size:11px;font-weight:700;opacity:0.88;letter-spacing:0.4px;text-transform:uppercase;">Pase de Viaje &middot; Unidad #04</div>
+            <div class="route-progress-track">
                 <div>
-                    <div style="font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;">Salida Confirmada &middot; 08:00 hrs</div>
-                    <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Trayecto directo en ruta</div>
-                    <div style="font-size:12.5px;color:#475569;">Unidad climatizada con pantallas y Wi-Fi activo</div>
+                    <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">08:00</div>
+                    <div style="font-size:12px;opacity:0.88;">Salida ruta</div>
                 </div>
-            </div>
-            <div class="itin-step">
-                <div class="itin-dot">02</div>
-                <div>
-                    <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;">Cita para abordar &middot; 18:15 hrs</div>
-                    <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Punto de reunión: Estacionamiento Zona B</div>
-                    <div style="font-size:12.5px;color:#475569;">Salida puntual de regreso a las <strong>18:30 hrs</strong></div>
+                <div style="flex:1;margin:0 14px;display:flex;align-items:center;">
+                    <div style="height:2px;flex:1;background:rgba(255,255,255,0.4);"></div>
+                    <div style="background:#FFFFFF;color:var(--accent);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;margin:0 6px;">EN RUTA</div>
+                    <div style="height:2px;flex:1;background:rgba(255,255,255,0.4);"></div>
                 </div>
-            </div>
-            <div class="itin-step">
-                <div class="itin-dot">03</div>
-                <div>
-                    <div style="font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;">Llegada a Vallarta / Bahía &middot; 20:30 hrs</div>
-                    <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Tus cupones quedan activos</div>
-                    <div style="font-size:12.5px;color:#475569;">Canjéalos en restaurantes y negocios de encavigo.com</div>
+                <div style="text-align:right;">
+                    <div style="font-size:22px;font-weight:800;letter-spacing:-0.5px;">20:30</div>
+                    <div style="font-size:12px;opacity:0.88;">Vallarta / Bahía</div>
                 </div>
             </div>
         </div>
 
-        <button onclick="contactarCoordinador()" class="wifi-copy-btn" style="margin-bottom:8px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-            <span>WhatsApp del Coordinador / Chofer</span>
-        </button>
-        <button onclick="cerrarModalItinerario()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Entendido, cerrar</button>
+        <div class="ticket-notch-row">
+            <div class="ticket-notch-line"></div>
+        </div>
+
+        <div style="padding:8px 22px 22px 22px;">
+            <div style="background:#F8FAFC;border-radius:22px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;">
+                <div>
+                    <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.3px;">Cita de Regreso al Autobús</div>
+                    <div style="font-size:28px;font-weight:800;color:#0F172A;letter-spacing:-0.8px;line-height:1.1;margin-top:2px;">18:15 <span style="font-size:14px;font-weight:600;color:#64748B;">hrs</span></div>
+                    <div style="font-size:12.5px;color:#475569;margin-top:4px;">Estacionamiento Zona B &middot; Salida 18:30</div>
+                </div>
+                <div style="width:48px;height:48px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+            </div>
+
+            <div class="driver-pill-bar">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div style="width:42px;height:42px;border-radius:50%;background:var(--eg-navy);color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;">CM</div>
+                    <div>
+                        <div style="font-size:14px;font-weight:700;color:#0F172A;">Carlos Mendoza</div>
+                        <div style="font-size:12px;color:#64748B;">Operador titular &middot; ★ 4.9</div>
+                    </div>
+                </div>
+                <button onclick="contactarCoordinador()" style="background:#25D366;color:#FFFFFF;border:none;border-radius:14px;padding:10px 14px;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(37,211,102,0.28);">
+                    WhatsApp
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- 2. CAJÓN DE CARTELERA EN PANTALLAS A BORDO -->
+<!-- 3. CARTELERA: ESTILO APPLE TV+ / NETFLIX CON PÓSTERS VISUALES -->
 <div id="carteleraModal" class="soft-sheet-backdrop" onclick="if(event.target.id==='carteleraModal') cerrarModalCartelera()">
     <div class="soft-sheet-card">
-        <div class="wifi-handle"></div>
-        <div class="wifi-status-pill">
-            <span class="wifi-live-dot"></span>
-            EN PANTALLAS DEL AUTOBÚS &middot; SEÑAL HD
-        </div>
-        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 4px 0;letter-spacing:-0.3px;">Cine y Series a Bordo</h2>
-        <p style="color:#64748B;font-size:13.5px;font-weight:400;margin:0 0 14px 0;">Vota por la siguiente película en las pantallas del techo</p>
+        <button class="sheet-close-x light" onclick="cerrarModalCartelera()">&times;</button>
 
-        <div id="movieOpt1" class="movie-option voted" onclick="votarPelicula(1)">
-            <div>
-                <div style="font-size:10.5px;font-weight:700;color:var(--accent);text-transform:uppercase;">Reproduciendo ahora &middot; Pantallas</div>
-                <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Spider-Man: A Través del Spider-Verso</div>
+        <div class="cinema-hero">
+            <div style="position:relative;z-index:2;">
+                <span style="background:var(--accent);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:0.3px;text-transform:uppercase;">Ahora en pantallas del techo</span>
+                <div style="font-size:21px;font-weight:800;letter-spacing:-0.4px;margin-top:8px;">Spider-Man: Spider-Verso</div>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
+                    <div style="flex:1;height:5px;background:rgba(255,255,255,0.25);border-radius:999px;overflow:hidden;">
+                        <div style="width:62%;height:100%;background:var(--accent);border-radius:999px;"></div>
+                    </div>
+                    <span style="font-size:11.5px;font-weight:600;color:#E2E8F0;">Faltan 42 min</span>
+                </div>
             </div>
-            <span id="movieBadge1" style="background:var(--accent);color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">En vivo</span>
         </div>
 
-        <div id="movieOpt2" class="movie-option" onclick="votarPelicula(2)">
-            <div>
-                <div style="font-size:10.5px;font-weight:600;color:#64748B;text-transform:uppercase;">Siguiente función &middot; Toca para votar</div>
-                <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Top Gun: Maverick (Acción)</div>
+        <div style="padding:18px 20px 22px 20px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="font-size:14px;font-weight:700;color:#0F172A;">Elige la siguiente película</span>
+                <span style="font-size:12px;font-weight:600;color:var(--accent);">Toca un póster para votar</span>
             </div>
-            <span id="movieBadge2" style="background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;">18 votos</span>
-        </div>
 
-        <div id="movieOpt3" class="movie-option" onclick="votarPelicula(3)">
-            <div>
-                <div style="font-size:10.5px;font-weight:600;color:#64748B;text-transform:uppercase;">Siguiente función &middot; Toca para votar</div>
-                <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Mi Villano Favorito 4 (Familiar)</div>
+            <div class="cinema-posters-grid">
+                <div id="movieOpt2" class="poster-card voted" onclick="votarPelicula(2)" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=600&auto=format&fit=crop&q=80');">
+                    <div style="position:relative;z-index:2;">
+                        <span id="movieBadge2" style="background:var(--accent);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:6px;">✓ 19 votos</span>
+                        <div style="font-size:14px;font-weight:700;line-height:1.2;">Top Gun: Maverick</div>
+                        <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">Acción &middot; 2h 10m</div>
+                    </div>
+                </div>
+
+                <div id="movieOpt3" class="poster-card" onclick="votarPelicula(3)" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=80');">
+                    <div style="position:relative;z-index:2;">
+                        <span id="movieBadge3" style="background:rgba(255,255,255,0.22);backdrop-filter:blur(6px);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:6px;">14 votos</span>
+                        <div style="font-size:14px;font-weight:700;line-height:1.2;">Mi Villano Favorito 4</div>
+                        <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">Familiar &middot; 1h 35m</div>
+                    </div>
+                </div>
             </div>
-            <span id="movieBadge3" style="background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;">14 votos</span>
-        </div>
 
-        <div style="background:#F8FAFC;border:1px dashed var(--accent);border-radius:16px;padding:12px 14px;margin:12px 0 14px 0;text-align:left;">
-            <div style="font-size:12px;font-weight:700;color:#0F172A;">¿Te gustó el sistema de cine del autobús?</div>
-            <div style="font-size:12px;color:#475569;margin-top:2px;">Instalamos todas las plataformas en la TV de tu casa por <strong>$449/mes</strong> con EncaviGO.</div>
+            <div onclick="ejecutarAccionTarjeta('streaming-encavigo')" style="background:linear-gradient(135deg, #29374E 0%, #1E293B 100%);color:#FFFFFF;border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+                <div>
+                    <div style="font-size:11px;font-weight:700;color:#F07150;text-transform:uppercase;">EncaviGO en tu Casa</div>
+                    <div style="font-size:13.5px;font-weight:700;margin-top:2px;">Todas las plataformas en tu TV por $449/mes</div>
+                </div>
+                <span style="background:#F07150;color:#FFFFFF;font-size:12px;font-weight:700;padding:8px 12px;border-radius:12px;flex-shrink:0;">Lo quiero</span>
+            </div>
         </div>
-
-        <button onclick="ejecutarAccionTarjeta('streaming-encavigo')" class="wifi-copy-btn" style="margin-bottom:8px;">
-            <span>Quiero Streaming EncaviGO en mi casa</span>
-        </button>
-        <button onclick="cerrarModalCartelera()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Cerrar cartelera</button>
     </div>
 </div>
 
-<!-- 3. CAJÓN DE CALIFICACIÓN DEL VIAJE Y DEL OPERADOR -->
+<!-- 4. CALIFICACIÓN: ESTILO UBER / AIRBNB CON TARJETAS TÁCTILES -->
 <div id="calificarModal" class="soft-sheet-backdrop" onclick="if(event.target.id==='calificarModal') cerrarModalCalificar()">
-    <div class="soft-sheet-card">
-        <div class="wifi-handle"></div>
-        <div class="wifi-status-pill">
-            <span class="wifi-live-dot"></span>
-            BUZÓN DIRECTO DE LA FLOTILLA
-        </div>
-        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 4px 0;letter-spacing:-0.3px;">¿Cómo va tu viaje hoy?</h2>
-        <p style="color:#64748B;font-size:13.5px;font-weight:400;margin:0;">Evalúa la limpieza, el clima y la atención del operador</p>
+    <div class="soft-sheet-card" style="padding:24px 22px 22px 22px;text-align:center;">
+        <button class="sheet-close-x" onclick="cerrarModalCalificar()">&times;</button>
+
+        <div id="moodFaceBox" class="mood-face-box">&#129321;</div>
+        <h2 id="moodTitle" style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 4px 0;letter-spacing:-0.3px;">¡Excelente experiencia!</h2>
+        <p style="color:#64748B;font-size:13px;font-weight:400;margin:0;">Toca las estrellas y destaca lo mejor de la Unidad #04</p>
 
         <div class="star-row" id="starRow">
             <button type="button" class="star-btn active" onclick="setEstrellas(1)">&#9733;</button>
@@ -6513,17 +6463,40 @@
             <button type="button" class="star-btn active" onclick="setEstrellas(5)">&#9733;</button>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;">
-            <span class="rate-tag selected" onclick="this.classList.toggle('selected')">Aire acondicionado agradable</span>
-            <span class="rate-tag selected" onclick="this.classList.toggle('selected')">Unidad limpia</span>
-            <span class="rate-tag selected" onclick="this.classList.toggle('selected')">Manejo seguro</span>
-            <span class="rate-tag" onclick="this.classList.toggle('selected')">Buen Wi-Fi y películas</span>
+        <div class="vibe-grid">
+            <div class="vibe-tile selected" onclick="this.classList.toggle('selected')">
+                <div class="vibe-icon">&#10052;&#65039;</div>
+                <div>
+                    <div style="font-size:13px;font-weight:700;color:#0F172A;">Clima Fresco</div>
+                    <div style="font-size:11px;color:#64748B;">A/C agradable</div>
+                </div>
+            </div>
+            <div class="vibe-tile selected" onclick="this.classList.toggle('selected')">
+                <div class="vibe-icon">&#10024;</div>
+                <div>
+                    <div style="font-size:13px;font-weight:700;color:#0F172A;">Impecable</div>
+                    <div style="font-size:11px;color:#64748B;">Asientos limpios</div>
+                </div>
+            </div>
+            <div class="vibe-tile selected" onclick="this.classList.toggle('selected')">
+                <div class="vibe-icon">&#128737;&#65039;</div>
+                <div>
+                    <div style="font-size:13px;font-weight:700;color:#0F172A;">Gran Chofer</div>
+                    <div style="font-size:11px;color:#64748B;">Manejo suave</div>
+                </div>
+            </div>
+            <div class="vibe-tile" onclick="this.classList.toggle('selected')">
+                <div class="vibe-icon">&#127916;</div>
+                <div>
+                    <div style="font-size:13px;font-weight:700;color:#0F172A;">Cine y Wi-Fi</div>
+                    <div style="font-size:11px;color:#64748B;">Sin pausas</div>
+                </div>
+            </div>
         </div>
 
-        <button id="btnEnviarCalif" onclick="enviarCalificacion()" class="wifi-copy-btn" style="margin-bottom:8px;">
-            <span id="btnEnviarCalifLabel">Enviar calificación de mi viaje</span>
+        <button id="btnEnviarCalif" onclick="enviarCalificacion()" class="wifi-copy-btn">
+            <span id="btnEnviarCalifLabel">Enviar reconocimiento a la unidad</span>
         </button>
-        <button onclick="cerrarModalCalificar()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Cerrar</button>
     </div>
 </div>
 
@@ -6632,18 +6605,20 @@
     }
 
     function votarPelicula(num) {
-        for (let i = 1; i <= 3; i++) {
-            const el = document.getElementById('movieOpt' + i);
-            if (el) el.classList.toggle('voted', i === num);
-        }
+        const p2 = document.getElementById('movieOpt2');
+        const p3 = document.getElementById('movieOpt3');
+        const b2 = document.getElementById('movieBadge2');
+        const b3 = document.getElementById('movieBadge3');
         if (num === 2) {
-            document.getElementById('movieBadge2').textContent = '✓ 19 votos';
-            document.getElementById('movieBadge2').style.background = 'var(--accent)';
-            document.getElementById('movieBadge2').style.color = '#FFFFFF';
+            if (p2) p2.classList.add('voted');
+            if (p3) p3.classList.remove('voted');
+            if (b2) { b2.textContent = '✓ 19 votos'; b2.style.background = 'var(--accent)'; }
+            if (b3) { b3.textContent = '14 votos'; b3.style.background = 'rgba(255,255,255,0.22)'; }
         } else if (num === 3) {
-            document.getElementById('movieBadge3').textContent = '✓ 15 votos';
-            document.getElementById('movieBadge3').style.background = 'var(--accent)';
-            document.getElementById('movieBadge3').style.color = '#FFFFFF';
+            if (p3) p3.classList.add('voted');
+            if (p2) p2.classList.remove('voted');
+            if (b3) { b3.textContent = '✓ 15 votos'; b3.style.background = 'var(--accent)'; }
+            if (b2) { b2.textContent = '18 votos'; b2.style.background = 'rgba(255,255,255,0.22)'; }
         }
     }
 
@@ -6652,14 +6627,26 @@
         stars.forEach((btn, idx) => {
             btn.classList.toggle('active', idx < n);
         });
+        const faces = { 1: '😕', 2: '😐', 3: '🙂', 4: '😊', 5: '🤩' };
+        const titles = {
+            1: 'Podemos mejorar mucho',
+            2: 'Algo no salió como esperabas',
+            3: 'Viaje agradable',
+            4: '¡Muy buen viaje!',
+            5: '¡Excelente experiencia!'
+        };
+        const faceBox = document.getElementById('moodFaceBox');
+        const titleEl = document.getElementById('moodTitle');
+        if (faceBox) faceBox.textContent = faces[n] || '🤩';
+        if (titleEl) titleEl.textContent = titles[n] || '¡Excelente experiencia!';
     }
 
     function enviarCalificacion() {
         const lbl = document.getElementById('btnEnviarCalifLabel');
-        if (lbl) lbl.textContent = '✓ ¡Gracias! Tu opinión fue enviada';
+        if (lbl) lbl.textContent = '✓ ¡Reconocimiento enviado!';
         setTimeout(() => {
             cerrarModalCalificar();
-            if (lbl) lbl.textContent = 'Enviar calificación de mi viaje';
+            if (lbl) lbl.textContent = 'Enviar reconocimiento a la unidad';
         }, 1400);
     }
 
