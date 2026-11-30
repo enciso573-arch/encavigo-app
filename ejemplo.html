@@ -5640,8 +5640,12 @@
 <link rel="apple-touch-icon" href="/icon-192.png" />
 <link rel="stylesheet" href="pasajero.css?v=20261005-restaurado" />
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
+    --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
     --bg-root: #F1F5F9;
     --bg-app: #FFFFFF;
     --bg-card: #FFFFFF;
@@ -5653,7 +5657,7 @@
     --accent-dark: #047857;
     --accent-soft: #ECFDF5;
     --accent-border: rgba(5, 150, 105, 0.28);
-    --accent-shadow: rgba(5, 150, 105, 0.28);
+    --accent-shadow: rgba(5, 150, 105, 0.24);
     --accent-text: #FFFFFF;
     --secondary: #059669;
     --text-primary: #0F172A;
@@ -5661,6 +5665,12 @@
     --text-muted: #64748B;
     --border: #E2E8F0;
     --border-strong: #CBD5E1;
+  }
+  html, body, button, input, select, textarea {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
   }
   html, body {
     background: var(--bg-root) !important;
@@ -5726,7 +5736,8 @@
   }
   .pullup-label {
     color: #0F172A !important;
-    font-weight: 700 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.1px !important;
   }
   #mapModal {
     background: rgba(15, 23, 42, 0.35) !important;
@@ -5792,7 +5803,8 @@
     background: #F8FAFC;
     color: #334155;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
+    letter-spacing: -0.1px;
     padding: 6px 12px;
     border-radius: 999px;
     cursor: pointer;
@@ -5938,10 +5950,10 @@
     background: var(--accent-soft);
     color: var(--accent);
     font-size: 11px;
-    font-weight: 800;
+    font-weight: 700;
     padding: 5px 12px;
     border-radius: 999px;
-    letter-spacing: 0.4px;
+    letter-spacing: 0.25px;
     text-transform: uppercase;
     margin-bottom: 10px;
   }
@@ -5998,14 +6010,14 @@
     align-items: center;
     gap: 6px;
     background: #FFFFFF;
-    border: 1px dashed var(--accent);
+    border: 1.5px dashed var(--accent);
     color: var(--accent);
-    padding: 4px 11px;
+    padding: 5px 12px;
     border-radius: 10px;
-    font-size: 16px;
-    font-weight: 900;
-    font-family: monospace;
-    letter-spacing: 1px;
+    font-size: 15.5px;
+    font-weight: 700;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: 0.4px;
     cursor: pointer;
     transition: transform 0.15s ease;
   }
@@ -6020,8 +6032,9 @@
     border: none;
     padding: 15px 24px;
     border-radius: 999px;
-    font-size: 15.5px;
-    font-weight: 800;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.1px;
     width: 100%;
     margin-bottom: 8px;
     cursor: pointer;
@@ -6089,22 +6102,22 @@
         <svg class="mark splash-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 227" aria-hidden="true" focusable="false" style="height: 54px; width: auto; filter: none; text-shadow: none;"><use href="#egMarkOfficial"/></svg>
     </div>
 
-    <div style="font-size: clamp(26px, 7vw, 36px); font-weight: 900; letter-spacing: -0.3px; color: #0F172A; line-height: 1.1; margin-bottom: 6px; text-shadow: none;">
+    <div style="font-size: clamp(25px, 6.8vw, 33px); font-weight: 800; letter-spacing: -0.5px; color: #0F172A; line-height: 1.15; margin-bottom: 6px; text-shadow: none;">
         AQUÍ VA TU MARCA
     </div>
 
     <!-- SUBMARCA ENCAVIGO RESPETANDO SUS COLORES OFICIALES (#29374E y #F07150) -->
-    <div style="font-size: 16px; font-weight: 800; letter-spacing: 0.2px; margin-bottom: 28px; color: #64748B; text-shadow: none;">
-        por <span style="color: #29374E;">Encavi</span><span style="color: #F07150;">GO</span>
+    <div style="font-size: 15.5px; font-weight: 600; letter-spacing: 0.1px; margin-bottom: 28px; color: #64748B; text-shadow: none;">
+        por <span style="color: #29374E; font-weight: 700;">Encavi</span><span style="color: #F07150; font-weight: 700;">GO</span>
     </div>
 
-    <h1 style="color: #0F172A; font-size: 21px; font-weight: 800; margin-bottom: 10px;">¡Bienvenido a bordo!</h1>
+    <h1 style="color: #0F172A; font-size: 20px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 10px;">¡Bienvenido a bordo!</h1>
 
-    <p style="color: #475569; font-size: 15px; line-height: 1.55; max-width: 295px; margin-bottom: 32px;">
-        Conéctate al Wi-Fi de tu unidad, sigue tu ruta en vivo y descubre promociones exclusivas en <strong>encavigo.com</strong>.
+    <p style="color: #475569; font-size: 15px; font-weight: 400; line-height: 1.6; max-width: 295px; margin-bottom: 32px;">
+        Conéctate al Wi-Fi de tu unidad, sigue tu ruta en vivo y descubre promociones exclusivas en <strong style="font-weight: 600; color: #0F172A;">encavigo.com</strong>.
     </p>
 
-    <button onclick="cerrarSplash()" style="background: var(--accent); color: #FFFFFF; border: none; padding: 15px 36px; border-radius: 999px; font-size: 16px; font-weight: 800; box-shadow: 0 8px 20px var(--accent-shadow); cursor: pointer;">
+    <button onclick="cerrarSplash()" style="background: var(--accent); color: #FFFFFF; border: none; padding: 15px 36px; border-radius: 999px; font-size: 15.5px; font-weight: 700; letter-spacing: -0.1px; box-shadow: 0 8px 20px var(--accent-shadow); cursor: pointer;">
         Comenzar &#10132;
     </button>
 </div>
@@ -6112,24 +6125,24 @@
 <div class="app-container" style="padding-top: 42px;">
 
     <!-- BANNER SUPERIOR DE RUTA EN VIVO -->
-    <div id="scratchBanner" class="scratch-banner" onclick="openMap()" style="display: block; font-weight: 800; letter-spacing: 0.2px; line-height: 1.35; cursor: pointer;">
-        <div style="font-size: 10.5px; text-transform: uppercase; color: var(--accent); font-weight: 800;">
-            <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:5px;"></span>RUTA EN VIVO &middot; TOCA PARA VER EL MAPA
+    <div id="scratchBanner" class="scratch-banner" onclick="openMap()" style="display: block; font-weight: 600; letter-spacing: 0; line-height: 1.4; cursor: pointer; padding: 11px 16px; border-radius: 16px;">
+        <div style="font-size: 10.5px; text-transform: uppercase; color: var(--accent); font-weight: 700; letter-spacing: 0.4px;">
+            <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:6px;"></span>RUTA EN VIVO &middot; TOCA PARA VER EL MAPA
         </div>
-        <div style="font-size: 13.5px; font-weight: 900; margin-top: 2px; color: #0F172A;">
-            Recorrido: 02h 15m &nbsp;|&nbsp; Faltan: <span id="bannerCountdown" style="color:var(--accent);">01h 40m 19s</span>
+        <div style="font-size: 13.5px; font-weight: 600; margin-top: 3px; color: #334155;">
+            Recorrido: <strong style="font-weight: 700; color: #0F172A;">02h 15m</strong> &nbsp;&middot;&nbsp; Faltan: <span id="bannerCountdown" style="color:var(--accent); font-weight: 700; font-variant-numeric: tabular-nums;">01h 40m 19s</span>
         </div>
     </div>
 
-    <!-- HEADER PRINCIPAL NÍTIDO (SIN SOMBRAS) Y MARCA ENCAVIGO EN SUS COLORES ORIGINALES -->
+    <!-- HEADER PRINCIPAL NÍTIDO Y SUAVE -->
     <header class="app-header">
         <div class="header-left">
             <svg class="mark app-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 227" aria-hidden="true" focusable="false" style="filter:none;"><use href="#egMarkOfficial"/></svg>
-            <div class="header-brand-stack" style="margin-left: 4px;">
-                <span class="header-title" style="font-size: 16.5px; font-weight: 900; letter-spacing: -0.2px; color: #0F172A; text-shadow: none;">AQUÍ VA TU MARCA</span>
+            <div class="header-brand-stack" style="margin-left: 4px; gap: 2px;">
+                <span class="header-title" style="font-size: 16px; font-weight: 700; letter-spacing: -0.3px; color: #0F172A; text-shadow: none;">AQUÍ VA TU MARCA</span>
                 <button onclick="openMap()" class="header-location" type="button">
-                    <span class="loc-text" style="max-width: 210px; font-size: 11px; color: #64748B; text-shadow: none;">
-                        por <strong style="color:#29374E; font-weight:800;">Encavi</strong><strong style="color:#F07150; font-weight:800;">GO</strong> &middot; Unidad #04
+                    <span class="loc-text" style="max-width: 210px; font-size: 11.5px; font-weight: 500; color: #64748B; text-shadow: none;">
+                        por <strong style="color:#29374E; font-weight:700;">Encavi</strong><strong style="color:#F07150; font-weight:700;">GO</strong> &middot; Unidad #04
                     </span>
                 </button>
             </div>
@@ -6166,23 +6179,23 @@
         <div class="map-header" style="flex-direction: column; align-items: stretch; gap: 10px; padding: 14px 16px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0;">
             <div style="display: flex; align-items: center; justify-content: space-between;">
                 <div>
-                    <div style="font-weight: 900; font-size: 16px; color: #0F172A;">Ruta del Viaje en Vivo</div>
-                    <div style="font-size: 12px; color: #64748B;">Unidad #04 &middot; Trayecto directo</div>
+                    <div style="font-weight: 700; font-size: 16px; letter-spacing: -0.2px; color: #0F172A;">Ruta del Viaje en Vivo</div>
+                    <div style="font-size: 12px; font-weight: 500; color: #64748B;">Unidad #04 &middot; Trayecto directo</div>
                 </div>
                 <button class="map-close" onclick="closeMap()">&times;</button>
             </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; padding: 10px; border-radius: 14px; text-align: center;">
                 <div>
-                    <div style="font-size: 10px; color: #64748B; text-transform: uppercase; font-weight: 700;">Recorrido</div>
-                    <div style="font-size: 14px; font-weight: 900; color: #0F172A; font-family: monospace;">02h 15m</div>
+                    <div style="font-size: 10px; color: #64748B; text-transform: uppercase; font-weight: 600; letter-spacing: 0.3px;">Recorrido</div>
+                    <div style="font-size: 14px; font-weight: 700; color: #0F172A; font-variant-numeric: tabular-nums; margin-top: 2px;">02h 15m</div>
                 </div>
                 <div style="border-left: 1px solid #E2E8F0; border-right: 1px solid #E2E8F0;">
-                    <div style="font-size: 10px; color: var(--accent); text-transform: uppercase; font-weight: 800;">Tiempo Restante</div>
-                    <div id="mapCountdown" style="font-size: 14px; font-weight: 900; color: var(--accent); font-family: monospace;">01h 40m 19s</div>
+                    <div style="font-size: 10px; color: var(--accent); text-transform: uppercase; font-weight: 700; letter-spacing: 0.3px;">Tiempo Restante</div>
+                    <div id="mapCountdown" style="font-size: 14px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: 2px;">01h 40m 19s</div>
                 </div>
                 <div>
-                    <div style="font-size: 10px; color: #64748B; text-transform: uppercase; font-weight: 700;">Estado</div>
-                    <div style="font-size: 13px; font-weight: 800; color: var(--accent);">En ruta</div>
+                    <div style="font-size: 10px; color: #64748B; text-transform: uppercase; font-weight: 600; letter-spacing: 0.3px;">Estado</div>
+                    <div style="font-size: 13px; font-weight: 700; color: var(--accent); margin-top: 2px;">En ruta</div>
                 </div>
             </div>
         </div>
@@ -6217,49 +6230,49 @@
             <span class="signal-bars"><span></span><span></span><span></span><span></span></span>
         </div>
 
-        <h2 style="color:#0F172A;font-size:21px;font-weight:900;margin:0 0 4px 0;letter-spacing:-0.3px;">Wi-Fi de Alta Velocidad</h2>
-        <p style="color:#64748B;font-size:13px;margin:0 0 18px 0;">Toca el botón para copiar la clave y conectarte en 1 paso</p>
+        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 5px 0;letter-spacing:-0.3px;">Wi-Fi de Alta Velocidad</h2>
+        <p style="color:#64748B;font-size:13.5px;font-weight:400;line-height:1.45;margin:0 0 18px 0;">Toca el botón para copiar la clave y conectarte en 1 paso</p>
 
         <div id="wifiCredBox" class="wifi-cred-box">
             <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #E2E8F0;margin-bottom:12px;">
                 <div>
-                    <div style="color:#64748B;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Red del Autobús</div>
-                    <div style="color:#0F172A;font-size:15px;font-weight:900;margin-top:2px;">Red-Unidad-04</div>
+                    <div style="color:#64748B;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;">Red del Autobús</div>
+                    <div style="color:#0F172A;font-size:15px;font-weight:700;letter-spacing:-0.1px;margin-top:2px;">Red-Unidad-04</div>
                 </div>
-                <span style="background:#FFFFFF;border:1px solid #E2E8F0;color:#0F172A;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">5 GHz &middot; Rápida</span>
+                <span style="background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;">5 GHz &middot; Rápida</span>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <div>
-                    <div style="color:#64748B;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">Contraseña</div>
-                    <div style="color:#64748B;font-size:11.5px;margin-top:2px;">Toca para copiar</div>
+                    <div style="color:#64748B;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:0.4px;">Contraseña</div>
+                    <div style="color:#64748B;font-size:11.5px;font-weight:400;margin-top:2px;">Toca para copiar</div>
                 </div>
                 <div class="wifi-pass-pill" onclick="copiarClaveWifi()" title="Copiar contraseña">
                     <span id="claveWifiTexto">viaje2026</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                 </div>
             </div>
         </div>
 
         <button id="btnCopiarWifi" class="wifi-copy-btn" onclick="copiarClaveWifi()">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             <span id="btnCopiarWifiLabel">Copiar contraseña y conectar</span>
         </button>
-        <button id="busWifiCloseBtn" onclick="cerrarModalWifi()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:700;width:100%;cursor:pointer;">Listo, cerrar</button>
+        <button id="busWifiCloseBtn" onclick="cerrarModalWifi()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Listo, cerrar</button>
     </div>
 </div>
 
 <!-- CODIGO MODAL -->
 <div id="codigoModal" style="position:fixed;top:42px;left:0;right:0;bottom:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
     <div style="width:100%;max-width:340px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:24px;padding:26px 22px;box-shadow:0 20px 40px rgba(15,23,42,0.18);">
-        <p style="color:#64748B;font-size:13px;margin-bottom:4px;">Tu cup&oacute;n exclusivo para</p>
-        <h2 id="codigoNegocio" style="color:#0F172A;font-size:21px;font-weight:900;margin:0 0 20px 0;"></h2>
-        <div style="background:var(--accent-soft);border:2px solid var(--accent);border-radius:16px;padding:20px;margin-bottom:12px;">
-            <p style="color:#64748B;font-size:11px;font-weight:700;margin:0 0 6px 0;letter-spacing:1.5px;">TU C&Oacute;DIGO</p>
-            <div id="codigoTexto" style="color:var(--accent);font-size:28px;font-weight:900;font-family:monospace;letter-spacing:2px;">VIAJE-001</div>
+        <p style="color:#64748B;font-size:13px;font-weight:500;margin-bottom:4px;">Tu cup&oacute;n exclusivo para</p>
+        <h2 id="codigoNegocio" style="color:#0F172A;font-size:20px;font-weight:700;letter-spacing:-0.2px;margin:0 0 20px 0;"></h2>
+        <div style="background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:16px;padding:20px;margin-bottom:12px;">
+            <p style="color:#64748B;font-size:11px;font-weight:600;margin:0 0 6px 0;letter-spacing:1.2px;">TU C&Oacute;DIGO</p>
+            <div id="codigoTexto" style="color:var(--accent);font-size:26px;font-weight:800;letter-spacing:1.5px;">VIAJE-001</div>
         </div>
-        <p style="color:#64748B;font-size:12px;margin-bottom:22px;">Canj&eacute;alo al regresar &middot; encavigo.com</p>
-        <button id="btnEscanearCaja" onclick="simularCanjeDemo()" style="background:var(--accent);color:white;border:none;padding:15px 32px;border-radius:999px;font-size:16px;font-weight:800;width:100%;margin-bottom:8px;cursor:pointer;box-shadow:0 6px 16px var(--accent-shadow);">Simular canje</button>
-        <button onclick="document.getElementById('codigoModal').style.display='none'" style="background:#F1F5F9;color:#475569;border:none;padding:12px 30px;border-radius:999px;font-size:14px;font-weight:700;width:100%;cursor:pointer;">Cerrar</button>
+        <p style="color:#64748B;font-size:12.5px;font-weight:400;margin-bottom:22px;">Canj&eacute;alo al regresar &middot; encavigo.com</p>
+        <button id="btnEscanearCaja" onclick="simularCanjeDemo()" style="background:var(--accent);color:white;border:none;padding:15px 32px;border-radius:999px;font-size:15.5px;font-weight:700;width:100%;margin-bottom:8px;cursor:pointer;box-shadow:0 6px 16px var(--accent-shadow);">Simular canje</button>
+        <button id="couponCloseBtn" onclick="document.getElementById('codigoModal').style.display='none'" style="background:#F1F5F9;color:#475569;border:none;padding:12px 30px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Cerrar</button>
     </div>
 </div>
 
@@ -6389,17 +6402,17 @@
         const feed = document.getElementById('mainFeed');
         let html = '';
         TARJETAS_EJEMPLO.forEach(item => {
-            const btnStyle = 'border:none; width:100%; background: var(--accent); box-shadow: 0 8px 20px var(--accent-shadow);';
+            const btnStyle = 'border:none; width:100%; background: var(--accent); box-shadow: 0 8px 20px var(--accent-shadow); font-weight: 700; font-size: 15.5px; letter-spacing: -0.1px;';
             html += `
             <article class="immersive-card">
                 <div class="card-bg" style="background-image: url('${item.img}'); background-size: cover; background-position: center;"></div>
                 <div class="card-overlay" style="background: linear-gradient(to top, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.35) 50%, rgba(15,23,42,0.08) 100%);"></div>
                 <div class="card-ui">
-                    <div class="card-badge" style="background: rgba(255, 255, 255, 0.94); border-color: #E2E8F0; color: var(--accent); font-weight: 800;">
+                    <div class="card-badge" style="background: rgba(255, 255, 255, 0.95); border-color: #E2E8F0; color: var(--accent); font-weight: 700; font-size: 11px; letter-spacing: 0.3px;">
                         ${item.badge}
                     </div>
-                    <h2 class="card-headline">${item.title}</h2>
-                    <p class="card-body">${item.desc}</p>
+                    <h2 class="card-headline" style="font-weight: 800; letter-spacing: -0.6px;">${item.title}</h2>
+                    <p class="card-body" style="font-weight: 400; line-height: 1.5; font-size: 15px;">${item.desc}</p>
                     <button class="swipe-btn" onclick="ejecutarAccionTarjeta('${item.id}')" style="${btnStyle}">
                         ${item.btnText}
                     </button>
