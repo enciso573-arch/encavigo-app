@@ -6078,6 +6078,134 @@
     box-shadow: 0 0 0 2px #FFFFFF;
     animation: wifiDotBlink 1.8s infinite;
   }
+
+  /* ====== CAJONES ANIMADOS DE ITINERARIO, CARTELERA Y CALIFICACIÓN ====== */
+  .soft-sheet-backdrop {
+    position: fixed;
+    top: 42px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 16px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+  .soft-sheet-backdrop.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .soft-sheet-card {
+    width: 100%;
+    max-width: 390px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 30px;
+    padding: 14px 22px 24px 22px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transform: translateY(48px) scale(0.95);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-bottom: 8px;
+  }
+  .soft-sheet-backdrop.open .soft-sheet-card {
+    transform: translateY(0) scale(1);
+  }
+  .itinerary-timeline {
+    text-align: left;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .itin-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .itin-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: 12px;
+    margin-top: 1px;
+  }
+  .movie-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+  }
+  .movie-option.voted {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .star-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0 18px 0;
+  }
+  .star-btn {
+    font-size: 36px;
+    color: #CBD5E1;
+    cursor: pointer;
+    background: none;
+    border: none;
+    line-height: 1;
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+  .star-btn.active {
+    color: #F59E0B;
+    transform: scale(1.12);
+  }
+  .rate-tag {
+    display: inline-block;
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .rate-tag.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
 </style>
 
 </head>
@@ -6124,14 +6252,20 @@
 
 <div class="app-container" style="padding-top: 42px;">
 
-    <!-- BANNER SUPERIOR DE RUTA EN VIVO -->
-    <div id="scratchBanner" class="scratch-banner" onclick="openMap()" style="display: block; font-weight: 600; letter-spacing: 0; line-height: 1.4; cursor: pointer; padding: 11px 16px; border-radius: 16px;">
-        <div style="font-size: 10.5px; text-transform: uppercase; color: var(--accent); font-weight: 700; letter-spacing: 0.4px;">
-            <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:6px;"></span>RUTA EN VIVO &middot; TOCA PARA VER EL MAPA
+    <!-- BANNER SUPERIOR DE RUTA EN VIVO + BOTÓN DE ITINERARIO -->
+    <div id="scratchBanner" class="scratch-banner" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; letter-spacing: 0; line-height: 1.35; cursor: pointer; padding: 10px 14px; border-radius: 16px; text-align: left;">
+        <div onclick="openMap()" style="flex: 1; min-width: 0;">
+            <div style="font-size: 10px; text-transform: uppercase; color: var(--accent); font-weight: 700; letter-spacing: 0.4px;">
+                <span style="display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--accent); margin-right:5px;"></span>RUTA EN VIVO &middot; VER MAPA
+            </div>
+            <div style="font-size: 13px; font-weight: 600; margin-top: 2px; color: #334155; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                Faltan: <span id="bannerCountdown" style="color:var(--accent); font-weight: 700; font-variant-numeric: tabular-nums;">01h 40m 19s</span> &middot; Cita: <strong style="color:#0F172A; font-weight:700;">18:15h</strong>
+            </div>
         </div>
-        <div style="font-size: 13.5px; font-weight: 600; margin-top: 3px; color: #334155;">
-            Recorrido: <strong style="font-weight: 700; color: #0F172A;">02h 15m</strong> &nbsp;&middot;&nbsp; Faltan: <span id="bannerCountdown" style="color:var(--accent); font-weight: 700; font-variant-numeric: tabular-nums;">01h 40m 19s</span>
-        </div>
+        <button id="busItineraryBannerBtn" onclick="abrirModalItinerario()" type="button" style="background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); border-radius: 999px; padding: 7px 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0; display: flex; align-items: center; gap: 4px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Itinerario
+        </button>
     </div>
 
     <!-- HEADER PRINCIPAL NÍTIDO Y SUAVE -->
@@ -6139,9 +6273,9 @@
         <div class="header-left">
             <svg class="mark app-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 227" aria-hidden="true" focusable="false" style="filter:none;"><use href="#egMarkOfficial"/></svg>
             <div class="header-brand-stack" style="margin-left: 4px; gap: 2px;">
-                <span class="header-title" style="font-size: 16px; font-weight: 700; letter-spacing: -0.3px; color: #0F172A; text-shadow: none;">AQUÍ VA TU MARCA</span>
-                <button onclick="openMap()" class="header-location" type="button">
-                    <span class="loc-text" style="max-width: 210px; font-size: 11.5px; font-weight: 500; color: #64748B; text-shadow: none;">
+                <span class="header-title" style="font-size: 15.5px; font-weight: 700; letter-spacing: -0.3px; color: #0F172A; text-shadow: none;">AQUÍ VA TU MARCA</span>
+                <button onclick="abrirModalItinerario()" class="header-location" type="button">
+                    <span class="loc-text" style="max-width: 200px; font-size: 11px; font-weight: 500; color: #64748B; text-shadow: none;">
                         por <strong style="color:#29374E; font-weight:700;">Encavi</strong><strong style="color:#F07150; font-weight:700;">GO</strong> &middot; Unidad #04
                     </span>
                 </button>
@@ -6152,6 +6286,12 @@
             <button id="busWifiQuickBtn" onclick="abrirModalWifi()" aria-label="Conectar Wi-Fi" class="header-icon-btn wifi-header-btn" title="Wi-Fi a bordo" type="button">
                 <span class="wifi-header-dot"></span>
                 <svg viewBox="0 0 24 24"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 12.8 9.5 12 12 12s4.7.8 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.8 7.6 16.1 6 12 6S4.2 7.6 1.5 10.1z"/></svg>
+            </button>
+            <button id="busItineraryQuickBtn" onclick="abrirModalItinerario()" aria-label="Itinerario del viaje" class="header-icon-btn" title="Itinerario y horarios" type="button">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </button>
+            <button id="busRateQuickBtn" onclick="abrirModalCalificar()" aria-label="Calificar viaje" class="header-icon-btn" title="Calificar servicio" type="button">
+                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
             </button>
             <button id="busMapToggleBtn" onclick="openMap()" aria-label="Ver ruta en mapa" class="header-icon-btn" title="Ver ruta en vivo" type="button">
                 <svg viewBox="0 0 24 24"><path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/></svg>
@@ -6261,6 +6401,132 @@
     </div>
 </div>
 
+<!-- 1. CAJÓN DE ITINERARIO Y AVISO DE REGRESO DEL CHOFER / GUÍA -->
+<div id="itinerarioModal" class="soft-sheet-backdrop" onclick="if(event.target.id==='itinerarioModal') cerrarModalItinerario()">
+    <div class="soft-sheet-card">
+        <div class="wifi-handle"></div>
+        <div class="wifi-status-pill">
+            <span class="wifi-live-dot"></span>
+            UNIDAD #04 &middot; OPERADOR: CARLOS M.
+        </div>
+        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 4px 0;letter-spacing:-0.3px;">Itinerario y Regreso</h2>
+        <p style="color:#64748B;font-size:13.5px;font-weight:400;margin:0 0 16px 0;">Horarios oficiales para que nadie se quede</p>
+
+        <div class="itinerary-timeline">
+            <div class="itin-step">
+                <div class="itin-dot">01</div>
+                <div>
+                    <div style="font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;">Salida Confirmada &middot; 08:00 hrs</div>
+                    <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Trayecto directo en ruta</div>
+                    <div style="font-size:12.5px;color:#475569;">Unidad climatizada con pantallas y Wi-Fi activo</div>
+                </div>
+            </div>
+            <div class="itin-step">
+                <div class="itin-dot">02</div>
+                <div>
+                    <div style="font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;">Cita para abordar &middot; 18:15 hrs</div>
+                    <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Punto de reunión: Estacionamiento Zona B</div>
+                    <div style="font-size:12.5px;color:#475569;">Salida puntual de regreso a las <strong>18:30 hrs</strong></div>
+                </div>
+            </div>
+            <div class="itin-step">
+                <div class="itin-dot">03</div>
+                <div>
+                    <div style="font-size:11px;font-weight:600;color:#64748B;text-transform:uppercase;">Llegada a Vallarta / Bahía &middot; 20:30 hrs</div>
+                    <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Tus cupones quedan activos</div>
+                    <div style="font-size:12.5px;color:#475569;">Canjéalos en restaurantes y negocios de encavigo.com</div>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="contactarCoordinador()" class="wifi-copy-btn" style="margin-bottom:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span>WhatsApp del Coordinador / Chofer</span>
+        </button>
+        <button onclick="cerrarModalItinerario()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Entendido, cerrar</button>
+    </div>
+</div>
+
+<!-- 2. CAJÓN DE CARTELERA EN PANTALLAS A BORDO -->
+<div id="carteleraModal" class="soft-sheet-backdrop" onclick="if(event.target.id==='carteleraModal') cerrarModalCartelera()">
+    <div class="soft-sheet-card">
+        <div class="wifi-handle"></div>
+        <div class="wifi-status-pill">
+            <span class="wifi-live-dot"></span>
+            EN PANTALLAS DEL AUTOBÚS &middot; SEÑAL HD
+        </div>
+        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 4px 0;letter-spacing:-0.3px;">Cine y Series a Bordo</h2>
+        <p style="color:#64748B;font-size:13.5px;font-weight:400;margin:0 0 14px 0;">Vota por la siguiente película en las pantallas del techo</p>
+
+        <div id="movieOpt1" class="movie-option voted" onclick="votarPelicula(1)">
+            <div>
+                <div style="font-size:10.5px;font-weight:700;color:var(--accent);text-transform:uppercase;">Reproduciendo ahora &middot; Pantallas</div>
+                <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Spider-Man: A Través del Spider-Verso</div>
+            </div>
+            <span id="movieBadge1" style="background:var(--accent);color:#FFFFFF;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">En vivo</span>
+        </div>
+
+        <div id="movieOpt2" class="movie-option" onclick="votarPelicula(2)">
+            <div>
+                <div style="font-size:10.5px;font-weight:600;color:#64748B;text-transform:uppercase;">Siguiente función &middot; Toca para votar</div>
+                <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Top Gun: Maverick (Acción)</div>
+            </div>
+            <span id="movieBadge2" style="background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;">18 votos</span>
+        </div>
+
+        <div id="movieOpt3" class="movie-option" onclick="votarPelicula(3)">
+            <div>
+                <div style="font-size:10.5px;font-weight:600;color:#64748B;text-transform:uppercase;">Siguiente función &middot; Toca para votar</div>
+                <div style="font-size:14.5px;font-weight:700;color:#0F172A;">Mi Villano Favorito 4 (Familiar)</div>
+            </div>
+            <span id="movieBadge3" style="background:#FFFFFF;border:1px solid #E2E8F0;color:#334155;font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;">14 votos</span>
+        </div>
+
+        <div style="background:#F8FAFC;border:1px dashed var(--accent);border-radius:16px;padding:12px 14px;margin:12px 0 14px 0;text-align:left;">
+            <div style="font-size:12px;font-weight:700;color:#0F172A;">¿Te gustó el sistema de cine del autobús?</div>
+            <div style="font-size:12px;color:#475569;margin-top:2px;">Instalamos todas las plataformas en la TV de tu casa por <strong>$449/mes</strong> con EncaviGO.</div>
+        </div>
+
+        <button onclick="ejecutarAccionTarjeta('streaming-encavigo')" class="wifi-copy-btn" style="margin-bottom:8px;">
+            <span>Quiero Streaming EncaviGO en mi casa</span>
+        </button>
+        <button onclick="cerrarModalCartelera()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Cerrar cartelera</button>
+    </div>
+</div>
+
+<!-- 3. CAJÓN DE CALIFICACIÓN DEL VIAJE Y DEL OPERADOR -->
+<div id="calificarModal" class="soft-sheet-backdrop" onclick="if(event.target.id==='calificarModal') cerrarModalCalificar()">
+    <div class="soft-sheet-card">
+        <div class="wifi-handle"></div>
+        <div class="wifi-status-pill">
+            <span class="wifi-live-dot"></span>
+            BUZÓN DIRECTO DE LA FLOTILLA
+        </div>
+        <h2 style="color:#0F172A;font-size:20px;font-weight:700;margin:0 0 4px 0;letter-spacing:-0.3px;">¿Cómo va tu viaje hoy?</h2>
+        <p style="color:#64748B;font-size:13.5px;font-weight:400;margin:0;">Evalúa la limpieza, el clima y la atención del operador</p>
+
+        <div class="star-row" id="starRow">
+            <button type="button" class="star-btn active" onclick="setEstrellas(1)">&#9733;</button>
+            <button type="button" class="star-btn active" onclick="setEstrellas(2)">&#9733;</button>
+            <button type="button" class="star-btn active" onclick="setEstrellas(3)">&#9733;</button>
+            <button type="button" class="star-btn active" onclick="setEstrellas(4)">&#9733;</button>
+            <button type="button" class="star-btn active" onclick="setEstrellas(5)">&#9733;</button>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:18px;">
+            <span class="rate-tag selected" onclick="this.classList.toggle('selected')">Aire acondicionado agradable</span>
+            <span class="rate-tag selected" onclick="this.classList.toggle('selected')">Unidad limpia</span>
+            <span class="rate-tag selected" onclick="this.classList.toggle('selected')">Manejo seguro</span>
+            <span class="rate-tag" onclick="this.classList.toggle('selected')">Buen Wi-Fi y películas</span>
+        </div>
+
+        <button id="btnEnviarCalif" onclick="enviarCalificacion()" class="wifi-copy-btn" style="margin-bottom:8px;">
+            <span id="btnEnviarCalifLabel">Enviar calificación de mi viaje</span>
+        </button>
+        <button onclick="cerrarModalCalificar()" style="background:#F1F5F9;color:#475569;border:none;padding:12px 24px;border-radius:999px;font-size:14px;font-weight:600;width:100%;cursor:pointer;">Cerrar</button>
+    </div>
+</div>
+
 <!-- CODIGO MODAL -->
 <div id="codigoModal" style="position:fixed;top:42px;left:0;right:0;bottom:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(4px);z-index:10000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">
     <div style="width:100%;max-width:340px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:24px;padding:26px 22px;box-shadow:0 20px 40px rgba(15,23,42,0.18);">
@@ -6337,6 +6603,66 @@
         document.getElementById('wifiModal').classList.remove('open');
     }
 
+    function abrirModalItinerario() {
+        document.getElementById('itinerarioModal').classList.add('open');
+    }
+
+    function cerrarModalItinerario() {
+        document.getElementById('itinerarioModal').classList.remove('open');
+    }
+
+    function abrirModalCartelera() {
+        document.getElementById('carteleraModal').classList.add('open');
+    }
+
+    function cerrarModalCartelera() {
+        document.getElementById('carteleraModal').classList.remove('open');
+    }
+
+    function abrirModalCalificar() {
+        document.getElementById('calificarModal').classList.add('open');
+    }
+
+    function cerrarModalCalificar() {
+        document.getElementById('calificarModal').classList.remove('open');
+    }
+
+    function contactarCoordinador() {
+        window.open('https://wa.me/523221592596?text=Hola%2C%20soy%20pasajero%20de%20la%20Unidad%20%2304%20y%20tengo%20una%20consulta%20sobre%20el%20horario%20de%20regreso', '_blank', 'noopener');
+    }
+
+    function votarPelicula(num) {
+        for (let i = 1; i <= 3; i++) {
+            const el = document.getElementById('movieOpt' + i);
+            if (el) el.classList.toggle('voted', i === num);
+        }
+        if (num === 2) {
+            document.getElementById('movieBadge2').textContent = '✓ 19 votos';
+            document.getElementById('movieBadge2').style.background = 'var(--accent)';
+            document.getElementById('movieBadge2').style.color = '#FFFFFF';
+        } else if (num === 3) {
+            document.getElementById('movieBadge3').textContent = '✓ 15 votos';
+            document.getElementById('movieBadge3').style.background = 'var(--accent)';
+            document.getElementById('movieBadge3').style.color = '#FFFFFF';
+        }
+    }
+
+    function setEstrellas(n) {
+        const stars = document.querySelectorAll('#starRow .star-btn');
+        stars.forEach((btn, idx) => {
+            btn.classList.toggle('active', idx < n);
+        });
+    }
+
+    function enviarCalificacion() {
+        const lbl = document.getElementById('btnEnviarCalifLabel');
+        if (lbl) lbl.textContent = '✓ ¡Gracias! Tu opinión fue enviada';
+        setTimeout(() => {
+            cerrarModalCalificar();
+            if (lbl) lbl.textContent = 'Enviar calificación de mi viaje';
+        }, 1400);
+    }
+
     function copiarClaveWifi() {
         const label = document.getElementById('btnCopiarWifiLabel');
         const box = document.getElementById('wifiCredBox');
@@ -6386,15 +6712,37 @@
             lng: -105.2312
         },
         {
+            id: 'cine-a-bordo',
+            badge: 'EN PANTALLAS DEL AUTOBÚS · HD',
+            title: 'Cartelera de Cine a Bordo',
+            desc: 'Mira qué película está pasando en las pantallas de tu autobús y vota por la siguiente función.',
+            img: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&auto=format&fit=crop&q=80',
+            accion: 'cartelera',
+            btnText: 'Ver cartelera y votar película',
+            lat: 20.6510,
+            lng: -105.2210
+        },
+        {
             id: 'streaming-encavigo',
             badge: 'BENEFICIO EXCLUSIVO · ENCAVIGO',
             title: 'Streaming en tu Casa',
-            desc: 'Todas tus plataformas de cine y series en la TV de tu hogar sin bloqueos por $449 al mes.',
+            desc: '¿Te gustó el cine del autobús? Instala todas las plataformas en la TV de tu hogar por $449 al mes.',
             img: 'https://images.unsplash.com/photo-1585647347483-22b66260dfff?w=900&auto=format&fit=crop&q=80',
             accion: 'streaming',
             btnText: 'Solicitar promoción por WhatsApp',
             lat: 20.6415,
             lng: -105.2180
+        },
+        {
+            id: 'renta-autobus',
+            badge: 'VIAJES Y EXCURSIONES · COTIZA',
+            title: '¿Organizas un Viaje Grupal?',
+            desc: 'Renta nuestras unidades con Wi-Fi de alta velocidad, pantallas HD, aire acondicionado y seguro de viajero.',
+            img: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=900&auto=format&fit=crop&q=80',
+            accion: 'renta',
+            btnText: 'Cotizar renta de autobús por WhatsApp',
+            lat: 20.6450,
+            lng: -105.2240
         }
     ];
 
@@ -6429,6 +6777,10 @@
         if (!item) return;
         if (item.accion === 'streaming') {
             window.open('https://wa.me/523221592596?text=Hola%2C%20viajo%20en%20el%20autob%C3%BAs%20y%20quiero%20la%20promoci%C3%B3n%20de%20Streaming%20EncaviGO%20para%20mi%20casa', '_blank', 'noopener');
+        } else if (item.accion === 'cartelera') {
+            abrirModalCartelera();
+        } else if (item.accion === 'renta') {
+            window.open('https://wa.me/523221592596?text=Hola%2C%20viajo%20a%20bordo%20de%20la%20Unidad%20%2304%20y%20me%20interesa%20cotizar%20la%20renta%20de%20un%20autob%C3%BAs%20para%20un%20viaje%20grupal', '_blank', 'noopener');
         } else {
             negocioActual = item.title;
             document.getElementById('codigoNegocio').innerText = item.title;
