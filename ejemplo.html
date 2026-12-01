@@ -5658,6 +5658,7 @@
     --accent-soft: #ECFDF5;
     --accent-border: rgba(5, 150, 105, 0.28);
     --accent-shadow: rgba(5, 150, 105, 0.24);
+    --accent-2: #0EA5E9;
     --accent-text: #FFFFFF;
     --secondary: #059669;
     --text-primary: #0F172A;
@@ -6162,6 +6163,522 @@
     background: var(--accent);
     box-shadow: 0 0 0 2px #FFFFFF;
   }
+
+  /* ====== CINE A BORDO 100% LOCAL (INTEGRADO DESDE PREVIEW_DISENO_ENCAVIGO) ====== */
+  #cineBordoModal {
+    position: fixed;
+    top: 42px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 10500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  #cineBordoModal.open {
+    display: flex;
+  }
+  .cb-shell {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    height: 100%;
+    background: #F6F8FB;
+    color: #0F172A;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 55px rgba(15, 23, 42, 0.28);
+  }
+  /* 1. Pantalla de bienvenida y carga */
+  .cb-welcome-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(circle at 20% 15%, var(--accent-soft) 0%, #F8FAFC 48%, #EEF2F7 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cb-welcome-overlay.is-hidden {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .cb-welcome-card {
+    width: 100%;
+    max-width: 360px;
+    padding: 32px 24px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1.5px solid #FFFFFF;
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.10), 0 2px 12px rgba(15, 23, 42, 0.04);
+    text-align: center;
+  }
+  .cb-spinner-wrap {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 18px;
+  }
+  .cb-ring {
+    position: absolute;
+    border-radius: 50%;
+  }
+  .cb-ring-outer {
+    inset: 0;
+    border: 4px solid #E2E8F0;
+    border-top-color: var(--accent);
+    border-right-color: var(--accent-2);
+    animation: cbSpin 1.15s linear infinite;
+  }
+  .cb-ring-inner {
+    inset: 11px;
+    border: 3.5px solid #F1F5F9;
+    border-bottom-color: var(--accent);
+    border-left-color: #1E293B;
+    animation: cbSpinRev 1.55s linear infinite;
+  }
+  .cb-logo-badge {
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+  }
+  @keyframes cbSpin { to { transform: rotate(360deg); } }
+  @keyframes cbSpinRev { to { transform: rotate(-360deg); } }
+  .cb-kicker {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .cb-progress-track {
+    width: 100%;
+    max-width: 260px;
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 99px;
+    margin: 0 auto 10px;
+    overflow: hidden;
+  }
+  .cb-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transition: width 0.25s ease;
+  }
+  .cb-enter-btn {
+    margin-top: 16px;
+    background: var(--accent);
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 26px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 20px var(--accent-shadow);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+    pointer-events: none;
+  }
+  .cb-enter-btn.is-ready {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* 2. Catálogo principal */
+  .cb-app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .cb-app-shell.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .cb-header {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #E2E8F0;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .cb-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .cb-back-btn {
+    border: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    color: #0F172A;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .cb-local-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .cb-local-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: cbPulseDot 1.6s infinite;
+  }
+  @keyframes cbPulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.35); opacity: 0.45; }
+  }
+  .cb-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .cb-search-input {
+    width: 100%;
+    background: #F1F5F9;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 10px 64px 10px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #0F172A;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+  .cb-search-input:focus {
+    background: #FFFFFF;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .cb-search-clear {
+    position: absolute;
+    right: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: none;
+    background: #E2E8F0;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+  }
+  .cb-search-clear.visible { display: inline-block; }
+  .cb-genre-pills {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .cb-genre-pills::-webkit-scrollbar { display: none; }
+  .cb-genre-chip {
+    border: 1px solid #E2E8F0;
+    background: #FFFFFF;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .cb-genre-chip.active {
+    background: #0F172A;
+    color: #FFFFFF;
+    border-color: #0F172A;
+  }
+  .cb-catalog-body {
+    padding: 16px 16px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .cb-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+  }
+  .cb-row-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .cb-row-count {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #64748B;
+    background: #E2E8F0;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .cb-carousel-track {
+    display: flex;
+    gap: 11px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    padding: 6px 2px 12px;
+    scrollbar-width: none;
+  }
+  .cb-carousel-track::-webkit-scrollbar { display: none; }
+  .cb-nf-card {
+    flex: 0 0 138px;
+    scroll-snap-align: start;
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 7px;
+    cursor: pointer;
+    transition: transform 0.22s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+    user-select: none;
+  }
+  .cb-nf-card:hover {
+    background: #0F172A;
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px var(--accent-shadow);
+    transform: translateY(-3px);
+  }
+  .cb-nf-card:hover .cb-nf-title { color: #FFFFFF; }
+  .cb-nf-card:hover .cb-nf-sub { color: #CBD5E1; }
+  .cb-nf-poster {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    border-radius: 11px;
+    overflow: hidden;
+    margin-bottom: 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px;
+    color: #FFFFFF;
+  }
+  .cb-nf-poster-art {
+    position: absolute;
+    inset: 0;
+    opacity: 0.22;
+    background-image: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.65), transparent 55%);
+  }
+  .cb-nf-poster-label {
+    position: relative;
+    z-index: 2;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.40);
+  }
+  .cb-nf-year {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    z-index: 3;
+    background: rgba(15, 23, 42, 0.84);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .cb-nf-year.is-new {
+    background: var(--accent);
+  }
+  .cb-nf-score {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0F172A;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .cb-nf-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+  }
+  .cb-nf-sub {
+    font-size: 11px;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+    padding: 0 2px 2px;
+  }
+  .cb-search-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 11px;
+  }
+
+  /* 3. Modal de detalle */
+  .cb-detail-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 110;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .cb-detail-backdrop.is-open { display: flex; }
+  .cb-detail-modal {
+    width: 100%;
+    max-width: 370px;
+    background: #FFFFFF;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 26px 65px rgba(15, 23, 42, 0.28);
+  }
+  .cb-detail-banner {
+    height: 140px;
+    padding: 15px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #FFFFFF;
+  }
+  .cb-meta-tag {
+    background: #F1F5F9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .cb-meta-tag.accent {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+  }
+
+  /* 4. Reproductor con animación de buffering EncaviGO */
+  .cb-player-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 120;
+    background: #0B1120;
+    color: #FFFFFF;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .cb-player-overlay.is-open { display: flex; }
+  .cb-buffer-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: rgba(11, 17, 32, 0.78);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+  .cb-buffer-overlay.is-active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .cb-buffer-core {
+    position: absolute;
+    inset: 18px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.96);
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    animation: cbLogoBreathe 1.8s ease-in-out infinite;
+  }
+  @keyframes cbLogoBreathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  .cb-playing-pill {
+    position: relative;
+    z-index: 2;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 13px;
+    font-weight: 500;
+    color: #E2E8F0;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  .cb-playing-pill.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
 
 </head>
@@ -6238,7 +6755,10 @@
             </div>
         </div>
 
-        <div class="header-right" style="gap: 6px;">
+        <div class="header-right" style="gap: 5px;">
+            <button id="busCineQuickBtn" onclick="abrirCineBordo()" aria-label="Cine a bordo" class="header-icon-btn" title="Cine a bordo (Películas locales)" type="button">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
             <button id="busWifiQuickBtn" onclick="abrirModalWifi()" aria-label="Conectar Wi-Fi" class="header-icon-btn wifi-header-btn" title="Wi-Fi a bordo" type="button">
                 <span class="wifi-header-dot"></span>
                 <svg viewBox="0 0 24 24"><path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 12.8 9.5 12 12 12s4.7.8 6.3 2.3l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zM1.5 10.1l1.4 1.4C5.3 9.3 8.5 8 12 8s6.7 1.3 9.1 3.5l1.4-1.4C19.8 7.6 16.1 6 12 6S4.2 7.6 1.5 10.1z"/></svg>
@@ -6393,56 +6913,122 @@
     </div>
 </div>
 
-<!-- 3. CARTELERA: ESTILO APPLE TV+ / NETFLIX CON PÓSTERS VISUALES -->
-<div id="carteleraModal" class="soft-sheet-backdrop" onclick="if(event.target.id==='carteleraModal') cerrarModalCartelera()">
-    <div class="soft-sheet-card">
-        <button class="sheet-close-x light" onclick="cerrarModalCartelera()">&times;</button>
-
-        <div class="cinema-hero">
-            <div style="position:relative;z-index:2;">
-                <span style="background:var(--accent);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:0.3px;text-transform:uppercase;">Ahora en pantallas del techo</span>
-                <div style="font-size:21px;font-weight:800;letter-spacing:-0.4px;margin-top:8px;">Spider-Man: Spider-Verso</div>
-                <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
-                    <div style="flex:1;height:5px;background:rgba(255,255,255,0.25);border-radius:999px;overflow:hidden;">
-                        <div style="width:62%;height:100%;background:var(--accent);border-radius:999px;"></div>
+<!-- 3. PORTAL COMPLETO DE CINE A BORDO 100% LOCAL (CON CATÁLOGO, BÚSQUEDA Y REPRODUCTOR) -->
+<div id="cineBordoModal">
+    <div class="cb-shell">
+        <!-- Animación de bienvenida y carga local -->
+        <section class="cb-welcome-overlay" id="cbWelcome">
+            <div class="cb-welcome-card">
+                <div class="cb-spinner-wrap">
+                    <div class="cb-ring cb-ring-outer"></div>
+                    <div class="cb-ring cb-ring-inner"></div>
+                    <div class="cb-logo-badge">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 227" style="width:100%;height:auto;display:block;"><use href="#egMarkOfficial"/></svg>
                     </div>
-                    <span style="font-size:11.5px;font-weight:600;color:#E2E8F0;">Faltan 42 min</span>
+                </div>
+                <div class="cb-kicker">Cine a bordo &middot; 100% local</div>
+                <div style="font-size:20px;font-weight:700;color:#0F172A;letter-spacing:-0.02em;line-height:1.2;">AQUÍ VA TU MARCA</div>
+                <div style="margin-top:5px;font-size:13px;font-weight:500;color:#64748B;">
+                    por <strong style="color:#29374E;font-weight:700;">Encavi</strong><strong style="color:#F07150;font-weight:700;">GO</strong> &middot; Unidad #04
+                </div>
+                <div style="margin:14px auto 20px;max-width:290px;font-size:12.5px;color:#475569;line-height:1.5;">
+                    Disfruta estrenos y películas recientes en Español Latino directo desde el servidor del autobús, sin gastar tus datos.
+                </div>
+                <div class="cb-progress-track">
+                    <div class="cb-progress-fill" id="cbWelcomeFill"></div>
+                </div>
+                <div style="font-size:11.5px;font-weight:500;color:#64748B;min-height:18px;" id="cbWelcomeStatus">Conectando al servidor local de la unidad...</div>
+                <button class="cb-enter-btn" id="cbWelcomeEnter" onclick="cbEnterCatalog()">Entrar al catálogo</button>
+            </div>
+        </section>
+
+        <!-- Catálogo principal de películas -->
+        <div class="cb-app-shell" id="cbAppShell">
+            <header class="cb-header">
+                <div class="cb-header-top">
+                    <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                        <button class="cb-back-btn" onclick="cerrarCineBordo()" type="button">&#8592; Volver</button>
+                        <div style="width:32px;height:20px;flex-shrink:0;display:flex;align-items:center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 227" style="width:100%;height:100%;display:block;"><use href="#egMarkOfficial"/></svg>
+                        </div>
+                        <div style="min-width:0;">
+                            <div style="font-size:13px;font-weight:700;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Cine a Bordo</div>
+                            <div style="font-size:10.5px;color:#64748B;">por <strong style="color:#29374E;">Encavi</strong><strong style="color:#F07150;">GO</strong></div>
+                        </div>
+                    </div>
+                    <div class="cb-local-badge">
+                        <span class="cb-local-dot"></span> Servidor Local
+                    </div>
+                </div>
+
+                <div class="cb-search-box">
+                    <input type="text" id="cbSearchInput" class="cb-search-input" placeholder="Buscar película, género o año (ej. 2026, acción)..." oninput="cbHandleSearch()">
+                    <button class="cb-search-clear" id="cbSearchClear" onclick="cbClearSearch()" type="button">Limpiar</button>
+                </div>
+
+                <div class="cb-genre-pills" id="cbGenrePills"></div>
+            </header>
+
+            <main class="cb-catalog-body" id="cbCatalogBody"></main>
+        </div>
+
+        <!-- Modal de detalle de película -->
+        <div class="cb-detail-backdrop" id="cbDetailBackdrop" onclick="cbCloseDetail()">
+            <div class="cb-detail-modal" onclick="event.stopPropagation()">
+                <div class="cb-detail-banner" id="cbDetailBanner">
+                    <button onclick="cbCloseDetail()" style="align-self:flex-end;border:none;background:rgba(15,23,42,0.42);color:#FFFFFF;font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;">Cerrar</button>
+                    <h2 id="cbDetailTitle" style="font-size:18.5px;font-weight:700;letter-spacing:-0.02em;text-shadow:0 2px 8px rgba(0,0,0,0.35);margin:0;"></h2>
+                </div>
+                <div style="padding:18px;">
+                    <div id="cbDetailMeta" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+                    <p id="cbDetailDesc" style="font-size:13px;line-height:1.55;color:#475569;margin:0 0 18px 0;"></p>
+                    <button onclick="cbOpenPlayer()" style="width:100%;border:none;background:var(--accent);color:#FFFFFF;padding:13px;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 22px var(--accent-shadow);">
+                        Reproducir ahora &middot; Español Latino
+                    </button>
                 </div>
             </div>
         </div>
 
-        <div style="padding:18px 20px 22px 20px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;">
-                <span style="font-size:14px;font-weight:700;color:#0F172A;">Elige la siguiente película</span>
-                <span style="font-size:12px;font-weight:600;color:var(--accent);">Toca un póster para votar</span>
+        <!-- Reproductor con animación de carga / buffering EncaviGO -->
+        <section class="cb-player-overlay" id="cbPlayerOverlay">
+            <div style="position:relative;z-index:4;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:linear-gradient(180deg, rgba(11,17,32,0.92), transparent);">
+                <div style="min-width:0;">
+                    <h3 id="cbPlayerTitle" style="font-size:14.5px;font-weight:700;color:#FFFFFF;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Película</h3>
+                    <p id="cbPlayerSub" style="font-size:11px;color:#94A3B8;margin:2px 0 0 0;">Servidor local &middot; Español Latino</p>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                    <button onclick="cbTriggerBuffering('Reconectando señal local...')" style="border:1px solid rgba(255,255,255,0.22);background:rgba(15,23,42,0.65);color:#F8FAFC;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;">Simular carga</button>
+                    <button onclick="cbClosePlayer()" style="border:1px solid rgba(255,255,255,0.22);background:rgba(15,23,42,0.65);color:#F8FAFC;font-size:11.5px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;">Salir</button>
+                </div>
             </div>
 
-            <div class="cinema-posters-grid">
-                <div id="movieOpt2" class="poster-card voted" onclick="votarPelicula(2)" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=600&auto=format&fit=crop&q=80');">
-                    <div style="position:relative;z-index:2;">
-                        <span id="movieBadge2" style="background:var(--accent);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:6px;">✓ 19 votos</span>
-                        <div style="font-size:14px;font-weight:700;line-height:1.2;">Top Gun: Maverick</div>
-                        <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">Acción &middot; 2h 10m</div>
+            <div style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+                <div id="cbPlayerBackdrop" style="position:absolute;inset:0;opacity:0.42;"></div>
+                <div class="cb-playing-pill" id="cbPlayingPill">Reproduciendo desde servidor local</div>
+
+                <div class="cb-buffer-overlay" id="cbBufferOverlay">
+                    <div style="position:relative;width:96px;height:96px;">
+                        <div class="cb-ring cb-ring-outer" style="border-width:3.5px;border-color:rgba(255,255,255,0.14);border-top-color:var(--accent);border-right-color:var(--accent-2);"></div>
+                        <div class="cb-ring cb-ring-inner" style="inset:9px;border-width:3px;border-color:rgba(255,255,255,0.08);border-bottom-color:var(--accent);border-left-color:#FFFFFF;"></div>
+                        <div class="cb-buffer-core">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 378 227" style="width:100%;height:auto;display:block;"><use href="#egMarkOfficial"/></svg>
+                        </div>
                     </div>
-                </div>
-
-                <div id="movieOpt3" class="poster-card" onclick="votarPelicula(3)" style="background-image:url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=80');">
-                    <div style="position:relative;z-index:2;">
-                        <span id="movieBadge3" style="background:rgba(255,255,255,0.22);backdrop-filter:blur(6px);color:#FFFFFF;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;display:inline-block;margin-bottom:6px;">14 votos</span>
-                        <div style="font-size:14px;font-weight:700;line-height:1.2;">Mi Villano Favorito 4</div>
-                        <div style="font-size:11px;color:#CBD5E1;margin-top:2px;">Familiar &middot; 1h 35m</div>
-                    </div>
+                    <div id="cbBufferTitle" style="font-size:13.5px;font-weight:600;color:#F8FAFC;">Cargando película...</div>
+                    <div style="font-size:11.5px;color:#94A3B8;">EncaviGO &middot; Cine a bordo</div>
                 </div>
             </div>
 
-            <div onclick="ejecutarAccionTarjeta('streaming-encavigo')" style="background:linear-gradient(135deg, #29374E 0%, #1E293B 100%);color:#FFFFFF;border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
-                <div>
-                    <div style="font-size:11px;font-weight:700;color:#F07150;text-transform:uppercase;">EncaviGO en tu Casa</div>
-                    <div style="font-size:13.5px;font-weight:700;margin-top:2px;">Todas las plataformas en tu TV por $449/mes</div>
+            <div style="position:relative;z-index:4;padding:16px 18px 20px;background:linear-gradient(0deg, rgba(11,17,32,0.94), transparent);display:flex;flex-direction:column;gap:9px;">
+                <div style="width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,0.18);overflow:hidden;">
+                    <div style="width:28%;height:100%;border-radius:99px;background:linear-gradient(90deg, var(--accent), var(--accent-2));"></div>
                 </div>
-                <span style="background:#F07150;color:#FFFFFF;font-size:12px;font-weight:700;padding:8px 12px;border-radius:12px;flex-shrink:0;">Lo quiero</span>
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:500;color:#94A3B8;">
+                    <span>00:24:18</span>
+                    <span id="cbPlayerDuration">2h 08m</span>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 </div>
 
@@ -6533,14 +7119,16 @@
             accent: '#059669',
             accentDark: '#047857',
             accentSoft: '#ECFDF5',
-            accentShadow: 'rgba(5, 150, 105, 0.28)'
+            accentShadow: 'rgba(5, 150, 105, 0.28)',
+            accent2: '#0EA5E9'
         },
         2: {
             nombre: 'Coral / Carmesí',
             accent: '#E11D48',
             accentDark: '#BE123C',
             accentSoft: '#FFF1F2',
-            accentShadow: 'rgba(225, 29, 72, 0.28)'
+            accentShadow: 'rgba(225, 29, 72, 0.28)',
+            accent2: '#FB923C'
         }
     };
 
@@ -6552,6 +7140,7 @@
         r.setProperty('--accent-dark', p.accentDark);
         r.setProperty('--accent-soft', p.accentSoft);
         r.setProperty('--accent-shadow', p.accentShadow);
+        r.setProperty('--accent-2', p.accent2);
 
         for (let i = 1; i <= 2; i++) {
             const b = document.getElementById('pbtn-' + i);
@@ -6585,11 +7174,216 @@
     }
 
     function abrirModalCartelera() {
-        document.getElementById('carteleraModal').classList.add('open');
+        abrirCineBordo();
     }
 
     function cerrarModalCartelera() {
-        document.getElementById('carteleraModal').classList.remove('open');
+        cerrarCineBordo();
+    }
+
+    /* ====== LÓGICA CINE A BORDO 100% LOCAL ====== */
+    const CB_MOVIES = [
+        { id: 1, title: "Misión: Horizonte Cero", year: 2026, isNew: true, score: "8.9", duration: "2h 08m", genre: "Acción", bg: "linear-gradient(135deg,#0f172a,#059669)", desc: "Un equipo de rescate cruza la frontera en una carrera contrarreloj para recuperar un satélite perdido antes del amanecer." },
+        { id: 2, title: "Spider-Man: Spider-Verso", year: 2025, isNew: true, score: "9.2", duration: "2h 15m", genre: "Familiar", bg: "linear-gradient(135deg,#991b1b,#1e1b4b)", desc: "Miles Morales viaja a través del multiverso donde se encuentra con un equipo de protectores encargados de cuidar su existencia." },
+        { id: 3, title: "Top Gun: Maverick", year: 2025, isNew: true, score: "8.8", duration: "2h 10m", genre: "Acción", bg: "linear-gradient(135deg,#1e3a8a,#f59e0b)", desc: "Tras más de treinta años de servicio, Maverick entrena a un nuevo escuadrón de pilotos para una misión imposible." },
+        { id: 4, title: "Mi Villano Favorito 4", year: 2025, isNew: true, score: "8.4", duration: "1h 35m", genre: "Familiar", bg: "linear-gradient(135deg,#eab308,#1d4ed8)", desc: "Gru, Lucy y las niñas dan la bienvenida a un nuevo miembro de la familia mientras enfrentan a un nuevo rival." },
+        { id: 5, title: "Velocidad Extrema 11", year: 2026, isNew: true, score: "8.3", duration: "2h 04m", genre: "Acción", bg: "linear-gradient(135deg,#111827,#dc2626)", desc: "Persecuciones en carretera abierta y un último golpe para proteger a la familia en tres continentes." },
+        { id: 6, title: "Vacaciones en Familia", year: 2026, isNew: true, score: "8.1", duration: "1h 46m", genre: "Comedia", bg: "linear-gradient(135deg,#0284c7,#10b981)", desc: "Un viaje en carretera rumbo a la playa se convierte en la aventura más caótica y divertida del año." },
+        { id: 7, title: "Duna: Parte Dos", year: 2024, isNew: false, score: "9.0", duration: "2h 46m", genre: "Ciencia Ficción", bg: "linear-gradient(135deg,#78350f,#d97706)", desc: "Paul Atreides se une a los Fremen para liderar la rebelión por el control del desierto de Arrakis." },
+        { id: 8, title: "Intensamente 2", year: 2024, isNew: false, score: "8.7", duration: "1h 36m", genre: "Familiar", bg: "linear-gradient(135deg,#7c3aed,#f97316)", desc: "Nuevas emociones llegan al cuartel general de Riley justo cuando entra a la adolescencia." },
+        { id: 9, title: "Un Jefe en Apuros", year: 2025, isNew: true, score: "7.9", duration: "1h 42m", genre: "Comedia", bg: "linear-gradient(135deg,#0f766e,#38bdf8)", desc: "Dos amigos intercambian vidas por una semana sin imaginar el caos que desatarán en la oficina." },
+        { id: 10, title: "Órbita Final", year: 2026, isNew: true, score: "8.6", duration: "2h 01m", genre: "Ciencia Ficción", bg: "linear-gradient(135deg,#020617,#2563eb)", desc: "Una tripulación aislada en la órbita lunar descubre una señal que cambia el destino de la Tierra." },
+        { id: 11, title: "Rápidos en la Ruta", year: 2024, isNew: false, score: "8.0", duration: "1h 54m", genre: "Comedia", bg: "linear-gradient(135deg,#be123c,#fb923c)", desc: "Un chofer novato y un grupo de turistas excéntricos intentan llegar a tiempo a una boda." },
+        { id: 12, title: "Guardianes del Bosque", year: 2025, isNew: true, score: "8.5", duration: "1h 40m", genre: "Familiar", bg: "linear-gradient(135deg,#065f46,#34d399)", desc: "Una aventura animada llena de humor donde los animales del bosque se unen para salvar su hogar." }
+    ];
+    const CB_GENRES = ["Todos", "Estrenos 2025–2026", "Acción", "Familiar", "Comedia", "Ciencia Ficción"];
+    let cbActiveGenre = "Todos";
+    let cbSearchQuery = "";
+    let cbWelcomeTimer = null;
+    let cbCurrentMovie = null;
+    let cbBufferTimer = null;
+    let cbIntroDone = false;
+
+    function abrirCineBordo() {
+        document.getElementById('cineBordoModal').classList.add('open');
+        cbRenderGenres();
+        cbRenderCatalog();
+        if (!cbIntroDone) {
+            cbPlayWelcome();
+            cbIntroDone = true;
+        } else {
+            cbEnterCatalog();
+        }
+    }
+
+    function cerrarCineBordo() {
+        cbClosePlayer();
+        cbCloseDetail();
+        document.getElementById('cineBordoModal').classList.remove('open');
+    }
+
+    function cbPlayWelcome() {
+        clearTimeout(cbWelcomeTimer);
+        const welcome = document.getElementById('cbWelcome');
+        const shell = document.getElementById('cbAppShell');
+        const fill = document.getElementById('cbWelcomeFill');
+        const status = document.getElementById('cbWelcomeStatus');
+        const enterBtn = document.getElementById('cbWelcomeEnter');
+        shell.classList.remove('is-visible');
+        welcome.classList.remove('is-hidden');
+        enterBtn.classList.remove('is-ready');
+        fill.style.width = '0%';
+        status.textContent = 'Conectando al servidor local de la unidad...';
+        setTimeout(() => { fill.style.width = '38%'; status.textContent = 'Verificando catálogo de películas sin internet...'; }, 400);
+        setTimeout(() => { fill.style.width = '76%'; status.textContent = 'Cargando estrenos 2025–2026 en Español Latino...'; }, 1050);
+        setTimeout(() => { fill.style.width = '100%'; status.textContent = 'Catálogo listo para reproducir a bordo.'; enterBtn.classList.add('is-ready'); }, 1700);
+        cbWelcomeTimer = setTimeout(() => { cbEnterCatalog(); }, 2700);
+    }
+
+    function cbEnterCatalog() {
+        clearTimeout(cbWelcomeTimer);
+        document.getElementById('cbWelcome').classList.add('is-hidden');
+        document.getElementById('cbAppShell').classList.add('is-visible');
+    }
+
+    function cbRenderGenres() {
+        const wrap = document.getElementById('cbGenrePills');
+        if (!wrap) return;
+        wrap.innerHTML = CB_GENRES.map(g => `<button class="cb-genre-chip ${g === cbActiveGenre ? 'active' : ''}" onclick="cbSelectGenre('${g}')">${g}</button>`).join('');
+    }
+
+    function cbSelectGenre(g) {
+        cbActiveGenre = g;
+        cbRenderGenres();
+        cbRenderCatalog();
+    }
+
+    function cbHandleSearch() {
+        const input = document.getElementById('cbSearchInput');
+        cbSearchQuery = input.value.trim().toLowerCase();
+        document.getElementById('cbSearchClear').classList.toggle('visible', cbSearchQuery.length > 0);
+        cbRenderCatalog();
+    }
+
+    function cbClearSearch() {
+        document.getElementById('cbSearchInput').value = '';
+        cbSearchQuery = '';
+        document.getElementById('cbSearchClear').classList.remove('visible');
+        cbRenderCatalog();
+    }
+
+    function cbCardHTML(m) {
+        return `
+        <div class="cb-nf-card" onclick="cbOpenDetail(${m.id})">
+            <div class="cb-nf-poster" style="background:${m.bg}">
+                <div class="cb-nf-poster-art"></div>
+                <span class="cb-nf-score">${m.score}</span>
+                <span class="cb-nf-year ${m.isNew ? 'is-new' : ''}">${m.year}</span>
+                <div class="cb-nf-poster-label">${m.title}</div>
+            </div>
+            <div class="cb-nf-title">${m.title}</div>
+            <div class="cb-nf-sub">${m.genre} &middot; ${m.duration}</div>
+        </div>`;
+    }
+
+    function cbRenderCatalog() {
+        const body = document.getElementById('cbCatalogBody');
+        if (!body) return;
+
+        const homePromoBanner = `
+        <div onclick="ejecutarAccionTarjeta('streaming-encavigo')" style="background:linear-gradient(135deg, #29374E 0%, #1E293B 100%);color:#FFFFFF;border-radius:18px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;margin-top:4px;">
+            <div>
+                <div style="font-size:10.5px;font-weight:700;color:#F07150;text-transform:uppercase;">EncaviGO en tu Casa</div>
+                <div style="font-size:13px;font-weight:700;margin-top:2px;">Todas las plataformas en tu TV por $449/mes</div>
+            </div>
+            <span style="background:#F07150;color:#FFFFFF;font-size:11.5px;font-weight:700;padding:8px 12px;border-radius:11px;flex-shrink:0;">Lo quiero</span>
+        </div>`;
+
+        if (cbSearchQuery || cbActiveGenre !== 'Todos') {
+            const filtered = CB_MOVIES.filter(m => {
+                const matchText = !cbSearchQuery ||
+                    m.title.toLowerCase().includes(cbSearchQuery) ||
+                    m.genre.toLowerCase().includes(cbSearchQuery) ||
+                    String(m.year).includes(cbSearchQuery);
+                const matchGenre = cbActiveGenre === 'Todos' ||
+                    (cbActiveGenre === 'Estrenos 2025–2026' ? m.year >= 2025 : m.genre === cbActiveGenre);
+                return matchText && matchGenre;
+            });
+
+            if (!filtered.length) {
+                body.innerHTML = `<div style="background:#FFFFFF;border:1px dashed #CBD5E1;border-radius:18px;padding:28px 16px;text-align:center;"><h3 style="font-size:14.5px;font-weight:700;color:#0F172A;margin-bottom:6px;">No encontramos "${cbSearchQuery}"</h3><p style="font-size:12.5px;color:#64748B;">Prueba con otro título, género (Acción, Familiar, Comedia) o año (2025, 2026).</p></div>` + homePromoBanner;
+                return;
+            }
+
+            const heading = cbSearchQuery ? `Resultados para "${cbSearchQuery}"` : cbActiveGenre;
+            body.innerHTML = `<section><div class="cb-row-header"><div class="cb-row-title">${heading} <span class="cb-row-count">${filtered.length}</span></div></div><div class="cb-search-grid">${filtered.map(cbCardHTML).join('')}</div></section>` + homePromoBanner;
+            return;
+        }
+
+        const rows = [
+            { id: 'estrenos', title: 'Estrenos Recientes 2025–2026', items: CB_MOVIES.filter(m => m.year >= 2025) },
+            { id: 'accion', title: 'Acción y Aventura', items: CB_MOVIES.filter(m => m.genre === 'Acción' || m.genre === 'Ciencia Ficción') },
+            { id: 'familiar', title: 'Familiar y Comedia', items: CB_MOVIES.filter(m => m.genre === 'Familiar' || m.genre === 'Comedia') }
+        ];
+
+        body.innerHTML = rows.map(r => `
+            <section>
+                <div class="cb-row-header">
+                    <div class="cb-row-title">${r.title} <span class="cb-row-count">${r.items.length}</span></div>
+                </div>
+                <div class="cb-carousel-track">${r.items.map(cbCardHTML).join('')}</div>
+            </section>
+        `).join('') + homePromoBanner;
+    }
+
+    function cbOpenDetail(id) {
+        const m = CB_MOVIES.find(x => x.id === id);
+        if (!m) return;
+        cbCurrentMovie = m;
+        document.getElementById('cbDetailBanner').style.background = m.bg;
+        document.getElementById('cbDetailTitle').textContent = m.title;
+        document.getElementById('cbDetailMeta').innerHTML = `
+            <span class="cb-meta-tag accent">${m.year}</span>
+            <span class="cb-meta-tag">${m.genre}</span>
+            <span class="cb-meta-tag">${m.duration}</span>
+            <span class="cb-meta-tag">Calif. ${m.score}</span>
+            <span class="cb-meta-tag">Español Latino</span>
+        `;
+        document.getElementById('cbDetailDesc').textContent = m.desc;
+        document.getElementById('cbDetailBackdrop').classList.add('is-open');
+    }
+
+    function cbCloseDetail() {
+        document.getElementById('cbDetailBackdrop').classList.remove('is-open');
+    }
+
+    function cbOpenPlayer() {
+        if (!cbCurrentMovie) return;
+        cbCloseDetail();
+        document.getElementById('cbPlayerTitle').textContent = cbCurrentMovie.title;
+        document.getElementById('cbPlayerSub').textContent = `${cbCurrentMovie.genre} · ${cbCurrentMovie.year} · Español Latino`;
+        document.getElementById('cbPlayerDuration').textContent = cbCurrentMovie.duration;
+        document.getElementById('cbPlayerBackdrop').style.background = cbCurrentMovie.bg;
+        document.getElementById('cbPlayerOverlay').classList.add('is-open');
+        cbTriggerBuffering('Cargando película...');
+    }
+
+    function cbTriggerBuffering(label) {
+        clearTimeout(cbBufferTimer);
+        const buf = document.getElementById('cbBufferOverlay');
+        const pill = document.getElementById('cbPlayingPill');
+        document.getElementById('cbBufferTitle').textContent = label || 'Cargando película...';
+        pill.classList.remove('is-visible');
+        buf.classList.add('is-active');
+        cbBufferTimer = setTimeout(() => {
+            buf.classList.remove('is-active');
+            pill.classList.add('is-visible');
+        }, 2200);
+    }
+
+    function cbClosePlayer() {
+        clearTimeout(cbBufferTimer);
+        document.getElementById('cbPlayerOverlay').classList.remove('is-open');
     }
 
     function abrirModalCalificar() {
@@ -6700,12 +7494,12 @@
         },
         {
             id: 'cine-a-bordo',
-            badge: 'EN PANTALLAS DEL AUTOBÚS · HD',
-            title: 'Cartelera de Cine a Bordo',
-            desc: 'Mira qué película está pasando en las pantallas de tu autobús y vota por la siguiente función.',
+            badge: 'CINE A BORDO · 100% LOCAL',
+            title: 'Cine y Estrenos a Bordo',
+            desc: 'Disfruta estrenos 2025–2026 en Español Latino directo desde el servidor del autobús, sin gastar tus datos.',
             img: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&auto=format&fit=crop&q=80',
             accion: 'cartelera',
-            btnText: 'Ver cartelera y votar película',
+            btnText: 'Entrar al catálogo de películas',
             lat: 20.6510,
             lng: -105.2210
         },
