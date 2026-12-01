@@ -814,9 +814,24 @@
               <label class="choice-card"><input type="radio" name="tipoEvento" value="Otro" /><span class="choice-title">Otro</span></label>
             </div>
           </div>
-          <div class="full field-wrap">
-            <label>Dirección Exacta del Evento</label>
-            <input type="text" id="domicilio" placeholder="Calle, número, colonia, coto u hotel" />
+          <div class="field-wrap">
+            <label>Calle y Número</label>
+            <input type="text" id="domCalle" placeholder="Ej. Pimpinela 532" />
+          </div>
+          <div class="field-wrap">
+            <label>Colonia o Fraccionamiento</label>
+            <input type="text" id="domColonia" placeholder="Ej. Fluvial Vallarta / Nuevo Vallarta" />
+          </div>
+          <div class="field-wrap">
+            <label>Código Postal (C.P.)</label>
+            <input type="text" id="domCp" placeholder="Ej. 48312" maxlength="10" />
+          </div>
+          <div class="field-wrap">
+            <label>Ciudad / Municipio</label>
+            <select id="domCiudad">
+              <option value="Puerto Vallarta, Jalisco">Puerto Vallarta, Jalisco</option>
+              <option value="Bahía de Banderas, Nayarit">Bahía de Banderas, Nayarit</option>
+            </select>
           </div>
           <div class="full field-wrap">
             <label>Referencias para Llegar (opcional)</label>
@@ -1025,40 +1040,71 @@
     };
   }
 
+  function generarFolioAuto() {
+    const now = new Date();
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    const dd = String(now.getDate()).padStart(2, "0");
+    const rand = Math.floor(100 + Math.random() * 900);
+    return `SM-${now.getFullYear()}-${mm}${dd}-${rand}`;
+  }
+
+  let folioActual = generarFolioAuto();
+
+  function obtenerFechaHoyES() {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, "0");
+    const mm = String(now.getMonth() + 1).padStart(2, "0");
+    return `${dd} / ${mm} / ${now.getFullYear()}`;
+  }
+
+  function construirDomicilio() {
+    const calle = document.getElementById("domCalle").value.trim();
+    const col = document.getElementById("domColonia").value.trim();
+    const cp = document.getElementById("domCp").value.trim();
+    const ciudad = document.getElementById("domCiudad").value;
+    const partes = [];
+    if (calle) partes.push(calle);
+    if (col) partes.push(`Col. ${col}`);
+    if (cp) partes.push(`C.P. ${cp}`);
+    if (ciudad) partes.push(ciudad);
+    return partes.length ? partes.join(", ") : "Por confirmar con el cliente";
+  }
+
   function poblarPDF() {
     const paq = getPaqueteSeleccionado();
     const isCustom = paq.val === "custom";
     const base = isCustom ? 0 : parseFloat(paq.val) || 0;
     const paqueteTxt = paq.label;
+    const fechaHoy = obtenerFechaHoyES();
 
-    document.getElementById("pFolioFecha").textContent = "Folio: ____________   |   Fecha de firma: ____ / ____ / 2026";
-    document.getElementById("pFirmaFecha1").textContent = "____ / ____ / 2026";
-    document.getElementById("pFirmaFecha2").textContent = "____ / ____ / 2026";
+    document.getElementById("pFolioFecha").textContent = `Folio: ${folioActual}   |   Fecha de emisión: ${fechaHoy}`;
+    document.getElementById("pFirmaFecha1").textContent = fechaHoy;
+    document.getElementById("pFirmaFecha2").textContent = fechaHoy;
     document.getElementById("pPrestador").textContent = "Santa Móvil   |   Puerto Vallarta y Bahía de Banderas";
 
-    document.getElementById("pCliente").textContent = document.getElementById("clienteNombre").value.trim() || "_____________________________________________";
-    document.getElementById("pIne").textContent = "Folio/Clave INE: _____________________________";
+    document.getElementById("pCliente").textContent = document.getElementById("clienteNombre").value.trim() || "Cliente titular de la reserva";
+    document.getElementById("pIne").textContent = "A validar con identificación oficial al momento de la firma";
 
-    const cTel = document.getElementById("clienteTel").value.trim() || "__________________";
+    const cTel = document.getElementById("clienteTel").value.trim() || "Registrado en WhatsApp";
     document.getElementById("pContacto").textContent = `WhatsApp / Teléfono: ${cTel}`;
 
     const fEv = formatFechaES(document.getElementById("fechaEvento").value);
-    const hIni = document.getElementById("horaInicio").value || "__:__";
-    const hFin = document.getElementById("horaFin").value || "__:__";
+    const hIni = document.getElementById("horaInicio").value || "17:00";
+    const hFin = document.getElementById("horaFin").value || "19:00";
     document.getElementById("pFechaHora").textContent = `Fecha: ${fEv}   |   Horario: ${hIni} a ${hFin} hrs`;
 
     const tipo = document.querySelector('input[name="tipoEvento"]:checked')?.value || "Posada";
     document.getElementById("pTipoEvento").textContent = tipo;
 
-    document.getElementById("pDomicilio").textContent = document.getElementById("domicilio").value.trim() || "_______________________________________________________";
+    document.getElementById("pDomicilio").textContent = construirDomicilio();
     document.getElementById("pReferencias").textContent = document.getElementById("referencias").value.trim() || "Sin referencias adicionales";
 
     const permEst = document.getElementById("permisoEstado").value;
-    const permCod = document.getElementById("permisoCodigo").value.trim() || "N/A";
+    const permCod = document.getElementById("permisoCodigo").value.trim() || "No requerido / Por enviar";
     document.getElementById("pPermiso").textContent = `${permEst}   |   Código / Pase: ${permCod}`;
 
     document.getElementById("pPaquete").textContent = paqueteTxt;
-    document.getElementById("pTraslado").textContent = "Traslado: $________ MXN   |   Hora Extra (sujeta a disp.): $________ MXN";
+    document.getElementById("pTraslado").textContent = "Traslado según zona acordada   |   Hora Extra: $1,200.00 MXN (sujeta a disponibilidad)";
 
     const interesCF = document.querySelector('input[name="interesCreafilms"]:checked')?.value || "No por el momento";
     document.getElementById("pCreafilms").textContent = interesCF === "Sí, ayúdenme a cotizarlo"
@@ -1066,13 +1112,13 @@
       : "No por el momento";
 
     if (isCustom) {
-      document.getElementById("pTotal").textContent = "$____________ MXN (Cotización especial acordada)";
-      document.getElementById("pAnticipo").textContent = "$____________ MXN (50% cubierto)";
-      document.getElementById("pSaldo").textContent = "$____________ MXN (Liquidación en firme antes de iniciar)";
+      document.getElementById("pTotal").textContent = "Cotización especial acordada por WhatsApp";
+      document.getElementById("pAnticipo").textContent = "50% cubierto para reserva de fecha";
+      document.getElementById("pSaldo").textContent = "50% restante (liquidación en firme antes de iniciar el evento)";
     } else {
-      document.getElementById("pTotal").textContent = `${fmt(base)} (+ traslado si aplica)`;
+      document.getElementById("pTotal").textContent = `${fmt(base)} (paquete base)`;
       document.getElementById("pAnticipo").textContent = `${fmt(base * 0.5)} (50% cubierto para reserva)`;
-      document.getElementById("pSaldo").textContent = `${fmt(base * 0.5)} (Liquidación en firme antes de iniciar el evento)`;
+      document.getElementById("pSaldo").textContent = `${fmt(base * 0.5)} (liquidación en firme antes de iniciar el evento)`;
     }
     document.getElementById("pDiasReprog").textContent = "5";
   }
@@ -1095,14 +1141,14 @@
     const hIni = document.getElementById("horaInicio").value;
     const hFin = document.getElementById("horaFin").value;
     const tipo = document.querySelector('input[name="tipoEvento"]:checked')?.value || "Posada";
-    const dom = document.getElementById("domicilio").value.trim() || "Por confirmar";
+    const dom = construirDomicilio();
     const ref = document.getElementById("referencias").value.trim() || "N/A";
     const perm = document.getElementById("permisoEstado").value;
     const cod = document.getElementById("permisoCodigo").value.trim() || "N/A";
     const paq = getPaqueteSeleccionado().label;
     const interesCF = document.querySelector('input[name="interesCreafilms"]:checked')?.value || "No por el momento";
 
-    const msg = `Hola, te comparto mis datos para el contrato de Santa Móvil:\n` +
+    const msg = `Hola, te comparto mis datos para el contrato de Santa Móvil (${folioActual}):\n` +
       `Nombre: ${cliente}\n` +
       `Teléfono: ${tel}\n` +
       `Fecha y horario: ${fecha} (${hIni} a ${hFin} hrs)\n` +
@@ -1116,11 +1162,12 @@
   }
 
   function limpiarFormulario() {
-    ["clienteNombre", "clienteTel", "fechaEvento", "domicilio", "referencias", "permisoCodigo"].forEach(id => {
+    ["clienteNombre", "clienteTel", "fechaEvento", "domCalle", "domColonia", "domCp", "referencias", "permisoCodigo"].forEach(id => {
       document.getElementById(id).value = "";
     });
     const radioNo = document.querySelector('input[name="interesCreafilms"][value="No por el momento"]');
     if (radioNo) radioNo.checked = true;
+    folioActual = generarFolioAuto();
   }
 </script>
 </body>
