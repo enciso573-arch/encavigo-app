@@ -732,67 +732,37 @@
 
   </div>
 
-  <!-- FORMULARIO DIGITAL EN MODO OSCURO UNIFORME -->
+  <!-- FORMULARIO DIGITAL SIMPLE PARA EL CLIENTE (SOLO SUS DATOS) -->
   <section class="form-section" id="contrato">
     <div class="form-container">
       <div class="form-intro">
         <div class="kicker">Último paso</div>
-        <h2>Datos para tu Contrato</h2>
-        <p>Completa los campos de tu servicio ya contratado para generar el documento listo para imprimir y firmar.</p>
+        <h2>Tus Datos para el Contrato</h2>
+        <p>Solo llena tus datos del evento. Nosotros nos encargamos del resto y llevamos tu contrato listo para firmar.</p>
       </div>
 
       <div class="form-panel">
-        <h3 class="panel-title">01. Datos de las Partes y del Evento</h3>
+        <h3 class="panel-title">01. Tus Datos y Lugar del Evento</h3>
         <div class="form-grid">
-          <div>
-            <label>Folio del Contrato</label>
-            <input type="text" id="folio" placeholder="Ej. SM-2026-001" />
-          </div>
-          <div>
-            <label>Fecha de Firma</label>
-            <input type="date" id="fechaFirma" />
-          </div>
-          <div>
-            <label>Prestador / Marca</label>
-            <input type="text" id="prestadorNombre" value="Santa Móvil" />
-          </div>
-          <div>
-            <label>Teléfono / WhatsApp Prestador</label>
-            <input type="text" id="prestadorTel" placeholder="322 000 0000" />
-          </div>
           <div class="full">
-            <label>Nombre Completo o Razón Social del Cliente</label>
-            <input type="text" id="clienteNombre" placeholder="Nombre de quien contrata o empresa" />
+            <label>Tu Nombre Completo (o Nombre de Empresa)</label>
+            <input type="text" id="clienteNombre" placeholder="¿A nombre de quién sale el contrato?" />
           </div>
           <div>
-            <label>Identificación Oficial (Folio / Clave INE)</label>
-            <input type="text" id="clienteIne" placeholder="Ej. IDMEX..." />
-          </div>
-          <div>
-            <label>RFC (opcional)</label>
-            <input type="text" id="clienteRfc" placeholder="Opcional" />
-          </div>
-          <div>
-            <label>Teléfono / WhatsApp Cliente</label>
+            <label>Tu Teléfono / WhatsApp</label>
             <input type="text" id="clienteTel" placeholder="322 000 0000" />
           </div>
           <div>
-            <label>Correo Electrónico (opcional)</label>
-            <input type="email" id="clienteCorreo" placeholder="correo@ejemplo.com" />
-          </div>
-          <div>
-            <label>Fecha del Evento</label>
+            <label>Fecha de tu Evento</label>
             <input type="date" id="fechaEvento" />
           </div>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <div>
-              <label>Hora Inicio</label>
-              <input type="time" id="horaInicio" value="17:00" />
-            </div>
-            <div>
-              <label>Hora Fin</label>
-              <input type="time" id="horaFin" value="19:00" />
-            </div>
+          <div>
+            <label>Hora de Inicio</label>
+            <input type="time" id="horaInicio" value="17:00" />
+          </div>
+          <div>
+            <label>Hora de Término</label>
+            <input type="time" id="horaFin" value="19:00" />
           </div>
           <div class="full">
             <label>Tipo de Evento</label>
@@ -804,65 +774,38 @@
             </div>
           </div>
           <div class="full">
-            <label>Domicilio Exacto del Evento</label>
+            <label>Dirección Exacta del Evento</label>
             <input type="text" id="domicilio" placeholder="Calle, número, colonia, coto u hotel" />
           </div>
           <div class="full">
-            <label>Referencias / Indicaciones de Acceso</label>
-            <input type="text" id="referencias" placeholder="Portón, terraza, salón, área techada..." />
+            <label>Referencias para Llegar (opcional)</label>
+            <input type="text" id="referencias" placeholder="Color de portón, terraza, salón, área techada..." />
           </div>
           <div>
-            <label>Permiso de Acceso (Coto / Hotel)</label>
+            <label>¿Requiere permiso de acceso? (Coto / Hotel)</label>
             <select id="permisoEstado">
               <option value="No aplica">No aplica</option>
-              <option value="Pendiente">Pendiente por entregar</option>
-              <option value="Listo">Listo</option>
+              <option value="Pendiente">Sí, lo envío más adelante</option>
+              <option value="Listo">Sí, ya tengo código o pase</option>
             </select>
           </div>
           <div>
-            <label>Código / Pase / Contacto Caseta</label>
-            <input type="text" id="permisoCodigo" placeholder="Ej. Código #4821 o nombre en caseta" />
+            <label>Código / Pase / Nombre en Caseta (si aplica)</label>
+            <input type="text" id="permisoCodigo" placeholder="Opcional" />
           </div>
         </div>
       </div>
 
       <div class="form-panel">
-        <h3 class="panel-title">02. Paquete Contratado y Forma de Pago (MXN)</h3>
+        <h3 class="panel-title">02. Paquete Contratado y Fotografía Opcional</h3>
         <div class="form-grid">
           <div class="full">
-            <label>Paquete Base Santa Móvil</label>
+            <label>¿Qué paquete contrataste?</label>
             <select id="paqueteSelect">
               <option value="3500" data-label="2 Horas — $3,500 MXN (incluye montaje móvil)">2 Horas — $3,500 MXN (incluye montaje móvil)</option>
               <option value="4500" data-label="3 Horas — $4,500 MXN (incluye montaje móvil)">3 Horas — $4,500 MXN (incluye montaje móvil)</option>
-              <option value="custom" data-label="Cotización Especial (24 y 25 de dic. / evento especial)">Cotización Especial (24 y 25 de diciembre / especial)</option>
+              <option value="custom" data-label="Cotización Especial (24 y 25 de dic. / evento especial)">Cotización Especial (acordada por WhatsApp)</option>
             </select>
-          </div>
-          <div id="customPrecioWrap" style="display:none;" class="full">
-            <label>Monto Cotización Especial ($ MXN)</label>
-            <input type="number" id="precioCustom" value="0" min="0" />
-          </div>
-          <div>
-            <label>Costo de Traslado ($ MXN)</label>
-            <input type="number" id="trasladoMonto" value="0" min="0" />
-          </div>
-          <div>
-            <label>Zona de Traslado</label>
-            <input type="text" id="trasladoZona" placeholder="Ej. Marina / Nuevo Vallarta" />
-          </div>
-          <div>
-            <label>Tarifa Hora Extra ($ MXN)</label>
-            <input type="number" id="horaExtraMonto" value="1200" min="0" />
-          </div>
-          <div>
-            <label>Método de Pago del Anticipo</label>
-            <select id="metodoPago">
-              <option value="Transferencia">Transferencia SPEI</option>
-              <option value="Efectivo">Efectivo</option>
-            </select>
-          </div>
-          <div class="full">
-            <label>Días de aviso para reprogramación</label>
-            <input type="number" id="diasReprogramar" value="5" min="1" />
           </div>
 
           <div class="full ally-box">
@@ -878,24 +821,9 @@
           </div>
         </div>
 
-        <div class="summary-strip">
-          <div class="metric-box">
-            <small>Total Santa Móvil</small>
-            <strong id="lblTotal">$3,500.00 MXN</strong>
-          </div>
-          <div class="metric-box">
-            <small>Anticipo 50% (Reserva)</small>
-            <strong id="lblAnticipo">$1,750.00 MXN</strong>
-          </div>
-          <div class="metric-box accent">
-            <small>Saldo Restante 50%</small>
-            <strong id="lblSaldo">$1,750.00 MXN</strong>
-          </div>
-        </div>
-
         <div class="form-actions">
-          <button class="action-btn action-primary" onclick="imprimirContratoPDF()">Generar PDF / Imprimir Contrato</button>
-          <button class="action-btn action-secondary" onclick="enviarWhatsApp()">Enviar Resumen WhatsApp</button>
+          <button class="action-btn action-primary" onclick="imprimirContratoPDF()">Generar PDF del Contrato</button>
+          <button class="action-btn action-secondary" onclick="enviarWhatsApp()">Enviar mis Datos por WhatsApp</button>
           <button class="action-btn action-clear" onclick="limpiarFormulario()">Limpiar</button>
         </div>
       </div>
@@ -1017,34 +945,6 @@
   updateScrollEffects();
 
   const fmt = (n) => "$" + Number(n || 0).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN";
-  document.getElementById("fechaFirma").value = new Date().toISOString().split("T")[0];
-
-  function calcularMontos() {
-    const sel = document.getElementById("paqueteSelect");
-    const customWrap = document.getElementById("customPrecioWrap");
-    let base = 0;
-    if (sel.value === "custom") {
-      customWrap.style.display = "block";
-      base = parseFloat(document.getElementById("precioCustom").value) || 0;
-    } else {
-      customWrap.style.display = "none";
-      base = parseFloat(sel.value) || 0;
-    }
-    const traslado = parseFloat(document.getElementById("trasladoMonto").value) || 0;
-    const total = base + traslado;
-    const anticipo = total * 0.5;
-    const saldo = total - anticipo;
-
-    document.getElementById("lblTotal").textContent = fmt(total);
-    document.getElementById("lblAnticipo").textContent = fmt(anticipo);
-    document.getElementById("lblSaldo").textContent = fmt(saldo);
-    return { base, traslado, total, anticipo, saldo };
-  }
-
-  ["paqueteSelect", "precioCustom", "trasladoMonto"].forEach(id => {
-    document.getElementById(id).addEventListener("input", calcularMontos);
-    document.getElementById(id).addEventListener("change", calcularMontos);
-  });
 
   function formatFechaES(val) {
     if (!val) return "____ / ____ / 2026";
@@ -1053,31 +953,21 @@
   }
 
   function poblarPDF() {
-    const { base, traslado, total, anticipo, saldo } = calcularMontos();
     const sel = document.getElementById("paqueteSelect");
-    const paqueteTxt = sel.value === "custom"
-      ? `Cotización Especial — ${fmt(base)}`
-      : sel.options[sel.selectedIndex].dataset.label;
+    const isCustom = sel.value === "custom";
+    const base = isCustom ? 0 : parseFloat(sel.value) || 0;
+    const paqueteTxt = sel.options[sel.selectedIndex].dataset.label;
 
-    const folio = document.getElementById("folio").value.trim() || "____________";
-    const fechaFirma = formatFechaES(document.getElementById("fechaFirma").value);
-    document.getElementById("pFolioFecha").textContent = `Folio: ${folio}   |   Fecha de firma: ${fechaFirma}`;
-    document.getElementById("pFirmaFecha1").textContent = fechaFirma;
-    document.getElementById("pFirmaFecha2").textContent = fechaFirma;
-
-    const pNombre = document.getElementById("prestadorNombre").value.trim() || "Santa Móvil";
-    const pTel = document.getElementById("prestadorTel").value.trim() || "__________________";
-    document.getElementById("pPrestador").textContent = `${pNombre}   |   Tel/WhatsApp: ${pTel}`;
+    document.getElementById("pFolioFecha").textContent = "Folio: ____________   |   Fecha de firma: ____ / ____ / 2026";
+    document.getElementById("pFirmaFecha1").textContent = "____ / ____ / 2026";
+    document.getElementById("pFirmaFecha2").textContent = "____ / ____ / 2026";
+    document.getElementById("pPrestador").textContent = "Santa Móvil   |   Puerto Vallarta y Bahía de Banderas";
 
     document.getElementById("pCliente").textContent = document.getElementById("clienteNombre").value.trim() || "_____________________________________________";
+    document.getElementById("pIne").textContent = "Folio/Clave INE: _____________________________";
 
-    const ine = document.getElementById("clienteIne").value.trim() || "_____________________";
-    const rfc = document.getElementById("clienteRfc").value.trim() || "No aplica";
-    document.getElementById("pIne").textContent = `INE: ${ine}   |   RFC: ${rfc}`;
-
-    const cTel = document.getElementById("clienteTel").value.trim() || "________________";
-    const cMail = document.getElementById("clienteCorreo").value.trim() || "________________";
-    document.getElementById("pContacto").textContent = `WhatsApp: ${cTel}   |   Correo: ${cMail}`;
+    const cTel = document.getElementById("clienteTel").value.trim() || "__________________";
+    document.getElementById("pContacto").textContent = `WhatsApp / Teléfono: ${cTel}`;
 
     const fEv = formatFechaES(document.getElementById("fechaEvento").value);
     const hIni = document.getElementById("horaInicio").value || "__:__";
@@ -1088,27 +978,30 @@
     document.getElementById("pTipoEvento").textContent = tipo;
 
     document.getElementById("pDomicilio").textContent = document.getElementById("domicilio").value.trim() || "_______________________________________________________";
-    document.getElementById("pReferencias").textContent = document.getElementById("referencias").value.trim() || "_______________________________________________________";
+    document.getElementById("pReferencias").textContent = document.getElementById("referencias").value.trim() || "Sin referencias adicionales";
 
     const permEst = document.getElementById("permisoEstado").value;
     const permCod = document.getElementById("permisoCodigo").value.trim() || "N/A";
     document.getElementById("pPermiso").textContent = `${permEst}   |   Código / Pase: ${permCod}`;
 
     document.getElementById("pPaquete").textContent = paqueteTxt;
-    const zona = document.getElementById("trasladoZona").value.trim() || "Por definir";
-    const hExtra = parseFloat(document.getElementById("horaExtraMonto").value) || 0;
-    document.getElementById("pTraslado").textContent = `Traslado: ${fmt(traslado)} (${zona})   |   Hora Extra: ${fmt(hExtra)}`;
+    document.getElementById("pTraslado").textContent = "Traslado: $________ MXN   |   Hora Extra (sujeta a disp.): $________ MXN";
 
     const interesCF = document.querySelector('input[name="interesCreafilms"]:checked')?.value || "No por el momento";
     document.getElementById("pCreafilms").textContent = interesCF === "Sí, ayúdenme a cotizarlo"
       ? "Solicita apoyo para cotizar y coordinar con CreaFilms (contratación independiente)"
       : "No por el momento";
 
-    document.getElementById("pTotal").textContent = fmt(total);
-    const metodo = document.getElementById("metodoPago").value;
-    document.getElementById("pAnticipo").textContent = `${fmt(anticipo)}   |   Método: ${metodo}`;
-    document.getElementById("pSaldo").textContent = `${fmt(saldo)}   (Liquidación en firme antes de iniciar el evento)`;
-    document.getElementById("pDiasReprog").textContent = document.getElementById("diasReprogramar").value || "5";
+    if (isCustom) {
+      document.getElementById("pTotal").textContent = "$____________ MXN (Cotización especial acordada)";
+      document.getElementById("pAnticipo").textContent = "$____________ MXN (50% cubierto)";
+      document.getElementById("pSaldo").textContent = "$____________ MXN (Liquidación en firme antes de iniciar)";
+    } else {
+      document.getElementById("pTotal").textContent = `${fmt(base)} (+ traslado si aplica)`;
+      document.getElementById("pAnticipo").textContent = `${fmt(base * 0.5)} (50% cubierto para reserva)`;
+      document.getElementById("pSaldo").textContent = `${fmt(base * 0.5)} (Liquidación en firme antes de iniciar el evento)`;
+    }
+    document.getElementById("pDiasReprog").textContent = "5";
   }
 
   function imprimirContratoPDF() {
@@ -1123,34 +1016,40 @@
   }
 
   function enviarWhatsApp() {
-    const { total, anticipo, saldo } = calcularMontos();
-    const cliente = document.getElementById("clienteNombre").value.trim() || "Cliente";
+    const cliente = document.getElementById("clienteNombre").value.trim() || "Sin nombre";
+    const tel = document.getElementById("clienteTel").value.trim() || "Sin teléfono";
     const fecha = formatFechaES(document.getElementById("fechaEvento").value);
     const hIni = document.getElementById("horaInicio").value;
     const hFin = document.getElementById("horaFin").value;
+    const tipo = document.querySelector('input[name="tipoEvento"]:checked')?.value || "Posada";
     const dom = document.getElementById("domicilio").value.trim() || "Por confirmar";
+    const ref = document.getElementById("referencias").value.trim() || "N/A";
+    const perm = document.getElementById("permisoEstado").value;
+    const cod = document.getElementById("permisoCodigo").value.trim() || "N/A";
+    const sel = document.getElementById("paqueteSelect");
+    const paq = sel.options[sel.selectedIndex].dataset.label;
     const interesCF = document.querySelector('input[name="interesCreafilms"]:checked')?.value || "No por el momento";
-    const msg = `Hola ${cliente}, te comparto el resumen de tu reserva con Santa Móvil:\n` +
-      `Fecha: ${fecha} (${hIni} a ${hFin} hrs)\n` +
-      `Lugar: ${dom}\n` +
-      `Total: ${fmt(total)}\n` +
-      `Anticipo (50%): ${fmt(anticipo)}\n` +
-      `Saldo antes de iniciar: ${fmt(saldo)}\n` +
+
+    const msg = `Hola, te comparto mis datos para el contrato de Santa Móvil:\n` +
+      `Nombre: ${cliente}\n` +
+      `Teléfono: ${tel}\n` +
+      `Fecha y horario: ${fecha} (${hIni} a ${hFin} hrs)\n` +
+      `Tipo de evento: ${tipo}\n` +
+      `Dirección: ${dom}\n` +
+      `Referencias: ${ref}\n` +
+      `Permiso coto/hotel: ${perm} (${cod})\n` +
+      `Paquete: ${paq}\n` +
       `Fotografía CreaFilms: ${interesCF}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
   }
 
   function limpiarFormulario() {
-    ["folio", "clienteNombre", "clienteIne", "clienteRfc", "clienteTel", "clienteCorreo", "fechaEvento", "domicilio", "referencias", "permisoCodigo", "trasladoZona"].forEach(id => {
+    ["clienteNombre", "clienteTel", "fechaEvento", "domicilio", "referencias", "permisoCodigo"].forEach(id => {
       document.getElementById(id).value = "";
     });
-    document.getElementById("trasladoMonto").value = 0;
     const radioNo = document.querySelector('input[name="interesCreafilms"][value="No por el momento"]');
     if (radioNo) radioNo.checked = true;
-    calcularMontos();
   }
-
-  calcularMontos();
 </script>
 </body>
 </html>
