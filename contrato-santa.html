@@ -3,25 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CreaFilms · Santa Móvil | Contrato Digital</title>
+  <title>Santa Móvil · Contrato Digital</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-dark: #09090B;
-      --bg-surface: #121216;
-      --bg-form: #F8F5EE;
-      --card-form: #FFFFFF;
-      --vino: #6E0F19;
-      --dorado: #C89B3C;
-      --verde: #164A28;
-      --texto-dark: #181412;
-      --texto-light: #F5F5F7;
-      --muted-light: rgba(245, 245, 247, 0.72);
-      --muted-dark: #6E655F;
-      --line-dark: rgba(255, 255, 255, 0.14);
-      --line-light: #E4DCCB;
+      --panel-dark: #131317;
+      --input-dark: #1B1B21;
+      --vino: #7C141E;
+      --vino-hover: #961A26;
+      --dorado: #D4AF5A;
+      --verde: #19542E;
+      --texto-light: #F7F7F8;
+      --muted-light: rgba(247, 247, 248, 0.72);
+      --line-dark: rgba(255, 255, 255, 0.11);
     }
 
     * { box-sizing: border-box; }
@@ -37,7 +34,7 @@
     }
 
     /* =======================================================
-       NAVEGACIÓN MINIMALISTA FLOTANTE (SIN ICONOS)
+       NAVEGACIÓN MINIMALISTA (SIN ICONOS)
        ======================================================= */
     .top-nav {
       position: fixed;
@@ -48,20 +45,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 32px;
-      background: linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0) 100%);
-      transition: background 0.3s ease;
+      padding: 18px 34px;
+      background: linear-gradient(180deg, rgba(9, 9, 11, 0.82) 0%, rgba(9, 9, 11, 0) 100%);
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     .top-nav.scrolled {
-      background: rgba(9, 9, 11, 0.82);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .brand-mark {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       letter-spacing: 0.24em;
       text-transform: uppercase;
@@ -76,11 +73,11 @@
     }
 
     .nav-links a {
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.82);
       text-decoration: none;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       transition: color 0.2s;
     }
@@ -90,34 +87,27 @@
     .nav-links a.nav-cta {
       color: #09090B;
       background: #FFFFFF;
-      padding: 8px 16px;
+      padding: 8px 18px;
       border-radius: 999px;
       font-weight: 600;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .top-nav { padding: 14px 18px; }
       .nav-links { gap: 14px; }
       .nav-links a.hide-sm { display: none; }
     }
 
     /* =======================================================
-       ESCENARIO SCROLLYTELLING (ESTILO RAZER / APPLE)
-       FOTOS FULL-BLEED ATRÁS QUE SE DESVANECEN SUAVEMENTE
+       SCROLLYTELLING FULL-BLEED (ESTILO RAZER)
        ======================================================= */
-    .story-stage {
-      position: relative;
-      z-index: 2;
-      background: transparent;
-    }
-
     .bg-stack {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      transition: opacity 0.2s linear;
+      transition: opacity 0.18s linear;
     }
 
     .bg-layer {
@@ -125,7 +115,7 @@
       inset: 0;
       opacity: 0;
       transform: scale(1.04);
-      transition: opacity 0.45s ease-out, transform 0.9s ease-out;
+      transition: opacity 0.5s ease-out, transform 0.95s ease-out;
       will-change: opacity, transform;
     }
 
@@ -134,7 +124,6 @@
       transform: scale(1);
     }
 
-    /* Capa 0: Mosaico sutil full-bleed de fotos reales de CreaFilms */
     .mosaic-layer {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -156,20 +145,27 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: brightness(0.72) contrast(1.04);
     }
 
+    /* Velo de alto contraste para lectura nítida sin cajas */
     .bg-vignette {
       position: absolute;
       inset: 0;
       z-index: 3;
       background:
-        radial-gradient(circle at 50% 45%, rgba(9, 9, 11, 0.25) 0%, rgba(9, 9, 11, 0.72) 85%),
-        linear-gradient(180deg, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.15) 45%, rgba(9, 9, 11, 0.88) 100%);
+        radial-gradient(circle at 50% 48%, rgba(9, 9, 11, 0.56) 0%, rgba(9, 9, 11, 0.82) 78%),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.45) 0%, rgba(9, 9, 11, 0.35) 50%, rgba(9, 9, 11, 0.94) 100%);
+    }
+
+    .story-stage {
+      position: relative;
+      z-index: 2;
+      background: transparent;
     }
 
     .scene {
       position: relative;
-      z-index: 2;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -180,63 +176,59 @@
     }
 
     .scene-inner {
-      max-width: 780px;
-      opacity: 0.96;
-      transition: transform 0.5s ease, opacity 0.5s ease;
+      max-width: 760px;
     }
 
     .kicker {
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--dorado);
       margin-bottom: 16px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
     }
 
     .display-title {
-      font-size: clamp(2.6rem, 7vw, 5.4rem);
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.02;
+      line-height: 1.03;
       margin: 0 0 18px;
       color: #FFFFFF;
-      text-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 6px 32px rgba(0, 0, 0, 0.85);
     }
 
     .section-title {
-      font-size: clamp(2rem, 5vw, 3.6rem);
+      font-size: clamp(2rem, 5vw, 3.5rem);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.08;
-      margin: 0 0 16px;
+      margin: 0 0 18px;
       color: #FFFFFF;
-      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
     }
 
     .lead {
-      font-size: clamp(1rem, 1.8vw, 1.22rem);
-      font-weight: 300;
-      color: rgba(255, 255, 255, 0.86);
-      max-width: 580px;
+      font-size: clamp(1.04rem, 1.8vw, 1.24rem);
+      font-weight: 400;
+      color: #F4F4F6;
+      max-width: 600px;
       margin: 0 auto 28px;
-      line-height: 1.55;
+      line-height: 1.6;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
     }
 
     .meta-strip {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 24px;
+      gap: 28px;
       margin: 0 auto 30px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.88);
-      letter-spacing: 0.02em;
-    }
-
-    .meta-strip span {
-      position: relative;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
     }
 
     .minimal-actions {
@@ -252,13 +244,13 @@
       border: none;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 13px 26px;
+      padding: 14px 28px;
       border-radius: 999px;
-      transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+      transition: transform 0.18s ease, background 0.2s ease;
     }
 
     .pill-btn:hover { transform: translateY(-2px); }
@@ -269,14 +261,14 @@
     }
 
     .pill-ghost {
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(9, 9, 11, 0.48);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       backdrop-filter: blur(8px);
     }
 
     .pill-ghost:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .scroll-hint {
@@ -287,54 +279,52 @@
       font-size: 0.72rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.58);
+      color: rgba(255, 255, 255, 0.72);
     }
 
     /* =======================================================
-       TRANSICIÓN SUAVE A FONDO DE COLORES + FORMULARIO
+       SECCIÓN FORMULARIO: MODO OSCURO UNIFORME (CERO CORTES)
        ======================================================= */
     .form-section {
       position: relative;
       z-index: 5;
-      background: linear-gradient(180deg, #111115 0%, #3E0B12 180px, #F8F5EE 180px, #F3EDE0 100%);
-      color: var(--texto-dark);
-      padding: 84px 20px 96px;
+      background: linear-gradient(180deg, #09090B 0%, #0E0D11 24%, #09090B 100%);
+      color: var(--texto-light);
+      padding: 96px 20px 104px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .form-container {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
     .form-intro {
       text-align: center;
-      color: #FFFFFF;
-      margin-bottom: 42px;
-    }
-
-    .form-intro .kicker {
-      margin-bottom: 10px;
+      margin-bottom: 46px;
     }
 
     .form-intro h2 {
-      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
       font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0 0 8px;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: #FFFFFF;
     }
 
     .form-intro p {
-      margin: 0;
-      font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.8);
+      margin: 0 auto;
+      max-width: 560px;
+      font-size: 0.98rem;
+      color: var(--muted-light);
     }
 
     .form-panel {
-      background: var(--card-form);
-      border: 1px solid var(--line-light);
+      background: var(--panel-dark);
+      border: 1px solid var(--line-dark);
       border-radius: 18px;
       padding: 32px;
-      box-shadow: 0 24px 60px rgba(24, 20, 18, 0.08);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       margin-bottom: 24px;
     }
 
@@ -343,20 +333,20 @@
     }
 
     .panel-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--vino);
-      border-bottom: 1px solid var(--line-light);
-      padding-bottom: 12px;
-      margin: 0 0 22px;
+      color: var(--dorado);
+      border-bottom: 1px solid var(--line-dark);
+      padding-bottom: 14px;
+      margin: 0 0 24px;
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 18px;
     }
 
     @media (max-width: 640px) {
@@ -368,9 +358,9 @@
     label {
       display: block;
       font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted-dark);
-      margin-bottom: 6px;
+      font-weight: 500;
+      color: rgba(247, 247, 248, 0.76);
+      margin-bottom: 7px;
       letter-spacing: 0.02em;
     }
 
@@ -381,21 +371,24 @@
     input[type="email"],
     select {
       width: 100%;
-      padding: 11px 13px;
-      border: 1px solid #DCD3C2;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
       border-radius: 10px;
-      background: #FCFBF8;
-      color: var(--texto-dark);
-      font-size: 0.92rem;
+      background: var(--input-dark);
+      color: #FFFFFF;
+      font-size: 0.93rem;
       font-family: inherit;
+      color-scheme: dark;
       transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
     }
 
+    input::placeholder { color: rgba(255, 255, 255, 0.34); }
+
     input:focus, select:focus {
       outline: none;
-      background: #FFFFFF;
-      border-color: var(--vino);
-      box-shadow: 0 0 0 3px rgba(110, 15, 25, 0.1);
+      background: #202028;
+      border-color: var(--dorado);
+      box-shadow: 0 0 0 3px rgba(212, 175, 90, 0.16);
     }
 
     .radio-row {
@@ -407,26 +400,40 @@
     .pill-radio {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      background: #F7F2E7;
-      border: 1px solid #DCD3C2;
+      gap: 8px;
+      background: var(--input-dark);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 999px;
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: 0.85rem;
       font-weight: 500;
-      color: var(--texto-dark);
+      color: #F4F4F6;
       cursor: pointer;
     }
 
-    .pill-radio input { accent-color: var(--vino); }
+    .pill-radio input { accent-color: var(--dorado); }
+
+    .ally-box {
+      background: rgba(212, 175, 90, 0.06);
+      border: 1px solid rgba(212, 175, 90, 0.28);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .ally-box label.ally-q {
+      color: #FFFFFF;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
 
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-top: 24px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line-light);
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
     }
 
     @media (max-width: 640px) {
@@ -434,37 +441,37 @@
     }
 
     .metric-box {
-      background: #FAF6EC;
-      border: 1px solid var(--line-light);
+      background: var(--input-dark);
+      border: 1px solid var(--line-dark);
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 16px;
     }
 
     .metric-box.accent {
-      background: var(--vino);
-      border-color: var(--vino);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #6E0F19 0%, #4A0810 100%);
+      border-color: rgba(212, 175, 90, 0.45);
     }
 
     .metric-box small {
       display: block;
-      font-size: 0.74rem;
-      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      opacity: 0.75;
-      margin-bottom: 4px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 5px;
     }
 
     .metric-box strong {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 700;
+      color: #FFFFFF;
     }
 
     .form-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-top: 24px;
+      margin-top: 26px;
     }
 
     .action-btn {
@@ -472,45 +479,48 @@
       border-radius: 999px;
       padding: 14px 26px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.15s;
+      transition: transform 0.15s, background 0.2s;
     }
 
     .action-btn:hover { transform: translateY(-1px); }
 
     .action-primary {
-      background: var(--vino);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: #09090B;
       flex: 1 1 260px;
     }
 
     .action-secondary {
-      background: var(--verde);
+      background: var(--vino);
       color: #FFFFFF;
+      border: 1px solid rgba(212, 175, 90, 0.4);
       flex: 1 1 200px;
     }
 
+    .action-secondary:hover { background: var(--vino-hover); }
+
     .action-clear {
       background: transparent;
-      color: var(--muted-dark);
-      border: 1px solid #CFC5B4;
+      color: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .footer-note {
       text-align: center;
       font-size: 0.8rem;
-      color: var(--muted-dark);
-      margin-top: 18px;
+      color: rgba(255, 255, 255, 0.48);
+      margin-top: 20px;
     }
 
     .footer-note a {
-      color: var(--vino);
+      color: var(--dorado);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     /* =======================================================
@@ -662,19 +672,17 @@
 
   <!-- BARRA SUPERIOR MINIMALISTA -->
   <nav class="top-nav" id="topNav">
-    <a href="#inicio" class="brand-mark">CREAFILMS</a>
+    <a href="#inicio" class="brand-mark">SANTA MÓVIL</a>
     <div class="nav-links">
-      <a href="#navidad" class="hide-sm">Navidad 2026</a>
-      <a href="#eventos" class="hide-sm">Eventos</a>
-      <a href="https://estudiocreafilms.com/" target="_blank" rel="noopener" class="hide-sm">Sitio Web</a>
-      <a href="https://www.facebook.com/Creafilms" target="_blank" rel="noopener" class="hide-sm">Facebook</a>
+      <a href="#paquetes" class="hide-sm">Paquetes</a>
+      <a href="#aliado-creafilms" class="hide-sm">CreaFilms</a>
       <a href="#contrato" class="nav-cta">Contrato</a>
     </div>
   </nav>
 
-  <!-- FONDOS FOTOGRÁFICOS FIJOS QUE SE DESVANECEN SUAVEMENTE AL DESLIZAR -->
+  <!-- FONDOS FOTOGRÁFICOS FULL-BLEED QUE SE DESVANECEN SUAVEMENTE -->
   <div class="bg-stack" id="bgStack" aria-hidden="true">
-    <!-- Capa 0: Mosaico navideño CreaFilms -->
+    <!-- Capa 0: Mosaico navideño -->
     <div class="bg-layer mosaic-layer active" data-layer="0">
       <img src="assets/santa/creafilms/rojo-01.webp" alt="" />
       <img src="assets/santa/creafilms/blanco-01.webp" alt="" />
@@ -685,93 +693,76 @@
       <img src="assets/santa/creafilms/rojo-03.webp" alt="" />
       <img src="assets/santa/creafilms/verde-03.webp" alt="" />
     </div>
-    <!-- Capa 1: Set Blanco Invierno full-bleed -->
+    <!-- Capa 1: Experiencia Santa Móvil -->
     <div class="bg-layer photo-layer" data-layer="1">
-      <img src="assets/santa/creafilms/blanco-01.webp" alt="" />
+      <img src="assets/santa/creafilms_ref_evento.jpg" alt="" />
     </div>
-    <!-- Capa 2: Set Verde Bosque full-bleed -->
+    <!-- Capa 2: Aliado CreaFilms -->
     <div class="bg-layer photo-layer" data-layer="2">
       <img src="assets/santa/creafilms/verde-01.webp" alt="" />
-    </div>
-    <!-- Capa 3: Cobertura con Santa full-bleed -->
-    <div class="bg-layer photo-layer" data-layer="3">
-      <img src="assets/santa/creafilms_ref_evento.jpg" alt="" />
     </div>
     <div class="bg-vignette"></div>
   </div>
 
-  <!-- ESCENAS DE SCROLLYTELLING (POCA INFORMACIÓN, CERO CUADROS, CERO ICONOS) -->
-  <div class="story-stage" id="storyStage">
+  <!-- ESCENAS DE SCROLLYTELLING -->
+  <div class="story-stage">
 
     <section class="scene" id="inicio" data-scene="0">
       <div class="scene-inner">
         <div class="kicker">Puerto Vallarta &amp; Bahía de Banderas</div>
-        <h1 class="display-title">CREAFILMS</h1>
+        <h1 class="display-title">SANTA MÓVIL</h1>
         <p class="lead">
-          Fotografía, video y experiencias navideñas de autor. Respaldo visual para tus sesiones en estudio y eventos con Santa Móvil.
+          Presencia de Santa Claus y espacio navideño móvil completo en tu posada, negocio o reunión familiar. Llevamos, montamos y retiramos todo.
         </p>
         <div class="minimal-actions">
-          <a href="#contrato" class="pill-btn pill-white">Ir al contrato</a>
-          <a href="https://estudiocreafilms.com/" target="_blank" rel="noopener" class="pill-btn pill-ghost">estudiocreafilms.com</a>
+          <a href="#contrato" class="pill-btn pill-white">Llenar contrato</a>
+          <a href="#paquetes" class="pill-btn pill-ghost">Ver paquetes</a>
         </div>
       </div>
       <div class="scroll-hint">Desliza para explorar</div>
     </section>
 
-    <section class="scene" id="navidad" data-scene="1">
+    <section class="scene" id="paquetes" data-scene="1">
       <div class="scene-inner">
-        <div class="kicker">Edición Navidad 2026</div>
-        <h2 class="section-title">Sesiones en Estudio</h2>
+        <div class="kicker">Montaje Móvil Incluido</div>
+        <h2 class="section-title">Tu Espacio Navideño Listo</h2>
         <p class="lead">
-          Elige tu escenario: Blanco Invierno, Rojo Clásico o Verde Bosque. 20 minutos, hasta 5 personas, 10 fotografías editadas y pet friendly.
+          Fondo navideño, sillón de Santa, corona con luces, buzón de cartas, tapete, coordinación de turnos y entrega de regalos proporcionados por el cliente.
         </p>
         <div class="meta-strip">
-          <span>Preventa $2,490 MXN</span>
-          <span>Regular $2,990 MXN</span>
-          <span>Aparta con $600 MXN</span>
+          <span>2 Horas · $3,500 MXN</span>
+          <span>3 Horas · $4,500 MXN</span>
+          <span>Reserva con 50%</span>
         </div>
         <div class="minimal-actions">
-          <button class="pill-btn pill-white" onclick="agregarCreafilms(2490)">Agregar al contrato</button>
-          <a href="https://estudiocreafilms.com/navidad/" target="_blank" rel="noopener" class="pill-btn pill-ghost">Ver fechas</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" data-scene="2">
-      <div class="scene-inner">
-        <div class="kicker">Visual Legacy</div>
-        <h2 class="section-title">Bodas, Corporativos &amp; Retrato</h2>
-        <p class="lead">
-          Cinematografía y fotografía profesional para bodas, congresos, posadas empresariales, Cake Smash e invitaciones digitales.
-        </p>
-        <div class="minimal-actions">
-          <a href="https://www.facebook.com/Creafilms" target="_blank" rel="noopener" class="pill-btn pill-ghost">Facebook CreaFilms</a>
+          <a href="#contrato" class="pill-btn pill-white">Reservar fecha</a>
         </div>
       </div>
     </section>
 
-    <section class="scene" id="eventos" data-scene="3">
+    <section class="scene" id="aliado-creafilms" data-scene="2">
       <div class="scene-inner">
-        <div class="kicker">Santa Móvil</div>
-        <h2 class="section-title">Presencia de Santa en tu Evento</h2>
+        <div class="kicker">En colaboración con</div>
+        <h2 class="section-title">CREAFILMS</h2>
         <p class="lead">
-          Llevamos, montamos y retiramos todo el espacio navideño móvil. Paquetes de 2 horas ($3,500 MXN) y 3 horas ($4,500 MXN), con opción de fotografía profesional CreaFilms.
+          ¿Te gustaría sumar fotografía profesional a tu evento? Trabajamos en colaboración con CreaFilms. Si deseas complementar la visita de Santa con cobertura fotográfica, nosotros te ayudamos a cotizarlo y coordinarlo para que tú no tengas que preocuparte por nada.
         </p>
         <div class="minimal-actions">
-          <a href="#contrato" class="pill-btn pill-white">Completar contrato digital</a>
+          <button class="pill-btn pill-white" onclick="marcarInteresCreafilms()">Sí, ayúdenme a cotizarlo</button>
+          <a href="https://estudiocreafilms.com/" target="_blank" rel="noopener" class="pill-btn pill-ghost">Conocer CreaFilms</a>
         </div>
       </div>
     </section>
 
   </div>
 
-  <!-- SECCIÓN FINAL: FONDO DE COLORES + FORMULARIO DIGITAL -->
+  <!-- FORMULARIO DIGITAL EN MODO OSCURO UNIFORME -->
   <section class="form-section" id="contrato">
     <div class="form-container">
       <div class="form-intro">
         <div class="kicker">Contrato Digital</div>
         <h2>Reserva y Generación de PDF</h2>
-        <p>Completa los campos para generar el contrato formal de 2 hojas listo para imprimir y firmar.</p>
+        <p>Completa los datos del evento para generar el contrato formal de 2 hojas listo para imprimir y firmar.</p>
       </div>
 
       <div class="form-panel">
@@ -887,25 +878,33 @@
             <input type="number" id="horaExtraMonto" value="1200" min="0" />
           </div>
           <div>
-            <label>Servicio Opcional CreaFilms ($ MXN)</label>
-            <input type="number" id="creafilmsMonto" value="0" min="0" placeholder="0 = No contratado" />
-          </div>
-          <div>
             <label>Método de Pago del Anticipo</label>
             <select id="metodoPago">
               <option value="Transferencia">Transferencia SPEI</option>
               <option value="Efectivo">Efectivo</option>
             </select>
           </div>
-          <div>
+          <div class="full">
             <label>Días de aviso para reprogramación</label>
             <input type="number" id="diasReprogramar" value="5" min="1" />
+          </div>
+
+          <div class="full ally-box">
+            <label class="ally-q">¿Te interesa sumar o cotizar fotografía profesional con CreaFilms? (Nosotros te ayudamos a coordinarlo)</label>
+            <div class="radio-row">
+              <label class="pill-radio">
+                <input type="radio" name="interesCreafilms" value="No por el momento" checked /> No por el momento
+              </label>
+              <label class="pill-radio">
+                <input type="radio" name="interesCreafilms" value="Sí, ayúdenme a cotizarlo" /> Sí, ayúdenme a cotizarlo
+              </label>
+            </div>
           </div>
         </div>
 
         <div class="summary-strip">
           <div class="metric-box">
-            <small>Total del Servicio</small>
+            <small>Total Santa Móvil</small>
             <strong id="lblTotal">$3,500.00 MXN</strong>
           </div>
           <div class="metric-box">
@@ -926,7 +925,7 @@
       </div>
 
       <div class="footer-note">
-        Alianza visual con <a href="https://estudiocreafilms.com/" target="_blank" rel="noopener">CreaFilms</a> · <a href="https://www.facebook.com/Creafilms" target="_blank" rel="noopener">Facebook</a> · Puerto Vallarta y Bahía de Banderas
+        Santa Móvil · En colaboración con <a href="https://estudiocreafilms.com/" target="_blank" rel="noopener">CreaFilms</a> · <a href="https://www.facebook.com/Creafilms" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
   </section>
@@ -960,7 +959,7 @@
     <table class="pdf-table">
       <tr><td class="k">Paquete Seleccionado:</td><td class="v" id="pPaquete"></td></tr>
       <tr><td class="k">Traslado y Hora Extra:</td><td class="v" id="pTraslado"></td></tr>
-      <tr><td class="k">Opcional Creafilms (Foto Pro):</td><td class="v" id="pCreafilms"></td></tr>
+      <tr><td class="k">Fotografía Aliada (CreaFilms):</td><td class="v" id="pCreafilms"></td></tr>
       <tr><td class="k">TOTAL DEL SERVICIO:</td><td class="v" style="font-weight:800; color:#6E0F19;" id="pTotal"></td></tr>
       <tr><td class="k">Anticipo (50% para reservar):</td><td class="v" id="pAnticipo"></td></tr>
       <tr><td class="k">Saldo Restante (50%):</td><td class="v" id="pSaldo"></td></tr>
@@ -974,7 +973,7 @@
       <p><span class="b">• </span><span class="t">SEGUNDA. PUNTUALIDAD, RETRASOS, HORA EXTRA Y DESCANSOS: </span>El equipo llega 45 a 60 min antes para montaje (fuera del horario contratado). El tiempo contratado corre puntual desde la hora pactada aunque el evento del Cliente inicie tarde. Toda hora o fracción extra está sujeta a disponibilidad de agenda y pago previo. Se incluye descanso de 10 min por hora para hidratación.</p>
       <p><span class="b">• </span><span class="t">TERCERA. ESPACIO, CLIMA Y PERMISO DE ACCESO: </span>El Cliente facilitará espacio plano (mín. 2.5 x 2 m) techado o resguardado de lluvia/viento, toma eléctrica y acceso libre (código/pase de proveedores en hotel o coto). Ante lluvia o viento en exterior, podrá reubicarse a área protegida.</p>
       <p><span class="b">• </span><span class="t">CUARTA. DAÑOS AL EQUIPO, MOBILIARIO Y VESTUARIO: </span>El Cliente será responsable civil y económicamente de cubrir el costo de reparación o reposición a valor comercial por cualquier daño, quemadura, mancha grave, rotura o extravío causado al sillón, estructura, decoración o traje por invitados, menores o personal del evento.</p>
-      <p><span class="b">• </span><span class="t">QUINTA. SUPERVISIÓN DE MENORES, REGALOS Y FOTOS: </span>Los padres o tutores deben supervisar a los menores en todo momento; el Prestador no funge como niñero ni responde por caídas o incidentes ajenos a su control. Los regalos del Cliente se entregan etiquetados 15 min antes (sin responsabilidad por su contenido o estado previo). Fotos libres con celular; foto profesional solo vía Creafilms (contratación independiente).</p>
+      <p><span class="b">• </span><span class="t">QUINTA. SUPERVISIÓN DE MENORES, REGALOS Y FOTOS: </span>Los padres o tutores deben supervisar a los menores en todo momento; el Prestador no funge como niñero ni responde por caídas o incidentes ajenos a su control. Los regalos del Cliente se entregan etiquetados 15 min antes (sin responsabilidad por su contenido o estado previo). Fotos libres con celular; fotografía profesional opcional en colaboración con CreaFilms (cotización y contratación independientes).</p>
       <p><span class="b">• </span><span class="t">SEXTA. LIQUIDACIÓN EN FIRME Y SEGURIDAD: </span>El 50% restante se liquida antes de iniciar el servicio en efectivo o transferencia SPEI confirmada en firme en cuenta (sin abono confirmado no se inicia caracterización ni servicio). Ante agresiones, faltas de respeto graves o riesgo físico, el Prestador podrá suspender el servicio sin reembolso.</p>
       <p><span class="b">• </span><span class="t">SÉPTIMA. CANCELACIÓN, CASOS NO PROCEDENTES Y MULTA (PENA CONVENCIONAL): </span>El 50% de anticipo bloquea fecha y personal en exclusiva; NO hay reembolsos y se retendrá íntegramente como multa por cancelación en los siguientes casos:<br/>
         &nbsp;&nbsp;&nbsp;a) Cancelación unilateral del Cliente o aviso con menos de <strong id="pDiasReprog">5</strong> días de anticipación.<br/>
@@ -1007,7 +1006,6 @@
 </div>
 
 <script>
-  // SCROLLYTELLING SUAVE ESTILO RAZER: CROSSFADE DE FOTOS Y DESVANECIMIENTO AL LLEGAR AL FORMULARIO
   const layers = document.querySelectorAll(".bg-layer");
   const scenes = document.querySelectorAll(".scene");
   const bgStack = document.getElementById("bgStack");
@@ -1018,7 +1016,6 @@
     const scrollY = window.scrollY;
     topNav.classList.toggle("scrolled", scrollY > 40);
 
-    // Determinar qué escena está en el centro de la pantalla
     const mid = scrollY + window.innerHeight * 0.5;
     let activeIdx = 0;
     scenes.forEach((sec, idx) => {
@@ -1029,7 +1026,6 @@
       layer.classList.toggle("active", idx === activeIdx);
     });
 
-    // Desvanecer suavemente las fotos cuando el formulario entra en pantalla
     const formTop = formSection.getBoundingClientRect().top;
     const vh = window.innerHeight;
     if (formTop <= vh) {
@@ -1044,7 +1040,6 @@
   window.addEventListener("resize", updateScrollEffects);
   updateScrollEffects();
 
-  // LÓGICA DEL FORMULARIO Y PDF
   const fmt = (n) => "$" + Number(n || 0).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " MXN";
   document.getElementById("fechaFirma").value = new Date().toISOString().split("T")[0];
 
@@ -1060,18 +1055,17 @@
       base = parseFloat(sel.value) || 0;
     }
     const traslado = parseFloat(document.getElementById("trasladoMonto").value) || 0;
-    const creafilms = parseFloat(document.getElementById("creafilmsMonto").value) || 0;
-    const total = base + traslado + creafilms;
+    const total = base + traslado;
     const anticipo = total * 0.5;
     const saldo = total - anticipo;
 
     document.getElementById("lblTotal").textContent = fmt(total);
     document.getElementById("lblAnticipo").textContent = fmt(anticipo);
     document.getElementById("lblSaldo").textContent = fmt(saldo);
-    return { base, traslado, creafilms, total, anticipo, saldo };
+    return { base, traslado, total, anticipo, saldo };
   }
 
-  ["paqueteSelect", "precioCustom", "trasladoMonto", "creafilmsMonto"].forEach(id => {
+  ["paqueteSelect", "precioCustom", "trasladoMonto"].forEach(id => {
     document.getElementById(id).addEventListener("input", calcularMontos);
     document.getElementById(id).addEventListener("change", calcularMontos);
   });
@@ -1083,7 +1077,7 @@
   }
 
   function poblarPDF() {
-    const { base, traslado, creafilms, total, anticipo, saldo } = calcularMontos();
+    const { base, traslado, total, anticipo, saldo } = calcularMontos();
     const sel = document.getElementById("paqueteSelect");
     const paqueteTxt = sel.value === "custom"
       ? `Cotización Especial — ${fmt(base)}`
@@ -1128,7 +1122,11 @@
     const zona = document.getElementById("trasladoZona").value.trim() || "Por definir";
     const hExtra = parseFloat(document.getElementById("horaExtraMonto").value) || 0;
     document.getElementById("pTraslado").textContent = `Traslado: ${fmt(traslado)} (${zona})   |   Hora Extra: ${fmt(hExtra)}`;
-    document.getElementById("pCreafilms").textContent = creafilms > 0 ? `Sí — Paquete independiente: ${fmt(creafilms)}` : "No contratado";
+
+    const interesCF = document.querySelector('input[name="interesCreafilms"]:checked')?.value || "No por el momento";
+    document.getElementById("pCreafilms").textContent = interesCF === "Sí, ayúdenme a cotizarlo"
+      ? "Solicita apoyo para cotizar y coordinar con CreaFilms (contratación independiente)"
+      : "No por el momento";
 
     document.getElementById("pTotal").textContent = fmt(total);
     const metodo = document.getElementById("metodoPago").value;
@@ -1142,9 +1140,9 @@
     window.print();
   }
 
-  function agregarCreafilms(monto) {
-    document.getElementById("creafilmsMonto").value = monto;
-    calcularMontos();
+  function marcarInteresCreafilms() {
+    const radioSi = document.querySelector('input[name="interesCreafilms"][value="Sí, ayúdenme a cotizarlo"]');
+    if (radioSi) radioSi.checked = true;
     document.getElementById("contrato").scrollIntoView({ behavior: "smooth" });
   }
 
@@ -1155,12 +1153,14 @@
     const hIni = document.getElementById("horaInicio").value;
     const hFin = document.getElementById("horaFin").value;
     const dom = document.getElementById("domicilio").value.trim() || "Por confirmar";
-    const msg = `Hola ${cliente}, te comparto el resumen de tu reserva:\n` +
+    const interesCF = document.querySelector('input[name="interesCreafilms"]:checked')?.value || "No por el momento";
+    const msg = `Hola ${cliente}, te comparto el resumen de tu reserva con Santa Móvil:\n` +
       `Fecha: ${fecha} (${hIni} a ${hFin} hrs)\n` +
       `Lugar: ${dom}\n` +
       `Total: ${fmt(total)}\n` +
       `Anticipo (50%): ${fmt(anticipo)}\n` +
-      `Saldo antes de iniciar: ${fmt(saldo)}`;
+      `Saldo antes de iniciar: ${fmt(saldo)}\n` +
+      `Fotografía CreaFilms: ${interesCF}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank");
   }
 
@@ -1169,7 +1169,8 @@
       document.getElementById(id).value = "";
     });
     document.getElementById("trasladoMonto").value = 0;
-    document.getElementById("creafilmsMonto").value = 0;
+    const radioNo = document.querySelector('input[name="interesCreafilms"][value="No por el momento"]');
+    if (radioNo) radioNo.checked = true;
     calcularMontos();
   }
 
