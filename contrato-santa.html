@@ -674,82 +674,58 @@
   <nav class="top-nav" id="topNav">
     <a href="#inicio" class="brand-mark">SANTA MÓVIL</a>
     <div class="nav-links">
-      <a href="#paquetes" class="hide-sm">Paquetes</a>
       <a href="#aliado-creafilms" class="hide-sm">CreaFilms</a>
-      <a href="#contrato" class="nav-cta">Contrato</a>
+      <a href="#contrato" class="nav-cta">Llenar contrato</a>
     </div>
   </nav>
 
   <!-- FONDOS FOTOGRÁFICOS FULL-BLEED QUE SE DESVANECEN SUAVEMENTE -->
   <div class="bg-stack" id="bgStack" aria-hidden="true">
-    <!-- Capa 0: Mosaico navideño -->
-    <div class="bg-layer mosaic-layer active" data-layer="0">
-      <img src="assets/santa/santa_real_01.jpg" alt="" />
-      <img src="assets/santa/creafilms/blanco-01.webp" alt="" />
-      <img src="assets/santa/creafilms/verde-01.webp" alt="" />
-      <img src="assets/santa/creafilms/rojo-01.webp" alt="" />
-      <img src="assets/santa/creafilms/blanco-02.webp" alt="" />
-      <img src="assets/santa/santa_real_01.jpg" alt="" />
-      <img src="assets/santa/creafilms/rojo-03.webp" alt="" />
-      <img src="assets/santa/creafilms/verde-03.webp" alt="" />
-    </div>
-    <!-- Capa 1: Experiencia Santa Móvil (Foto Real) -->
-    <div class="bg-layer photo-layer" data-layer="1">
+    <!-- Capa 0: Foto Real Santa Móvil -->
+    <div class="bg-layer photo-layer active" data-layer="0">
       <img src="assets/santa/santa_real_01.jpg" alt="" style="object-position: center 35%;" />
     </div>
-    <!-- Capa 2: Aliado CreaFilms -->
-    <div class="bg-layer photo-layer" data-layer="2">
+    <!-- Capa 1: Mosaico CreaFilms (invitación antes del formulario) -->
+    <div class="bg-layer mosaic-layer" data-layer="1">
+      <img src="assets/santa/creafilms/rojo-01.webp" alt="" />
+      <img src="assets/santa/creafilms/blanco-01.webp" alt="" />
       <img src="assets/santa/creafilms/verde-01.webp" alt="" />
+      <img src="assets/santa/creafilms/rojo-02.webp" alt="" />
+      <img src="assets/santa/creafilms/blanco-02.webp" alt="" />
+      <img src="assets/santa/creafilms/verde-02.webp" alt="" />
+      <img src="assets/santa/creafilms/rojo-03.webp" alt="" />
+      <img src="assets/santa/creafilms/verde-03.webp" alt="" />
     </div>
     <div class="bg-vignette"></div>
   </div>
 
-  <!-- ESCENAS DE SCROLLYTELLING -->
+  <!-- ESCENAS DE SCROLLYTELLING (SOLO 2 PASOS LIMPIOS ANTES DEL FORMULARIO) -->
   <div class="story-stage">
 
     <section class="scene" id="inicio" data-scene="0">
       <div class="scene-inner">
-        <div class="kicker">Puerto Vallarta &amp; Bahía de Banderas</div>
+        <div class="kicker">Tu fecha está confirmada</div>
         <h1 class="display-title">SANTA MÓVIL</h1>
         <p class="lead">
-          Presencia de Santa Claus y espacio navideño móvil completo en tu posada, negocio o reunión familiar. Llevamos, montamos y retiramos todo.
+          Gracias por tu anticipo. Solo completa los datos de tu evento para preparar tu contrato y llevarlo listo para firma.
         </p>
         <div class="minimal-actions">
-          <a href="#contrato" class="pill-btn pill-white">Llenar contrato</a>
-          <a href="#paquetes" class="pill-btn pill-ghost">Ver paquetes</a>
+          <a href="#aliado-creafilms" class="pill-btn pill-white">Continuar</a>
         </div>
       </div>
-      <div class="scroll-hint">Desliza para explorar</div>
+      <div class="scroll-hint">Desliza para continuar</div>
     </section>
 
-    <section class="scene" id="paquetes" data-scene="1">
+    <section class="scene" id="aliado-creafilms" data-scene="1">
       <div class="scene-inner">
-        <div class="kicker">Montaje Móvil Incluido</div>
-        <h2 class="section-title">Tu Espacio Navideño Listo</h2>
-        <p class="lead">
-          Fondo navideño, sillón de Santa, corona con luces, buzón de cartas, tapete, coordinación de turnos y entrega de regalos proporcionados por el cliente.
-        </p>
-        <div class="meta-strip">
-          <span>2 Horas · $3,500 MXN</span>
-          <span>3 Horas · $4,500 MXN</span>
-          <span>Reserva con 50%</span>
-        </div>
-        <div class="minimal-actions">
-          <a href="#contrato" class="pill-btn pill-white">Reservar fecha</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="scene" id="aliado-creafilms" data-scene="2">
-      <div class="scene-inner">
-        <div class="kicker">En colaboración con</div>
+        <div class="kicker">Antes de completar tu contrato</div>
         <h2 class="section-title">CREAFILMS</h2>
         <p class="lead">
-          ¿Te gustaría sumar fotografía profesional a tu evento? Trabajamos en colaboración con CreaFilms. Si deseas complementar la visita de Santa con cobertura fotográfica, nosotros te ayudamos a cotizarlo y coordinarlo para que tú no tengas que preocuparte por nada.
+          ¿Te gustaría sumar fotografía profesional a tu evento? Trabajamos en colaboración con CreaFilms y nosotros te ayudamos a cotizarlo y coordinarlo.
         </p>
         <div class="minimal-actions">
           <button class="pill-btn pill-white" onclick="marcarInteresCreafilms()">Sí, ayúdenme a cotizarlo</button>
-          <a href="https://estudiocreafilms.com/" target="_blank" rel="noopener" class="pill-btn pill-ghost">Conocer CreaFilms</a>
+          <a href="#contrato" class="pill-btn pill-ghost">Continuar al contrato</a>
         </div>
       </div>
     </section>
@@ -760,9 +736,9 @@
   <section class="form-section" id="contrato">
     <div class="form-container">
       <div class="form-intro">
-        <div class="kicker">Contrato Digital</div>
-        <h2>Reserva y Generación de PDF</h2>
-        <p>Completa los datos del evento para generar el contrato formal de 2 hojas listo para imprimir y firmar.</p>
+        <div class="kicker">Último paso</div>
+        <h2>Datos para tu Contrato</h2>
+        <p>Completa los campos de tu servicio ya contratado para generar el documento listo para imprimir y firmar.</p>
       </div>
 
       <div class="form-panel">
