@@ -384,8 +384,8 @@
       text-align: center;
     }
 
-    /* Secciones claras editoriales */
-    .web-section { padding: 56px 0; }
+    /* Secciones editoriales limpias (sin cajas ni viñetas de plantilla) */
+    .web-section { padding: 62px 0; }
     .web-section.alt {
       background: #FBF5EC;
       border-top: 1px solid rgba(41, 55, 78, 0.08);
@@ -394,119 +394,92 @@
 
     .web-section h2 {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-size: clamp(24px, 4.5vw, 33px);
-      line-height: 1.18;
+      font-size: clamp(24px, 4.5vw, 34px);
+      line-height: 1.16;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.028em;
       color: #29374E;
       margin-bottom: 12px;
+      max-width: 22ch;
     }
 
     .web-lead {
-      font-size: 16px;
+      font-size: 16.5px;
       color: #535E72;
-      max-width: 38em;
-      margin-bottom: 28px;
+      max-width: 42em;
+      margin-bottom: 34px;
     }
 
-    .web-steps {
+    .web-rows {
+      border-top: 1px solid rgba(41, 55, 78, 0.13);
+    }
+
+    .web-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 6px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(41, 55, 78, 0.13);
     }
 
-    @media (min-width: 700px) { .web-steps { grid-template-columns: 1fr 1fr; } }
-
-    .web-step {
-      background: #FFFFFF;
-      border: 1px solid rgba(41, 55, 78, 0.10);
-      border-radius: 18px;
-      padding: 24px 22px;
-      position: relative;
-      box-shadow: 0 4px 16px rgba(41, 55, 78, 0.04);
+    @media (min-width: 720px) {
+      .web-row {
+        grid-template-columns: 260px minmax(0, 1fr);
+        gap: 32px;
+        align-items: baseline;
+      }
     }
 
-    .web-step-num {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #F07150;
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .web-step h3 {
-      font-size: 17px;
+    .web-row h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 18px;
       font-weight: 700;
       color: #29374E;
-      margin-bottom: 6px;
-      padding-right: 36px;
+      letter-spacing: -0.015em;
     }
 
-    .web-step p { font-size: 14.5px; color: #535E72; line-height: 1.55; }
-
-    .web-cards-3 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
+    .web-row p {
+      font-size: 15.5px;
+      color: #4B5563;
+      line-height: 1.6;
+      max-width: 54ch;
     }
-
-    @media (min-width: 740px) { .web-cards-3 { grid-template-columns: repeat(3, 1fr); } }
-
-    .web-val-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(41, 55, 78, 0.10);
-      border-radius: 18px;
-      padding: 24px 22px;
-      position: relative;
-    }
-
-    .web-val-card::before {
-      content: '';
-      display: block;
-      width: 26px;
-      height: 4px;
-      border-radius: 99px;
-      background: #F07150;
-      margin-bottom: 14px;
-    }
-
-    .web-val-card h3 { font-size: 17px; font-weight: 700; color: #29374E; margin-bottom: 7px; }
-    .web-val-card p { font-size: 14.5px; color: #535E72; line-height: 1.58; }
 
     .web-plans {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 28px;
     }
 
-    @media (min-width: 760px) { .web-plans { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 760px) {
+      .web-plans {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+      }
+    }
 
     .web-plan {
       background: #FFFFFF;
-      border: 1.5px solid rgba(41, 55, 78, 0.12);
-      border-radius: 22px;
-      padding: 28px 24px;
+      border: 1px solid rgba(41, 55, 78, 0.12);
+      border-radius: 20px;
+      padding: 30px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 8px 26px rgba(41, 55, 78, 0.05);
+      gap: 20px;
     }
 
     .web-plan.featured {
-      border-color: #F07150;
-      box-shadow: 0 12px 32px rgba(240, 113, 80, 0.12);
+      border-color: rgba(240, 113, 80, 0.55);
     }
 
-    .web-plan h3 { font-size: 21px; font-weight: 800; color: #29374E; margin-bottom: 6px; }
+    .web-plan h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: #29374E;
+      margin-bottom: 6px;
+    }
 
     .web-price {
       font-family: 'Plus Jakarta Sans', sans-serif;
@@ -514,19 +487,24 @@
       font-weight: 800;
       color: #29374E;
       line-height: 1.1;
-      margin: 8px 0 4px;
+      margin: 10px 0 12px;
     }
 
     .web-price span { font-size: 14px; font-weight: 500; color: #6B7280; }
 
-    .web-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin: 14px 0 6px;
-      font-size: 14.5px;
-      color: #374151;
+    .web-plan-copy {
+      font-size: 15px;
+      color: #4B5563;
+      line-height: 1.62;
+    }
+
+    .web-plan-extra {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(41, 55, 78, 0.10);
+      font-size: 13.5px;
+      color: #6B7280;
+      line-height: 1.5;
     }
 
     .web-footer-band {
@@ -1124,30 +1102,26 @@
 
     <section class="web-section">
       <div class="web-container">
-        <span class="web-eyebrow">Cómo funciona</span>
-        <h2>Simple para el pasajero, rentable para el conductor.</h2>
-        <p class="web-lead">En cuatro pasos el respaldo de tu vehículo deja de ser un espacio vacío y se convierte en tu herramienta profesional de trabajo.</p>
+        <span class="web-eyebrow">En cabina</span>
+        <h2>Lo que pasa cuando un pasajero escanea el QR.</h2>
+        <p class="web-lead">Sin bajar aplicaciones ni llenar registros largos. Todo ocurre desde la cámara del celular en segundos.</p>
 
-        <div class="web-steps">
-          <div class="web-step">
-            <span class="web-step-num">1</span>
-            <h3>Instalamos tu QR personal</h3>
-            <p>Colocamos una tarjeta limpia y duradera en el asiento trasero, personalizada con tu nombre y tu enlace único.</p>
+        <div class="web-rows">
+          <div class="web-row">
+            <h3>Transferencia sin dictar números</h3>
+            <p>El pasajero copia tu CLABE o tarjeta con un toque y te envía el comprobante directo a tu WhatsApp, sin distracciones mientras manejas.</p>
           </div>
-          <div class="web-step">
-            <span class="web-step-num">2</span>
-            <h3>Pago rápido sin dictar números</h3>
-            <p>Cuando un pasajero quiere pagar por transferencia, escanea, copia tu CLABE en un toque y te manda el comprobante por WhatsApp.</p>
-          </div>
-          <div class="web-step">
-            <span class="web-step-num">3</span>
+          <div class="web-row">
             <h3>Agenda directa sin comisiones</h3>
-            <p>Si le gustó tu trato y tu vehículo, revisa tus horarios libres y te aparta su próximo viaje directo a tu WhatsApp.</p>
+            <p>Si le gustó tu servicio y tu vehículo, revisa tus horarios disponibles en vivo y te aparta su próximo viaje directo contigo.</p>
           </div>
-          <div class="web-step">
-            <span class="web-step-num">4</span>
-            <h3>Espacio para tu negocio extra</h3>
-            <p>Si además vendes productos, rentas o servicios propios, puedes activar una pantalla adicional con tu catálogo.</p>
+          <div class="web-row">
+            <h3>Tu negocio extra en el mismo lugar</h3>
+            <p>Si además vendes productos, rentas o servicios propios, puedes mostrar tu catálogo en una pantalla adicional pensada para cerrar ventas reales.</p>
+          </div>
+          <div class="web-row">
+            <h3>Visibilidad real para marcas locales</h3>
+            <p>La imagen principal al abrir el código permite a negocios y marcas de la bahía llegar a pasajeros activos con lecturas verificadas por sesión.</p>
           </div>
         </div>
       </div>
@@ -1155,60 +1129,37 @@
 
     <section class="web-section alt">
       <div class="web-container">
-        <span class="web-eyebrow">Qué nos hace diferentes</span>
-        <h2>Tecnología pensada para la movilidad real de la bahía.</h2>
-        <p class="web-lead">Sin plataformas saturadas ni promesas infladas: herramientas directas que funcionan desde el primer viaje.</p>
-
-        <div class="web-cards-3">
-          <div class="web-val-card">
-            <h3>Imagen profesional</h3>
-            <p>Acompaña un auto limpio y un buen trato con una experiencia digital moderna que genera confianza inmediata.</p>
-          </div>
-          <div class="web-val-card">
-            <h3>Tu agenda en 1 toque</h3>
-            <p>Bloquea o libera tus horarios desde tu celular en segundos para que ningún viaje privado se te encime.</p>
-          </div>
-          <div class="web-val-card">
-            <h3>Publicidad medible</h3>
-            <p>Las marcas locales pueden aparecer en la pantalla principal de unidades activas con lecturas reales verificadas.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="web-section">
-      <div class="web-container">
-        <span class="web-eyebrow">Empieza hoy</span>
-        <h2>Elige cómo quieres participar en EncaviGO.</h2>
-        <p class="web-lead">Escríbenos por WhatsApp y activamos tu vehículo o tu campaña en menos de 24 horas.</p>
+        <span class="web-eyebrow">Empieza con nosotros</span>
+        <h2>Activación directa en Bahía de Banderas y Puerto Vallarta.</h2>
+        <p class="web-lead">Sin contratos forzosos ni trámites complicados. Escríbenos por WhatsApp y te activamos en menos de 24 horas.</p>
 
         <div class="web-plans">
           <div class="web-plan featured">
             <div>
-              <span class="web-eyebrow">Conductores privados y de app</span>
-              <h3>Tu plataforma en cabina</h3>
+              <span class="web-eyebrow">Conductores</span>
+              <h3>Tu plataforma personal</h3>
               <div class="web-price">$500 MXN <span>pago único · $0 al mes</span></div>
-              <ul class="web-list">
-                <li>✓ Tarjeta QR física personalizada instalada en tu unidad</li>
-                <li>✓ Datos bancarios SPEI y comprobante directo a WhatsApp</li>
-                <li>✓ Agenda privada de viajes con horarios en tiempo real</li>
-                <li>✓ Opcional: Plan Negocio Extra ($400/mes) para mostrar tu propio catálogo o servicio</li>
-              </ul>
+              <p class="web-plan-copy">
+                Incluye tarjeta QR física instalada en el asiento, tu plataforma con tus datos bancarios SPEI y tu agenda privada conectada a tu WhatsApp para apartar viajes sin que se encimen horarios.
+              </p>
+              <p class="web-plan-extra">
+                ¿Tienes un negocio o servicio extra? Puedes sumar la pantalla de catálogo con mantenimiento incluido por $400 MXN al mes.
+              </p>
             </div>
             <a id="landingWaBtn" href="https://wa.me/523221592596?text=Hola%20EncaviGO%2C%20quiero%20activar%20mi%20veh%C3%ADculo%20con%20el%20plan%20de%20conductores" target="_blank" rel="noopener noreferrer" class="web-btn web-btn-coral">Activar mi vehículo por WhatsApp</a>
           </div>
 
           <div class="web-plan">
             <div>
-              <span class="web-eyebrow">Empresas, hoteles y marcas</span>
+              <span class="web-eyebrow">Empresas y marcas</span>
               <h3>Presencia en flotilla</h3>
-              <div class="web-price">A medida <span>por vehículos y zona</span></div>
-              <ul class="web-list">
-                <li>✓ Fotografía o diseño principal a pantalla completa al escanear</li>
-                <li>✓ Botón directo a tu WhatsApp, menú, reservaciones o web</li>
-                <li>✓ Segmentación por Bahía de Banderas o Puerto Vallarta</li>
-                <li>✓ Reporte real de lecturas QR verificadas por sesión</li>
-              </ul>
+              <div class="web-price">A medida <span>por unidades y zona</span></div>
+              <p class="web-plan-copy">
+                Muestra tu fotografía o campaña a pantalla completa en la vista principal de nuestras unidades activas, con acceso directo a tu WhatsApp, menú o reservaciones.
+              </p>
+              <p class="web-plan-extra">
+                Segmentación disponible para Bahía de Banderas o Puerto Vallarta, con conteo real de escaneos verificados.
+              </p>
             </div>
             <a id="landingBrandBtn2" href="https://wa.me/523221592596?text=Hola%20EncaviGO%2C%20quiero%20cotizar%20publicidad%20en%20su%20flotilla%20de%20veh%C3%ADculos" target="_blank" rel="noopener noreferrer" class="web-btn web-btn-navy">Cotizar espacio de marca</a>
           </div>
