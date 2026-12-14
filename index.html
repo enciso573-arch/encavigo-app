@@ -10,7 +10,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
   <style>
     :root {
@@ -121,196 +121,430 @@
       gap: 8px;
     }
 
-    /* Página web oficial encavigo.com (sin ?c=CODIGO) */
+    /* Página web oficial encavigo.com (Editorial clara fiel al logo #29374E + #F07150) */
     .web-landing {
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: #090B0F;
-      color: #FFFFFF;
+      background-color: #FFFCF8;
+      background-image:
+        radial-gradient(62% 34% at 88% 22%, rgba(240, 113, 80, 0.08) 0%, rgba(240, 113, 80, 0) 62%),
+        radial-gradient(56% 32% at 6% 64%, rgba(41, 55, 78, 0.06) 0%, rgba(41, 55, 78, 0) 64%);
+      background-repeat: no-repeat;
+      color: #465063;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.62;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
     }
 
-    .web-nav {
-      position: sticky;
-      top: 0;
-      z-index: 5;
-      background: rgba(9, 11, 15, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 14px 20px;
+    .web-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 22px;
     }
 
-    .web-nav-inner {
-      max-width: 920px;
-      margin: 0 auto;
+    /* Hero superior marino profundo del logo */
+    .web-hero-band {
+      background:
+        radial-gradient(95% 85% at 15% 0%, rgba(240, 113, 80, 0.22) 0%, rgba(240, 113, 80, 0) 58%),
+        radial-gradient(75% 65% at 92% 20%, rgba(74, 144, 226, 0.14) 0%, rgba(74, 144, 226, 0) 60%),
+        #1B2536;
+      color: #FFFFFF;
+      padding: 26px 0 54px;
+    }
+
+    .web-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      margin-bottom: 40px;
     }
 
-    .web-nav img { height: 24px; width: auto; display: block; }
+    .web-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFCF8;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+    }
 
-    .web-nav-cta {
-      background: var(--pill-light);
-      color: var(--pill-ink);
+    .web-brand-pill img { height: 22px; width: auto; display: block; }
+
+    .web-top-link {
+      color: rgba(255, 255, 255, 0.90);
       text-decoration: none;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 9px 16px;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .web-wrap {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
+    .web-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .web-hero-grid {
+        grid-template-columns: minmax(0, 1fr) 268px;
+        gap: 48px;
+      }
+    }
+
+    .web-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #F07150;
+      margin-bottom: 10px;
+    }
+
+    .web-hero-band .web-eyebrow {
+      color: #FF9A7E;
+      border: 1px solid rgba(240, 113, 80, 0.42);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .web-hero-band h1 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(29px, 6vw, 44px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin-bottom: 16px;
+    }
+
+    .web-hero-band h1 .hl { color: #F07150; }
+
+    .web-hero-sub {
+      font-size: 16.5px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 34em;
+      margin-bottom: 26px;
+    }
+
+    .web-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      align-items: center;
+    }
+
+    .web-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .web-btn:hover { transform: translateY(-1px); }
+
+    .web-btn-coral {
+      background: #F07150;
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(240, 113, 80, 0.34);
+    }
+
+    .web-btn-navy {
+      background: #29374E;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(41, 55, 78, 0.22);
+    }
+
+    .web-btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .web-btn-outline {
+      background: #FFFFFF;
+      color: #29374E;
+      border: 1.5px solid rgba(41, 55, 78, 0.22);
+    }
+
+    .web-hero-note {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.56);
+      margin-top: 14px;
+    }
+
+    /* Mockup real de celular en el Hero */
+    .web-phone-wrap { display: flex; flex-direction: column; align-items: center; }
+
+    .web-phone {
+      width: 256px;
+      background: #0F141D;
+      border-radius: 36px;
+      padding: 9px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.10);
+    }
+
+    .web-phone-screen {
+      position: relative;
+      height: 410px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #090B0F;
       display: flex;
       flex-direction: column;
-      gap: 44px;
+      justify-content: space-between;
+      padding: 14px 13px;
     }
 
-    .web-hero {
-      position: relative;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #12161E;
-      min-height: 360px;
-      display: flex;
-      align-items: flex-end;
-      padding: 28px 24px;
-    }
-
-    .web-hero-bg {
+    .web-phone-bg {
       position: absolute;
       inset: 0;
       background-image: url('assets/img/hero-tarjeta-moto.jpg');
       background-size: cover;
-      background-position: center 28%;
-      opacity: 0.55;
+      background-position: center 20%;
     }
 
-    .web-hero-scrim {
+    .web-phone-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(9,11,15,0.20) 0%, rgba(9,11,15,0.88) 72%, #090B0F 100%);
+      background: linear-gradient(180deg, rgba(9,11,15,0.45) 0%, rgba(9,11,15,0.12) 35%, rgba(9,11,15,0.92) 72%, #090B0F 100%);
     }
 
-    .web-hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 620px;
+    .web-phone-top, .web-phone-bot { position: relative; z-index: 2; }
+
+    .web-phone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 18, 24, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 9.5px;
+      color: #FFF;
+    }
+
+    .web-phone-chip img { height: 11px; width: auto; }
+
+    .web-phone-bot { display: flex; flex-direction: column; gap: 7px; }
+    .web-phone-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 800; color: #FFF; line-height: 1.1; }
+    .web-phone-meta { font-size: 10px; color: rgba(255,255,255,0.72); }
+    .web-phone-pill {
+      background: #F4F1EC;
+      color: #111318;
+      border-radius: 999px;
+      padding: 8px 11px;
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .web-kicker {
-      font-size: 0.74rem;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #FDBA74;
+    }
+    .web-phone-pill span.tag {
+      background: #1A73E8;
+      color: #FFF;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 9px;
+    }
+    .web-phone-row { display: flex; gap: 6px; }
+    .web-phone-mini {
+      flex: 1;
+      text-align: center;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #FFF;
+      border-radius: 999px;
+      padding: 6px 4px;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .web-phone-cap {
+      margin-top: 12px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.56);
+      text-align: center;
     }
 
-    .web-hero h1 {
-      font-size: clamp(1.75rem, 5vw, 2.55rem);
+    /* Secciones claras editoriales */
+    .web-section { padding: 56px 0; }
+    .web-section.alt {
+      background: #FBF5EC;
+      border-top: 1px solid rgba(41, 55, 78, 0.08);
+      border-bottom: 1px solid rgba(41, 55, 78, 0.08);
+    }
+
+    .web-section h2 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: clamp(24px, 4.5vw, 33px);
+      line-height: 1.18;
       font-weight: 800;
-      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #29374E;
+      margin-bottom: 12px;
     }
 
-    .web-hero p {
-      font-size: 0.96rem;
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.82);
+    .web-lead {
+      font-size: 16px;
+      color: #535E72;
+      max-width: 38em;
+      margin-bottom: 28px;
     }
 
-    .web-hero-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .web-hero-btns a { width: auto; min-width: 170px; }
-
-    .web-sec-head {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .web-sec-head h2 { font-size: 1.4rem; font-weight: 800; }
-    .web-sec-head p { font-size: 0.92rem; color: rgba(255, 255, 255, 0.72); line-height: 1.5; }
-
-    .web-grid-3 {
+    .web-steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: 1fr;
       gap: 14px;
     }
 
-    .web-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
+    @media (min-width: 700px) { .web-steps { grid-template-columns: 1fr 1fr; } }
+
+    .web-step {
+      background: #FFFFFF;
+      border: 1px solid rgba(41, 55, 78, 0.10);
+      border-radius: 18px;
+      padding: 24px 22px;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(41, 55, 78, 0.04);
     }
 
-    .web-box {
-      background: #12161E;
-      border: 1px solid rgba(255, 255, 255, 0.10);
+    .web-step-num {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #F07150;
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .web-step h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #29374E;
+      margin-bottom: 6px;
+      padding-right: 36px;
+    }
+
+    .web-step p { font-size: 14.5px; color: #535E72; line-height: 1.55; }
+
+    .web-cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 740px) { .web-cards-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .web-val-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(41, 55, 78, 0.10);
+      border-radius: 18px;
+      padding: 24px 22px;
+      position: relative;
+    }
+
+    .web-val-card::before {
+      content: '';
+      display: block;
+      width: 26px;
+      height: 4px;
+      border-radius: 99px;
+      background: #F07150;
+      margin-bottom: 14px;
+    }
+
+    .web-val-card h3 { font-size: 17px; font-weight: 700; color: #29374E; margin-bottom: 7px; }
+    .web-val-card p { font-size: 14.5px; color: #535E72; line-height: 1.58; }
+
+    .web-plans {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 760px) { .web-plans { grid-template-columns: 1fr 1fr; } }
+
+    .web-plan {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(41, 55, 78, 0.12);
       border-radius: 22px;
-      padding: 22px 20px;
+      padding: 28px 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 8px 26px rgba(41, 55, 78, 0.05);
     }
 
-    .web-box h3 { font-size: 1.06rem; font-weight: 800; }
-    .web-box p { font-size: 0.88rem; line-height: 1.55; color: rgba(255, 255, 255, 0.76); }
+    .web-plan.featured {
+      border-color: #F07150;
+      box-shadow: 0 12px 32px rgba(240, 113, 80, 0.12);
+    }
+
+    .web-plan h3 { font-size: 21px; font-weight: 800; color: #29374E; margin-bottom: 6px; }
 
     .web-price {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.55rem;
+      font-size: 30px;
       font-weight: 800;
-      color: #FFFFFF;
-      margin-top: 4px;
+      color: #29374E;
+      line-height: 1.1;
+      margin: 8px 0 4px;
     }
 
-    .web-price span {
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: rgba(255, 255, 255, 0.65);
-    }
+    .web-price span { font-size: 14px; font-weight: 500; color: #6B7280; }
 
     .web-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      margin: 4px 0 10px;
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.84);
+      gap: 9px;
+      margin: 14px 0 6px;
+      font-size: 14.5px;
+      color: #374151;
     }
 
-    .web-foot {
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      padding-top: 22px;
+    .web-footer-band {
+      background: #1B2536;
+      color: rgba(255, 255, 255, 0.72);
+      padding: 36px 0;
+      font-size: 13.5px;
+    }
+
+    .web-foot-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.62);
+      gap: 16px;
     }
 
-    .web-foot a { color: #FDBA74; text-decoration: none; font-weight: 600; }
+    .web-foot-inner a { color: #FF9A7E; text-decoration: none; font-weight: 600; }
 
     .spinner {
       width: 34px;
@@ -830,92 +1064,169 @@
     </div>
   </div>
 
-  <!-- PÁGINA WEB OFICIAL DE ENCAVIGO.COM (cuando se abre sin ?c=CODIGO) -->
+  <!-- PÁGINA WEB OFICIAL DE ENCAVIGO.COM (Editorial cálida fiel al logotipo) -->
   <div id="stateLanding" class="web-landing hidden">
-    <header class="web-nav">
-      <div class="web-nav-inner">
-        <img src="logo-encavigo.svg" alt="EncaviGO" />
-        <a id="navWaBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="web-nav-cta">Contacto</a>
+    <section class="web-hero-band">
+      <div class="web-container">
+        <header class="web-topbar">
+          <div class="web-brand-pill">
+            <img src="logo-encavigo.svg" alt="EncaviGO" />
+          </div>
+          <a id="navWaBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="web-top-link">Contactar por WhatsApp</a>
+        </header>
+
+        <div class="web-hero-grid">
+          <div>
+            <span class="web-eyebrow">Bahía de Banderas · Puerto Vallarta</span>
+            <h1>Convierte cada viaje en <span class="hl">clientes directos</span> y presencia real de marca.</h1>
+            <p class="web-hero-sub">
+              EncaviGO equipa vehículos privados con tecnología digital en cabina: una plataforma personal con QR para que el conductor cobre sin dictar números, agende viajes sin comisiones y las marcas locales tengan visibilidad real en movimiento.
+            </p>
+            <div class="web-cta-row">
+              <a id="landingDriverBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20soy%20conductor%20y%20quiero%20activar%20mi%20veh%C3%ADculo" target="_blank" rel="noopener noreferrer" class="web-btn web-btn-coral">Soy conductor</a>
+              <a id="landingBrandBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20informaci%C3%B3n%20sobre%20espacios%20publicitarios%20en%20veh%C3%ADculos" target="_blank" rel="noopener noreferrer" class="web-btn web-btn-ghost">Soy empresa / marca</a>
+            </div>
+            <p class="web-hero-note">Sin descargar aplicaciones · Funciona desde la cámara de cualquier celular.</p>
+          </div>
+
+          <div class="web-phone-wrap">
+            <div class="web-phone">
+              <div class="web-phone-screen">
+                <div class="web-phone-bg"></div>
+                <div class="web-phone-scrim"></div>
+                <div class="web-phone-top">
+                  <span class="web-phone-chip">
+                    <img src="isotipo-encavigo.svg" alt="" />
+                    <span>Bahía de Banderas, Nay.</span>
+                  </span>
+                </div>
+                <div class="web-phone-bot">
+                  <div>
+                    <div class="web-phone-name">Tu Nombre Aquí</div>
+                    <div class="web-phone-meta">Chofer privado · Sedán Confort</div>
+                  </div>
+                  <div class="web-phone-pill">
+                    <span>Copiar CLABE · SPEI</span>
+                    <span class="tag">Copiar</span>
+                  </div>
+                  <div class="web-phone-row">
+                    <div class="web-phone-mini">Agenda directa</div>
+                    <div class="web-phone-mini">WhatsApp →</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="web-phone-cap">Así ve el pasajero tu plataforma al escanear el QR en el asiento.</p>
+          </div>
+        </div>
       </div>
-    </header>
+    </section>
 
-    <div class="web-wrap">
-      <section class="web-hero">
-        <div class="web-hero-bg"></div>
-        <div class="web-hero-scrim"></div>
-        <div class="web-hero-content">
-          <span class="web-kicker">Bahía de Banderas y Puerto Vallarta</span>
-          <h1>Movilidad conectada. Presencia real en cada viaje.</h1>
-          <p>
-            Equipamos vehículos privados con tecnología digital en cabina para que los conductores profesionalicen su servicio y construyan su cartera directa, mientras las marcas conectan con pasajeros reales en movimiento.
-          </p>
-          <div class="web-hero-btns">
-            <a id="landingDriverBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20soy%20conductor%20y%20quiero%20activar%20mi%20veh%C3%ADculo" target="_blank" rel="noopener noreferrer" class="btn-pill-light">Soy conductor</a>
-            <a id="landingBrandBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20informaci%C3%B3n%20sobre%20espacios%20publicitarios%20en%20veh%C3%ADculos" target="_blank" rel="noopener noreferrer" class="btn-pill-ghost">Soy empresa / marca</a>
+    <section class="web-section">
+      <div class="web-container">
+        <span class="web-eyebrow">Cómo funciona</span>
+        <h2>Simple para el pasajero, rentable para el conductor.</h2>
+        <p class="web-lead">En cuatro pasos el respaldo de tu vehículo deja de ser un espacio vacío y se convierte en tu herramienta profesional de trabajo.</p>
+
+        <div class="web-steps">
+          <div class="web-step">
+            <span class="web-step-num">1</span>
+            <h3>Instalamos tu QR personal</h3>
+            <p>Colocamos una tarjeta limpia y duradera en el asiento trasero, personalizada con tu nombre y tu enlace único.</p>
+          </div>
+          <div class="web-step">
+            <span class="web-step-num">2</span>
+            <h3>Pago rápido sin dictar números</h3>
+            <p>Cuando un pasajero quiere pagar por transferencia, escanea, copia tu CLABE en un toque y te manda el comprobante por WhatsApp.</p>
+          </div>
+          <div class="web-step">
+            <span class="web-step-num">3</span>
+            <h3>Agenda directa sin comisiones</h3>
+            <p>Si le gustó tu trato y tu vehículo, revisa tus horarios libres y te aparta su próximo viaje directo a tu WhatsApp.</p>
+          </div>
+          <div class="web-step">
+            <span class="web-step-num">4</span>
+            <h3>Espacio para tu negocio extra</h3>
+            <p>Si además vendes productos, rentas o servicios propios, puedes activar una pantalla adicional con tu catálogo.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section>
-        <div class="web-sec-head">
-          <h2>Qué hacemos en EncaviGO</h2>
-          <p>Convertimos el respaldo de cada vehículo en un punto de contacto útil, rápido y medible.</p>
-        </div>
-        <div class="web-grid-3">
-          <div class="web-box">
-            <h3>Para el conductor</h3>
-            <p>Tu propia plataforma digital con tu nombre: cobro por transferencia sin dictar números manejando y agenda directa de clientes privados conectada a tu WhatsApp.</p>
-          </div>
-          <div class="web-box">
-            <h3>Para el pasajero</h3>
-            <p>Sin descargar aplicaciones. Escanea con su cámara, copia datos SPEI en un toque, comparte su viaje con seguridad y aparta futuros traslados con su chofer de confianza.</p>
-          </div>
-          <div class="web-box">
-            <h3>Para marcas locales</h3>
-            <p>Espacio visual limpio a pantalla completa al momento del escaneo, segmentado por zona (Bahía de Banderas o Puerto Vallarta) y respaldado con métricas verificadas.</p>
-          </div>
-        </div>
-      </section>
+    <section class="web-section alt">
+      <div class="web-container">
+        <span class="web-eyebrow">Qué nos hace diferentes</span>
+        <h2>Tecnología pensada para la movilidad real de la bahía.</h2>
+        <p class="web-lead">Sin plataformas saturadas ni promesas infladas: herramientas directas que funcionan desde el primer viaje.</p>
 
-      <section>
-        <div class="web-sec-head">
-          <h2>Cómo iniciar con nosotros</h2>
-          <p>Activación directa, rápida y sin contratos forzosos.</p>
-        </div>
-        <div class="web-grid-2">
-          <div class="web-box">
-            <span class="web-kicker">Conductores privados y de app</span>
-            <h3>Activa tu vehículo</h3>
-            <div class="web-price">$500 MXN <span>pago único · $0 al mes</span></div>
-            <ul class="web-list">
-              <li>✓ Tarjeta QR física instalada en tu unidad</li>
-              <li>✓ Tu plataforma personal con datos bancarios SPEI</li>
-              <li>✓ Agenda privada de viajes conectada a tu WhatsApp</li>
-              <li>✓ Opcional: Plan Negocio Extra ($400/mes) para mostrar tu propio catálogo o servicio</li>
-            </ul>
-            <a id="landingWaBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20activar%20mi%20veh%C3%ADculo%20con%20el%20plan%20de%20conductores" target="_blank" rel="noopener noreferrer" class="btn-pill-light">Activar mi vehículo por WhatsApp</a>
+        <div class="web-cards-3">
+          <div class="web-val-card">
+            <h3>Imagen profesional</h3>
+            <p>Acompaña un auto limpio y un buen trato con una experiencia digital moderna que genera confianza inmediata.</p>
           </div>
-
-          <div class="web-box">
-            <span class="web-kicker">Empresas, hoteles y marcas</span>
-            <h3>Anúnciate en movimiento</h3>
-            <div class="web-price">Paquetes <span>por flotilla y zona</span></div>
-            <ul class="web-list">
-              <li>✓ Presencia visual de alto impacto en Pantalla 1</li>
-              <li>✓ Enlace directo a tu WhatsApp, menú o sitio web</li>
-              <li>✓ Segmentación por Bahía de Banderas o Puerto Vallarta</li>
-              <li>✓ Conteo real de lecturas verificadas por sesión</li>
-            </ul>
-            <a id="landingBrandBtn2" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20cotizar%20publicidad%20en%20su%20flotilla%20de%20veh%C3%ADculos" target="_blank" rel="noopener noreferrer" class="btn-pill-ghost">Cotizar espacio de marca</a>
+          <div class="web-val-card">
+            <h3>Tu agenda en 1 toque</h3>
+            <p>Bloquea o libera tus horarios desde tu celular en segundos para que ningún viaje privado se te encime.</p>
+          </div>
+          <div class="web-val-card">
+            <h3>Publicidad medible</h3>
+            <p>Las marcas locales pueden aparecer en la pantalla principal de unidades activas con lecturas reales verificadas.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <footer class="web-foot">
-        <span>EncaviGO · Soluciones digitales en movimiento</span>
-        <a id="landingCustomBtn" href="https://wa.me/523221000000?text=Hola%2C%20me%20interesa%20un%20proyecto%20digital%20a%20medida" target="_blank" rel="noopener noreferrer">¿Buscas un desarrollo digital a medida? Contáctanos →</a>
-      </footer>
-    </div>
+    <section class="web-section">
+      <div class="web-container">
+        <span class="web-eyebrow">Empieza hoy</span>
+        <h2>Elige cómo quieres participar en EncaviGO.</h2>
+        <p class="web-lead">Escríbenos por WhatsApp y activamos tu vehículo o tu campaña en menos de 24 horas.</p>
+
+        <div class="web-plans">
+          <div class="web-plan featured">
+            <div>
+              <span class="web-eyebrow">Conductores privados y de app</span>
+              <h3>Tu plataforma en cabina</h3>
+              <div class="web-price">$500 MXN <span>pago único · $0 al mes</span></div>
+              <ul class="web-list">
+                <li>✓ Tarjeta QR física personalizada instalada en tu unidad</li>
+                <li>✓ Datos bancarios SPEI y comprobante directo a WhatsApp</li>
+                <li>✓ Agenda privada de viajes con horarios en tiempo real</li>
+                <li>✓ Opcional: Plan Negocio Extra ($400/mes) para mostrar tu propio catálogo o servicio</li>
+              </ul>
+            </div>
+            <a id="landingWaBtn" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20activar%20mi%20veh%C3%ADculo%20con%20el%20plan%20de%20conductores" target="_blank" rel="noopener noreferrer" class="web-btn web-btn-coral">Activar mi vehículo por WhatsApp</a>
+          </div>
+
+          <div class="web-plan">
+            <div>
+              <span class="web-eyebrow">Empresas, hoteles y marcas</span>
+              <h3>Presencia en flotilla</h3>
+              <div class="web-price">A medida <span>por vehículos y zona</span></div>
+              <ul class="web-list">
+                <li>✓ Fotografía o diseño principal a pantalla completa al escanear</li>
+                <li>✓ Botón directo a tu WhatsApp, menú, reservaciones o web</li>
+                <li>✓ Segmentación por Bahía de Banderas o Puerto Vallarta</li>
+                <li>✓ Reporte real de lecturas QR verificadas por sesión</li>
+              </ul>
+            </div>
+            <a id="landingBrandBtn2" href="https://wa.me/523221000000?text=Hola%20EncaviGO%2C%20quiero%20cotizar%20publicidad%20en%20su%20flotilla%20de%20veh%C3%ADculos" target="_blank" rel="noopener noreferrer" class="web-btn web-btn-navy">Cotizar espacio de marca</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="web-footer-band">
+      <div class="web-container web-foot-inner">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="web-brand-pill" style="padding:5px 11px;">
+            <img src="logo-encavigo.svg" alt="EncaviGO" style="height:18px;" />
+          </div>
+          <span>Soluciones digitales en movimiento · Bahía de Banderas y Puerto Vallarta</span>
+        </div>
+        <a id="landingCustomBtn" href="https://wa.me/523221000000?text=Hola%2C%20me%20interesa%20un%20proyecto%20digital%20a%20medida" target="_blank" rel="noopener noreferrer">¿Buscas un proyecto digital a medida? Escríbenos →</a>
+      </div>
+    </footer>
   </div>
 
   <!-- VEHÍCULO NO ENCONTRADO O DADO DE BAJA -->
