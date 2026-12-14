@@ -39,10 +39,13 @@ body.web-body {
 }
 
 /* ─── BARRA DE NAVEGACIÓN SUPERIOR (PC horizontal + Móvil limpio con cajón) ─── */
-.site-header {
+#siteHeaderSlot {
   position: sticky;
   top: 0;
   z-index: 60;
+}
+
+.site-header {
   background: rgba(27, 37, 54, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -473,8 +476,11 @@ body.web-body {
 .site-footer {
   background: var(--navy-deep);
   color: rgba(255, 255, 255, 0.72);
-  padding: 38px 0 96px;
+  padding: 38px 0 148px;
   font-size: 13.5px;
+}
+@media (min-width: 820px) {
+  .site-footer { padding: 38px 0 96px; }
 }
 .footer-inner {
   display: flex;
@@ -528,22 +534,22 @@ body.web-body {
 .float-mascot {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: #FFFCF8;
   border: 2px solid var(--navy);
   border-radius: 999px;
-  padding: 8px 13px 8px 10px;
-  box-shadow: 0 10px 26px rgba(27, 37, 54, 0.24);
+  padding: 6px 12px 6px 9px;
+  box-shadow: 0 10px 24px rgba(27, 37, 54, 0.24);
   cursor: pointer;
   color: var(--navy);
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 800;
   animation: mascotFloat 3.4s ease-in-out infinite;
 }
 
 .float-mascot img {
-  width: 28px;
+  width: 24px;
   height: auto;
   display: block;
 }
@@ -554,15 +560,15 @@ body.web-body {
 }
 
 .float-wa {
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: #16A34A;
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.36);
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.36);
   text-decoration: none;
 }
 
