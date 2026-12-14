@@ -675,27 +675,62 @@ body.web-body {
 .ill .acc { fill: var(--coral); }
 .ill .acc-st { fill: none; stroke: var(--coral); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
-.graphic-panel {
-  background: #FFFFFF;
-  border: 1px solid var(--line);
-  border-radius: 22px;
-  padding: 26px 24px;
+/* Panel oscuro inmersivo para gráficos en red-metricas.html (sin recuadros blancos planos) */
+.metrics-band {
+  background:
+    radial-gradient(85% 75% at 12% 0%, rgba(240, 113, 80, 0.16) 0%, rgba(240, 113, 80, 0) 58%),
+    #141C29;
+  color: #FFFFFF;
+  border-radius: 26px;
+  padding: 28px 24px;
   margin-bottom: 24px;
 }
 
-.graphic-panel h3 {
+.metrics-band h3 {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
-  color: var(--ink);
+  color: #FFFFFF;
   margin-bottom: 6px;
 }
 
-.graphic-panel p.sub {
+.metrics-band p.sub {
   font-size: 14.5px;
-  color: #535E72;
-  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 20px;
 }
+
+/* Barra segmentada moderna por fases */
+.phase-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.phase-seg {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phase-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.phase-bar.done { background: var(--coral); }
+.phase-bar.active { background: linear-gradient(90deg, var(--coral) 0%, #FFB088 100%); }
+
+.phase-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.phase-seg.current .phase-lbl { color: #FFFFFF; font-weight: 700; }
 
 .chart-svg { width: 100%; height: auto; display: block; }
 

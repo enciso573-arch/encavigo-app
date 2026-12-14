@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="encavigo-web.css" />
+  <link rel="stylesheet" href="encavigo-web.css?v=3" />
 </head>
 <body class="web-body">
   <div id="siteHeaderSlot"></div>
@@ -20,7 +20,7 @@
       <span class="eyebrow">Transparencia, investigación y datos reales</span>
       <h1>La red que conecta <span class="hl">servicios reales</span> con vehículos en movimiento.</h1>
       <p class="hero-sub">
-        Publicamos nuestras cifras en vivo desde el servidor, el modelo visual de cómo funciona nuestra cobertura en Bahía de Banderas y Puerto Vallarta, y nuestra hoja de ruta de expansión.
+        Publicamos nuestras cifras en vivo desde el servidor, el modelo visual de cómo funciona nuestra cobertura en Bahía de Banderas y Puerto Vallarta, y nuestras etapas de expansión.
       </p>
     </div>
   </section>
@@ -50,88 +50,93 @@
         </div>
       </div>
 
-      <!-- GRÁFICO 1: PROYECCIÓN Y ESCALA DE FLOTILLA EN SVG PERSONALIZADO -->
-      <div class="graphic-panel">
-        <span class="eyebrow">Hoja de ruta y alcance proyectado</span>
-        <h3>Crecimiento de unidades activas y lecturas mensuales verificadas</h3>
-        <p class="sub">Modelo operativo de expansión en Bahía de Banderas y Puerto Vallarta: desde las primeras unidades piloto hasta cobertura regional de 500 vehículos.</p>
+      <!-- BLOQUE VISUAL INMERSIVO DE EXPANSIÓN (SIN RECUADROS BLANCOS NI CIFRAS INVENTADAS) -->
+      <div class="metrics-band">
+        <span class="eyebrow" style="color:#FF9A7E;">Etapas de expansión regional</span>
+        <h3>Crecimiento orgánico y verificable en toda la bahía</h3>
+        <p class="sub">Avanzamos etapa por etapa priorizando calidad de servicio en cabina y métricas reales en servidor antes de escalar a cobertura regional completa.</p>
 
-        <svg class="chart-svg" viewBox="0 0 760 250" role="img" aria-label="Gráfico de crecimiento de flotilla y alcance mensual">
+        <svg class="chart-svg" viewBox="0 0 760 220" role="img" aria-label="Curva de etapas de crecimiento de la red EncaviGO">
           <defs>
-            <linearGradient id="coralArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#F07150" stop-opacity="0.28" />
-              <stop offset="100%" stop-color="#F07150" stop-opacity="0.01" />
+            <linearGradient id="coralGlow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F07150" stop-opacity="0.38" />
+              <stop offset="100%" stop-color="#F07150" stop-opacity="0.00" />
             </linearGradient>
           </defs>
-          <!-- Guías horizontales -->
-          <line x1="56" y1="40" x2="720" y2="40" stroke="#29374E" stroke-opacity="0.09" stroke-dasharray="4 4" />
-          <line x1="56" y1="95" x2="720" y2="95" stroke="#29374E" stroke-opacity="0.09" stroke-dasharray="4 4" />
-          <line x1="56" y1="150" x2="720" y2="150" stroke="#29374E" stroke-opacity="0.09" stroke-dasharray="4 4" />
-          <line x1="56" y1="200" x2="720" y2="200" stroke="#29374E" stroke-opacity="0.22" />
+          <line x1="40" y1="45" x2="720" y2="45" stroke="#FFFFFF" stroke-opacity="0.08" stroke-dasharray="4 4" />
+          <line x1="40" y1="105" x2="720" y2="105" stroke="#FFFFFF" stroke-opacity="0.08" stroke-dasharray="4 4" />
+          <line x1="40" y1="165" x2="720" y2="165" stroke="#FFFFFF" stroke-opacity="0.18" />
 
-          <!-- Área y curva -->
-          <path d="M 90 192 C 180 185, 225 150, 290 135 C 385 112, 430 88, 505 74 C 585 58, 640 46, 690 36 L 690 200 L 90 200 Z" fill="url(#coralArea)" />
-          <path d="M 90 192 C 180 185, 225 150, 290 135 C 385 112, 430 88, 505 74 C 585 58, 640 46, 690 36" fill="none" stroke="#F07150" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M 80 158 C 175 152, 225 124, 290 112 C 385 92, 435 72, 510 58 C 590 44, 645 36, 695 28 L 695 165 L 80 165 Z" fill="url(#coralGlow)" />
+          <path d="M 80 158 C 175 152, 225 124, 290 112 C 385 92, 435 72, 510 58 C 590 44, 645 36, 695 28" fill="none" stroke="#F07150" stroke-width="3.5" stroke-linecap="round" />
 
-          <!-- Nodos de etapa -->
-          <circle cx="90" cy="192" r="7" fill="#29374E" stroke="#FFFCF8" stroke-width="3" />
-          <circle cx="290" cy="135" r="7" fill="#F07150" stroke="#FFFCF8" stroke-width="3" />
-          <circle cx="505" cy="74" r="7" fill="#F07150" stroke="#FFFCF8" stroke-width="3" />
-          <circle cx="690" cy="36" r="8" fill="#29374E" stroke="#F07150" stroke-width="3" />
+          <circle cx="80" cy="158" r="7" fill="#F07150" stroke="#141C29" stroke-width="3" />
+          <circle cx="290" cy="112" r="6" fill="#FF9A7E" stroke="#141C29" stroke-width="3" />
+          <circle cx="510" cy="58" r="6" fill="#FF9A7E" stroke="#141C29" stroke-width="3" />
+          <circle cx="695" cy="28" r="7" fill="#FFFFFF" stroke="#F07150" stroke-width="3" />
 
-          <!-- Etiquetas superiores -->
-          <text x="90" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#29374E">Piloto</text>
-          <text x="290" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#29374E">100 carros</text>
-          <text x="505" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#29374E">300 carros</text>
-          <text x="690" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#F07150">500 carros</text>
+          <text x="80" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">Fase 1</text>
+          <text x="290" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(255,255,255,0.88)">Fase 2</text>
+          <text x="510" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="rgba(255,255,255,0.88)">Fase 3</text>
+          <text x="695" y="15" text-anchor="middle" font-size="12" font-weight="800" fill="#FF9A7E">Fase 4</text>
 
-          <!-- Etiquetas inferiores -->
-          <text x="90" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Validación real</text>
-          <text x="290" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Paquetes locales</text>
-          <text x="505" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Cobertura bahía</text>
-          <text x="690" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Red regional</text>
+          <text x="80" y="190" text-anchor="middle" font-size="11.5" fill="rgba(255,255,255,0.72)">Piloto activo</text>
+          <text x="290" y="190" text-anchor="middle" font-size="11.5" fill="rgba(255,255,255,0.58)">Expansión local</text>
+          <text x="510" y="190" text-anchor="middle" font-size="11.5" fill="rgba(255,255,255,0.58)">Bahía y Vallarta</text>
+          <text x="695" y="190" text-anchor="middle" font-size="11.5" fill="rgba(255,255,255,0.58)">Red regional</text>
         </svg>
 
-        <div class="bar-track" style="margin-top:16px;"><div id="barMeta100" class="bar-fill" style="width:4%;"></div></div>
-        <p id="lblMeta100" style="font-size:13px;color:#6B7280;margin-top:8px;">Avance en tiempo real hacia nuestra primera etapa de 100 unidades.</p>
+        <!-- Barra segmentada por fases -->
+        <div class="phase-track" aria-label="Progreso por fases">
+          <div class="phase-seg current">
+            <div class="phase-bar active"></div>
+            <span class="phase-lbl">1. Piloto en marcha</span>
+          </div>
+          <div class="phase-seg">
+            <div class="phase-bar"></div>
+            <span class="phase-lbl">2. Expansión municipal</span>
+          </div>
+          <div class="phase-seg">
+            <div class="phase-bar"></div>
+            <span class="phase-lbl">3. Flotilla conectada</span>
+          </div>
+          <div class="phase-seg">
+            <div class="phase-bar"></div>
+            <span class="phase-lbl">4. Cobertura regional</span>
+          </div>
+        </div>
       </div>
 
-      <!-- GRÁFICO 2: DIAGRAMA VISUAL DEL ECOSISTEMA EN MOVIMIENTO -->
-      <div class="graphic-panel">
-        <span class="eyebrow">Arquitectura de conectividad</span>
-        <h3>Cómo conectamos cada traslado con servicios reales</h3>
-        <p class="sub">Un flujo sin fricción: el código QR en cabina sirve al pasajero y genera datos verificados al instante.</p>
+      <!-- DIAGRAMA LIMPIO DE CONECTIVIDAD -->
+      <div class="metrics-band" style="background:#FBF5EC;color:#29374E;border:1px solid rgba(41,55,78,0.12);">
+        <span class="eyebrow">Cómo conectamos cada traslado</span>
+        <h3 style="color:#29374E;">De un escaneo en cabina a valor real para ambos lados</h3>
+        <p class="sub" style="color:#535E72;">Un flujo sin fricción: el pasajero no descarga nada y cada interacción queda respaldada en servidor.</p>
 
-        <svg class="chart-svg" viewBox="0 0 760 150" role="img" aria-label="Diagrama de conexión entre vehículo, pasajero, conductor y marcas">
-          <!-- Nodo 1: Vehículo -->
-          <rect x="12" y="26" width="160" height="96" rx="16" fill="#FBF5EC" stroke="#29374E" stroke-width="2" />
-          <circle cx="44" cy="54" r="14" fill="#F07150" fill-opacity="0.18" />
-          <rect x="36" y="46" width="16" height="16" rx="3" fill="none" stroke="#29374E" stroke-width="2" />
-          <text x="28" y="88" font-size="13.5" font-weight="800" fill="#29374E">1. QR en cabina</text>
-          <text x="28" y="106" font-size="11.5" fill="#535E72">Sin apps · 1 escaneo</text>
+        <svg class="chart-svg" viewBox="0 0 760 144" role="img" aria-label="Flujo de conexión entre QR, servidor, conductores y marcas">
+          <rect x="8" y="22" width="166" height="96" rx="16" fill="#FFFFFF" stroke="#29374E" stroke-width="1.8" />
+          <text x="26" y="60" font-size="14" font-weight="800" fill="#29374E">1. QR en cabina</text>
+          <text x="26" y="80" font-size="11.5" fill="#535E72">Abre desde la cámara</text>
+          <text x="26" y="96" font-size="11.5" fill="#535E72">sin instalar apps</text>
 
-          <!-- Flecha 1 -->
-          <line x1="176" y1="74" x2="218" y2="74" stroke="#F07150" stroke-width="2.5" stroke-dasharray="4 4" />
-          <polyline points="212,68 220,74 212,80" fill="none" stroke="#F07150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="178" y1="70" x2="218" y2="70" stroke="#F07150" stroke-width="2.5" stroke-dasharray="4 4" />
+          <polyline points="212,64 220,70 212,76" fill="none" stroke="#F07150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 
-          <!-- Nodo 2: Sesión verificada -->
-          <rect x="224" y="26" width="176" height="96" rx="16" fill="#1B2536" />
-          <text x="242" y="64" font-size="13.5" font-weight="800" fill="#FFFFFF">2. Sesión verificada</text>
-          <text x="242" y="84" font-size="11.5" fill="#FF9A7E">Hora de servidor real</text>
-          <text x="242" y="102" font-size="11" fill="rgba(255,255,255,0.72)">Cero conteos inflados</text>
+          <rect x="224" y="22" width="178" height="96" rx="16" fill="#1B2536" />
+          <text x="242" y="60" font-size="14" font-weight="800" fill="#FFFFFF">2. Sesión verificada</text>
+          <text x="242" y="80" font-size="11.5" fill="#FF9A7E">Hora de servidor real</text>
+          <text x="242" y="96" font-size="11" fill="rgba(255,255,255,0.72)">Métricas sin inflar</text>
 
-          <!-- Flecha 2 -->
-          <line x1="404" y1="74" x2="446" y2="74" stroke="#F07150" stroke-width="2.5" stroke-dasharray="4 4" />
-          <polyline points="440,68 448,74 440,80" fill="none" stroke="#F07150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="406" y1="70" x2="446" y2="70" stroke="#F07150" stroke-width="2.5" stroke-dasharray="4 4" />
+          <polyline points="440,64 448,70 440,76" fill="none" stroke="#F07150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
 
-          <!-- Nodo 3: Doble valor -->
-          <rect x="452" y="14" width="296" height="54" rx="14" fill="#FFFFFF" stroke="#29374E" stroke-width="1.8" />
-          <text x="470" y="38" font-size="13" font-weight="800" fill="#29374E">Conductor: SPEI + Agenda directa</text>
-          <text x="470" y="55" font-size="11.5" fill="#535E72">Clientes privados sin comisiones + negocio extra</text>
+          <rect x="452" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#29374E" stroke-width="1.8" />
+          <text x="470" y="34" font-size="13.5" font-weight="800" fill="#29374E">Conductor: SPEI + Agenda directa</text>
+          <text x="470" y="51" font-size="11.5" fill="#535E72">Clientes propios sin comisiones y negocio extra</text>
 
-          <rect x="452" y="80" width="296" height="54" rx="14" fill="#FFFFFF" stroke="#F07150" stroke-width="1.8" />
-          <text x="470" y="104" font-size="13" font-weight="800" fill="#29374E">Marcas locales: Pantalla principal</text>
-          <text x="470" y="121" font-size="11.5" fill="#535E72">Impacto directo por zona y métricas reales</text>
+          <rect x="452" y="76" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#F07150" stroke-width="1.8" />
+          <text x="470" y="100" font-size="13.5" font-weight="800" fill="#29374E">Marcas locales: Pantalla principal</text>
+          <text x="470" y="117" font-size="11.5" fill="#535E72">Impacto visual limpio por zona y lecturas reales</text>
         </svg>
       </div>
     </div>
@@ -146,13 +151,13 @@
       <div class="ed-rows">
         <div class="ed-row">
           <div style="display:flex;align-items:center;gap:14px;">
-            <svg class="ill" viewBox="0 0 84 74" aria-hidden="true">
-              <circle class="blob" cx="44" cy="38" r="24" />
-              <rect class="sld ln" x="20" y="14" width="38" height="46" rx="8" />
-              <line class="acc-st" x1="29" y1="28" x2="49" y2="28" />
-              <line class="ln" x1="29" y1="38" x2="46" y2="38" />
-              <circle class="acc" cx="56" cy="52" r="9" />
-              <polyline points="52,52 55,55 60,49" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <svg style="width:46px;height:46px;flex-shrink:0;" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="14" fill="#FDECE6" />
+              <rect x="14" y="10" width="20" height="28" rx="4" stroke="#29374E" stroke-width="2.2" fill="#FFFFFF" />
+              <line x1="19" y1="18" x2="29" y2="18" stroke="#F07150" stroke-width="2.4" stroke-linecap="round" />
+              <line x1="19" y1="24" x2="27" y2="24" stroke="#29374E" stroke-width="2" stroke-linecap="round" />
+              <circle cx="33" cy="34" r="6" fill="#F07150" />
+              <polyline points="30.5,34 32.3,35.8 35.8,32.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <h3>El momento exacto de confianza</h3>
           </div>
@@ -161,25 +166,25 @@
 
         <div class="ed-row">
           <div style="display:flex;align-items:center;gap:14px;">
-            <svg class="ill" viewBox="0 0 84 74" aria-hidden="true">
-              <circle class="blob" cx="38" cy="36" r="22" />
-              <path class="sld ln" d="M18 46 C18 32, 30 22, 44 22 C58 22, 68 32, 68 44 C68 54, 58 60, 44 60 L28 60 L18 64 Z" />
-              <circle class="acc" cx="35" cy="41" r="3" />
-              <circle class="acc" cx="45" cy="41" r="3" />
-              <circle class="acc" cx="55" cy="41" r="3" />
+            <svg style="width:46px;height:46px;flex-shrink:0;" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="14" fill="#FDECE6" />
+              <path d="M12 24C12 17.5 17.5 13 24 13C30.5 13 36 17.5 36 24C36 30 30.5 34 24 34H17L12 37V24Z" stroke="#29374E" stroke-width="2.2" fill="#FFFFFF" stroke-linejoin="round" />
+              <circle cx="19" cy="24" r="2" fill="#F07150" />
+              <circle cx="24" cy="24" r="2" fill="#F07150" />
+              <circle cx="29" cy="24" r="2" fill="#F07150" />
             </svg>
             <h3>Por qué fallan las tarjetas de papel</h3>
           </div>
-          <p>El 90% de las tarjetas impresas se pierden en el bolsillo o en el hotel el mismo día. Un enlace digital que se queda dentro del chat de WhatsApp del pasajero permanece accesible semanas y meses después.</p>
+          <p>La mayoría de las tarjetas impresas se pierden en el bolsillo o en el hotel el mismo día. Un enlace digital que se queda dentro del chat de WhatsApp del pasajero permanece accesible semanas y meses después.</p>
         </div>
 
         <div class="ed-row">
           <div style="display:flex;align-items:center;gap:14px;">
-            <svg class="ill" viewBox="0 0 84 74" aria-hidden="true">
-              <circle class="blob" cx="46" cy="38" r="24" />
-              <rect class="sld ln" x="16" y="18" width="52" height="36" rx="7" />
-              <polyline class="acc-st" points="24,44 35,34 45,39 58,26" />
-              <circle class="acc" cx="58" cy="26" r="3.5" />
+            <svg style="width:46px;height:46px;flex-shrink:0;" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect width="48" height="48" rx="14" fill="#FDECE6" />
+              <rect x="10" y="13" width="28" height="22" rx="5" stroke="#29374E" stroke-width="2.2" fill="#FFFFFF" />
+              <polyline points="15,29 21,23 26,26 33,18" stroke="#F07150" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="33" cy="18" r="2.5" fill="#29374E" />
             </svg>
             <h3>Atención real vs. ruido en redes</h3>
           </div>
@@ -199,7 +204,7 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <script src="encavigo-web.js"></script>
+  <script src="encavigo-web.js?v=3"></script>
   <script>
   (function () {
     'use strict';
@@ -219,15 +224,9 @@
     db.collection('config_global').doc('metricas_publicas').get()
       .then(snap => {
         const d = snap.exists ? snap.data() : {};
-        const v = Number.isFinite(d.vehiculos_activos) ? d.vehiculos_activos : 0;
-        const n = Number.isFinite(d.negocios_conectados) ? d.negocios_conectados : 0;
-        const e = Number.isFinite(d.escaneos_mes) ? d.escaneos_mes : 0;
-        document.getElementById('mVehiculos').textContent = String(v);
-        document.getElementById('mNegocios').textContent = String(n);
-        document.getElementById('mEscaneos').textContent = String(e);
-        const pct = Math.max(4, Math.min(100, Math.round((v / 100) * 100)));
-        document.getElementById('barMeta100').style.width = pct + '%';
-        document.getElementById('lblMeta100').textContent = v + ' de 100 unidades activas en nuestra primera etapa regional.';
+        document.getElementById('mVehiculos').textContent = String(Number.isFinite(d.vehiculos_activos) ? d.vehiculos_activos : 0);
+        document.getElementById('mNegocios').textContent = String(Number.isFinite(d.negocios_conectados) ? d.negocios_conectados : 0);
+        document.getElementById('mEscaneos').textContent = String(Number.isFinite(d.escaneos_mes) ? d.escaneos_mes : 0);
       })
       .catch(() => {
         document.getElementById('mVehiculos').textContent = '0';
