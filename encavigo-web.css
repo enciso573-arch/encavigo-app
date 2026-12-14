@@ -16,7 +16,33 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+/* Transición nativa entre páginas sin parpadeo blanco (View Transitions API) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vtFadeOut 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: vtFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes vtFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes vtFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+}
 
 body.web-body {
   background-color: var(--ivory);
@@ -43,6 +69,7 @@ body.web-body {
   position: sticky;
   top: 0;
   z-index: 60;
+  view-transition-name: site-header;
 }
 
 .site-header {
@@ -239,24 +266,6 @@ body.web-body {
 
 @keyframes encSpin { to { transform: rotate(360deg); } }
 @keyframes encSpinRev { to { transform: rotate(-360deg); } }
-
-@keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.web-page-enter {
-  animation: pageFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.web-section.web-page-enter {
-  animation-delay: 0.08s;
-}
-
-body.page-leaving {
-  opacity: 0;
-  transition: opacity 0.24s ease;
-}
 
 .mobile-drawer nav {
   display: flex;
@@ -619,6 +628,7 @@ body.page-leaving {
   right: 16px;
   bottom: 18px;
   z-index: 80;
+  view-transition-name: float-dock;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
