@@ -127,6 +127,7 @@
 
     window.addEventListener('pageshow', () => {
       clearTimeout(slowTimer);
+      document.body.classList.remove('page-leaving');
       loader.classList.remove('visible');
     });
 
@@ -138,7 +139,7 @@
       return;
     }
 
-    // Navegación instantánea; la animación de carga SOLO aparece si la red tarda más de 380ms
+    // Transición suave al cambiar de página; la animación de carga clara SOLO aparece si tarda > 400ms
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (!a) return;
@@ -146,8 +147,11 @@
       const href = a.getAttribute('href') || '';
       if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')) return;
       if (!href.endsWith('.html') && !href.includes('.html?')) return;
+      e.preventDefault();
+      document.body.classList.add('page-leaving');
       clearTimeout(slowTimer);
-      slowTimer = setTimeout(() => loader.classList.add('visible'), 380);
+      slowTimer = setTimeout(() => loader.classList.add('visible'), 400);
+      setTimeout(() => { window.location.href = href; }, 220);
     });
   }
 

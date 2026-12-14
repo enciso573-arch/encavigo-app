@@ -241,12 +241,21 @@ body.web-body {
 @keyframes encSpinRev { to { transform: rotate(-360deg); } }
 
 @keyframes pageFadeIn {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .web-page-enter {
-  animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageFadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.web-section.web-page-enter {
+  animation-delay: 0.08s;
+}
+
+body.page-leaving {
+  opacity: 0;
+  transition: opacity 0.24s ease;
 }
 
 .mobile-drawer nav {
