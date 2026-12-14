@@ -123,8 +123,22 @@
 
   function bindSmoothNavigation() {
     const loader = ensureLoaderOverlay();
-    window.addEventListener('pageshow', () => loader.classList.remove('visible'));
+    let slowTimer = null;
 
+    window.addEventListener('pageshow', () => {
+      clearTimeout(slowTimer);
+      loader.classList.remove('visible');
+    });
+
+    // Modo de vista previa opcional: ?preview_loader=1 para ver el diseño del loader claro
+    if (new URLSearchParams(window.location.search).get('preview_loader') === '1') {
+      loader.classList.add('visible');
+      loader.style.cursor = 'pointer';
+      loader.addEventListener('click', () => loader.classList.remove('visible'), { once: true });
+      return;
+    }
+
+    // Navegación instantánea; la animación de carga SOLO aparece si la red tarda más de 380ms
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href]');
       if (!a) return;
@@ -132,9 +146,8 @@
       const href = a.getAttribute('href') || '';
       if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')) return;
       if (!href.endsWith('.html') && !href.includes('.html?')) return;
-      e.preventDefault();
-      loader.classList.add('visible');
-      setTimeout(() => { window.location.href = href; }, 190);
+      clearTimeout(slowTimer);
+      slowTimer = setTimeout(() => loader.classList.add('visible'), 380);
     });
   }
 

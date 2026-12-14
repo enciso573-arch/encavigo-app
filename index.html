@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-  <link rel="stylesheet" href="encavigo-web.css?v=5" />
+  <link rel="stylesheet" href="encavigo-web.css?v=6" />
   <style>
     :root {
       --bg-dark: #090B0F;
@@ -643,8 +643,8 @@
   </style>
 </head>
 <body>
-  <!-- PANTALLA DE CARGA CON ANILLOS OFICIALES ENCAVIGO -->
-  <div id="stateLoading" class="state-screen">
+  <!-- PANTALLA DE CARGA CON ANILLOS OFICIALES ENCAVIGO (TONO CLARO) -->
+  <div id="stateLoading" class="state-screen" style="background:radial-gradient(circle at 25% 18%, #FDECE6 0%, #FFFCF8 52%, #FBF5EC 100%);">
     <div class="encavi-ring-wrap">
       <div class="encavi-ring encavi-ring-outer"></div>
       <div class="encavi-ring encavi-ring-inner"></div>
@@ -1093,7 +1093,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="sesiones-servidor.js"></script>
-  <script src="encavigo-web.js?v=5"></script>
+  <script src="encavigo-web.js?v=6"></script>
   <script>
   (function () {
     'use strict';
