@@ -27,7 +27,7 @@
 }
 
 ::view-transition-new(root) {
-  animation: in-circle-swoop 0.75s cubic-bezier(0.30, 1, 0.25, 1) both;
+  animation: in-circle-swoop 1.35s cubic-bezier(0.25, 1, 0.30, 1) both;
   z-index: 2;
   mix-blend-mode: normal;
 }
