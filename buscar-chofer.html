@@ -20,60 +20,70 @@
       <span class="eyebrow">Recuperación segura de contacto</span>
       <h1>Encuentra de nuevo a tu <span class="hl">chofer de confianza</span>.</h1>
       <p class="hero-sub">
-        ¿Cambiaste de celular, formateaste tu equipo o se borró tu chat de WhatsApp? Aquí te ayudamos a recuperar el enlace oficial de tu conductor sin exponer datos privados de nadie.
+        ¿Cambiaste de celular, formateaste tu equipo o se borró tu chat de WhatsApp? Recupera el enlace verificado de tu conductor sin exponer datos privados.
       </p>
     </div>
   </section>
 
   <section class="web-section">
     <div class="web-container">
-      <div class="two-col">
-        <div class="surface highlight">
-          <div>
-            <span class="eyebrow">Opción 1 · Inmediata</span>
-            <h3>Recuerdo el código de su QR</h3>
-            <p style="margin:10px 0 18px;font-size:14.8px;color:#535E72;">
-              Si guardaste una captura o recuerdas el identificador que venía debajo del código QR en el vehículo (por ejemplo, <strong>ANDRES-01</strong>), escríbelo aquí y abrirás su plataforma verificada al instante.
-            </p>
-            <div class="fg" style="margin-bottom:14px;">
-              <label for="codeInput">Código del vehículo</label>
-              <input id="codeInput" type="text" maxlength="40" placeholder="Ej. ANDRES-01" />
-            </div>
-          </div>
-          <button type="button" id="btnOpenByCode" class="btn btn-navy">Abrir perfil verificado</button>
+      <div class="finder-console">
+        <div class="console-tabs" role="tablist">
+          <button type="button" class="console-tab active" id="tabByHelp" role="tab" aria-selected="true">Solo recuerdo datos</button>
+          <button type="button" class="console-tab" id="tabByCode" role="tab" aria-selected="false">Tengo el código QR</button>
         </div>
 
-        <div class="surface">
-          <div>
-            <span class="eyebrow">Opción 2 · Con ayuda de EncaviGO</span>
-            <h3>Solo recuerdo su nombre, auto o servicio</h3>
-            <p style="margin:10px 0 16px;font-size:14.8px;color:#535E72;">
-              Por seguridad de nuestros conductores no publicamos un directorio abierto de nombres ni cuentas bancarias. Llena lo que recuerdes y nuestro equipo te reenvía su enlace oficial por WhatsApp.
-            </p>
-            <div style="display:flex;flex-direction:column;gap:12px;">
-              <div class="fg">
-                <label for="nameInput">Nombre o apodo del chofer</label>
-                <input id="nameInput" type="text" maxlength="80" placeholder="Ej. Andrés, señor Carlos..." />
-              </div>
-              <div class="fg">
-                <label for="carInput">Auto, color, placas aproximadas o servicio extra</label>
-                <input id="carInput" type="text" maxlength="140" placeholder="Ej. Sedán gris, vendía quesos o hacía viajes al aeropuerto" />
-              </div>
-              <div class="fg">
-                <label for="zoneInput">Zona donde tomaste el viaje</label>
-                <select id="zoneInput">
-                  <option value="Bahía de Banderas, Nay.">Bahía de Banderas, Nay.</option>
-                  <option value="Puerto Vallarta, Jal.">Puerto Vallarta, Jal.</option>
-                  <option value="Aeropuerto / Ambas zonas">Aeropuerto / Ambas zonas</option>
-                </select>
-              </div>
-              <div class="fg">
-                <label for="dateInput">Fecha aproximada del viaje (opcional)</label>
-                <input id="dateInput" type="text" maxlength="60" placeholder="Ej. Hace 2 semanas, un martes por la mañana" />
-              </div>
+        <!-- MODO 1: SOLO RECUERDO DATOS -->
+        <div id="panelByHelp">
+          <p style="font-size:14.5px;color:rgba(255,255,255,0.78);margin-bottom:18px;line-height:1.55;">
+            Por privacidad no publicamos un directorio abierto de conductores. Cuéntanos qué recuerdas de tu viaje y nuestro equipo te reenvía su enlace oficial directo a tu WhatsApp.
+          </p>
+
+          <div class="console-field">
+            <label for="nameInput">Nombre o apodo del chofer</label>
+            <input id="nameInput" type="text" maxlength="80" placeholder="Ej. Andrés, señor Carlos..." />
+          </div>
+
+          <div class="console-field">
+            <label for="carInput">Auto, color, placas aproximadas o servicio extra</label>
+            <input id="carInput" type="text" maxlength="140" placeholder="Ej. Sedán gris, vendía lácteos o hacía viajes al aeropuerto" />
+          </div>
+
+          <div class="console-field">
+            <label>¿En qué zona tomaste el viaje?</label>
+            <div class="zone-chips" id="zoneChips">
+              <button type="button" class="zone-chip active" data-zone="Bahía de Banderas, Nay.">Bahía de Banderas</button>
+              <button type="button" class="zone-chip" data-zone="Puerto Vallarta, Jal.">Puerto Vallarta</button>
+              <button type="button" class="zone-chip" data-zone="Aeropuerto / Ambas zonas">Aeropuerto / Ambas</button>
             </div>
           </div>
-          <button type="button" id="btnAskSupport" class="btn btn-coral">Solicitar ayuda por WhatsApp</button>
+
+          <div class="console-field">
+            <label for="dateInput">Fecha aproximada (opcional)</label>
+            <input id="dateInput" type="text" maxlength="60" placeholder="Ej. La semana pasada por la mañana" />
+          </div>
+
+          <button type="button" id="btnAskSupport" class="console-pill-cta">
+            <span>Ubicar a mi chofer por WhatsApp</span>
+            <span class="act">Enviar →</span>
+          </button>
+        </div>
+
+        <!-- MODO 2: TENGO EL CÓDIGO QR -->
+        <div id="panelByCode" class="hidden">
+          <p style="font-size:14.5px;color:rgba(255,255,255,0.78);margin-bottom:18px;line-height:1.55;">
+            Si guardaste una foto o recuerdas el código impreso debajo del QR (por ejemplo, <strong>ANDRES-01</strong>), escríbelo aquí para abrir su plataforma al instante.
+          </p>
+
+          <div class="console-field">
+            <label for="codeInput">Código del vehículo</label>
+            <input id="codeInput" type="text" maxlength="40" placeholder="Ej. ANDRES-01" />
+          </div>
+
+          <button type="button" id="btnOpenByCode" class="console-pill-cta">
+            <span>Abrir plataforma del conductor</span>
+            <span class="act">Entrar →</span>
+          </button>
         </div>
       </div>
     </div>
@@ -81,16 +91,16 @@
 
   <section class="web-section alt">
     <div class="web-container">
-      <span class="eyebrow">¿Por qué protegemos los datos?</span>
-      <h2>Privacidad primero para pasajeros y conductores.</h2>
+      <span class="eyebrow">Seguridad y privacidad</span>
+      <h2>Por qué cuidamos los datos de cada conductor.</h2>
       <div class="ed-rows">
         <div class="ed-row">
-          <h3>Sin listas públicas descargables</h3>
-          <p>Ningún extraño puede entrar a nuestra web y descargar teléfonos, placas ni cuentas CLABE de nuestros conductores afiliados. Cada perfil solo se abre con su enlace directo.</p>
+          <h3>Sin directorios abiertos</h3>
+          <p>Ningún extraño puede entrar a EncaviGO a descargar teléfonos, placas ni cuentas bancarias de los conductores afiliados. Cada perfil solo se abre con su código exacto.</p>
         </div>
         <div class="ed-row">
-          <h3>Validación rápida</h3>
-          <p>Cuando nos escribes con los datos que recuerdas, verificamos la coincidencia en nuestro panel interno y te compartimos únicamente el enlace oficial del chofer activo.</p>
+          <h3>Verificación humana rápida</h3>
+          <p>Al recibir los detalles que recuerdas por WhatsApp, validamos la coincidencia en nuestro panel interno y te compartimos únicamente el enlace oficial de la unidad activa.</p>
         </div>
       </div>
     </div>
@@ -106,6 +116,8 @@
     'use strict';
     window.EncaviWeb.mount('buscar');
 
+    let selectedZone = 'Bahía de Banderas, Nay.';
+
     const toast = msg => {
       const el = document.getElementById('webToast');
       el.textContent = msg;
@@ -113,6 +125,31 @@
       clearTimeout(toast._t);
       toast._t = setTimeout(() => el.classList.remove('show'), 2600);
     };
+
+    const tabHelp = document.getElementById('tabByHelp');
+    const tabCode = document.getElementById('tabByCode');
+    const panelHelp = document.getElementById('panelByHelp');
+    const panelCode = document.getElementById('panelByCode');
+
+    tabHelp.addEventListener('click', () => {
+      tabHelp.classList.add('active'); tabCode.classList.remove('active');
+      tabHelp.setAttribute('aria-selected', 'true'); tabCode.setAttribute('aria-selected', 'false');
+      panelHelp.classList.remove('hidden'); panelCode.classList.add('hidden');
+    });
+
+    tabCode.addEventListener('click', () => {
+      tabCode.classList.add('active'); tabHelp.classList.remove('active');
+      tabCode.setAttribute('aria-selected', 'true'); tabHelp.setAttribute('aria-selected', 'false');
+      panelCode.classList.remove('hidden'); panelHelp.classList.add('hidden');
+    });
+
+    document.querySelectorAll('#zoneChips .zone-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#zoneChips .zone-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedZone = btn.dataset.zone;
+      });
+    });
 
     document.getElementById('btnOpenByCode').addEventListener('click', () => {
       const code = document.getElementById('codeInput').value.trim();
@@ -126,7 +163,6 @@
     document.getElementById('btnAskSupport').addEventListener('click', () => {
       const nombre = document.getElementById('nameInput').value.trim();
       const auto = document.getElementById('carInput').value.trim();
-      const zona = document.getElementById('zoneInput').value;
       const fecha = document.getElementById('dateInput').value.trim();
       if (!nombre && !auto) {
         toast('Escribe al menos el nombre o un detalle del auto/servicio');
@@ -135,7 +171,7 @@
       const msg = 'Hola EncaviGO, perdí el contacto de mi chofer y quiero recuperarlo:\n'
         + (nombre ? '• Nombre/apodo: ' + nombre + '\n' : '')
         + (auto ? '• Auto o servicio: ' + auto + '\n' : '')
-        + '• Zona: ' + zona
+        + '• Zona: ' + selectedZone
         + (fecha ? '\n• Fecha aproximada: ' + fecha : '');
       window.open(window.EncaviWeb.waHref(msg), '_blank', 'noopener,noreferrer');
     });

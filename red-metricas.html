@@ -20,7 +20,7 @@
       <span class="eyebrow">Transparencia, investigación y datos reales</span>
       <h1>La red que conecta <span class="hl">servicios reales</span> con vehículos en movimiento.</h1>
       <p class="hero-sub">
-        Publicamos el estado real de nuestra operación en Bahía de Banderas y Puerto Vallarta, la investigación detrás del modelo y hacia dónde escalamos nuestra cobertura.
+        Publicamos nuestras cifras en vivo desde el servidor, el modelo visual de cómo funciona nuestra cobertura en Bahía de Banderas y Puerto Vallarta, y nuestra hoja de ruta de expansión.
       </p>
     </div>
   </section>
@@ -50,28 +50,89 @@
         </div>
       </div>
 
-      <div class="two-col">
-        <div class="surface">
-          <div>
-            <span class="eyebrow">Meta Fase 1 · Piloto Regional</span>
-            <h3>Cobertura inicial: 100 vehículos activos</h3>
-            <p style="margin-top:8px;font-size:14.5px;color:#535E72;">
-              Estamos construyendo una flotilla selecta de conductores independientes y de plataforma con unidades limpias y trato de primera antes de abrir paquetes masivos a marcas nacionales.
-            </p>
-            <div class="bar-track"><div id="barMeta100" class="bar-fill" style="width:4%;"></div></div>
-            <p id="lblMeta100" style="font-size:12.5px;color:#6B7280;margin-top:8px;">En expansión semanal en Bahía de Banderas y Puerto Vallarta.</p>
-          </div>
-        </div>
+      <!-- GRÁFICO 1: PROYECCIÓN Y ESCALA DE FLOTILLA EN SVG PERSONALIZADO -->
+      <div class="graphic-panel">
+        <span class="eyebrow">Hoja de ruta y alcance proyectado</span>
+        <h3>Crecimiento de unidades activas y lecturas mensuales verificadas</h3>
+        <p class="sub">Modelo operativo de expansión en Bahía de Banderas y Puerto Vallarta: desde las primeras unidades piloto hasta cobertura regional de 500 vehículos.</p>
 
-        <div class="surface">
-          <div>
-            <span class="eyebrow">Visión de conectividad</span>
-            <h3>De tarjeta en cabina a red local en movimiento</h3>
-            <p style="margin-top:8px;font-size:14.5px;color:#535E72;">
-              Hoy conectamos a cada pasajero con su conductor directo y los negocios propios del chofer. Conforme sumamos unidades, abrimos la pantalla principal a hoteles, restaurantes y marcas que buscan presencia medible en cada traslado.
-            </p>
-          </div>
-        </div>
+        <svg class="chart-svg" viewBox="0 0 760 250" role="img" aria-label="Gráfico de crecimiento de flotilla y alcance mensual">
+          <defs>
+            <linearGradient id="coralArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F07150" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#F07150" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          <!-- Guías horizontales -->
+          <line x1="56" y1="40" x2="720" y2="40" stroke="#29374E" stroke-opacity="0.09" stroke-dasharray="4 4" />
+          <line x1="56" y1="95" x2="720" y2="95" stroke="#29374E" stroke-opacity="0.09" stroke-dasharray="4 4" />
+          <line x1="56" y1="150" x2="720" y2="150" stroke="#29374E" stroke-opacity="0.09" stroke-dasharray="4 4" />
+          <line x1="56" y1="200" x2="720" y2="200" stroke="#29374E" stroke-opacity="0.22" />
+
+          <!-- Área y curva -->
+          <path d="M 90 192 C 180 185, 225 150, 290 135 C 385 112, 430 88, 505 74 C 585 58, 640 46, 690 36 L 690 200 L 90 200 Z" fill="url(#coralArea)" />
+          <path d="M 90 192 C 180 185, 225 150, 290 135 C 385 112, 430 88, 505 74 C 585 58, 640 46, 690 36" fill="none" stroke="#F07150" stroke-width="3.5" stroke-linecap="round" />
+
+          <!-- Nodos de etapa -->
+          <circle cx="90" cy="192" r="7" fill="#29374E" stroke="#FFFCF8" stroke-width="3" />
+          <circle cx="290" cy="135" r="7" fill="#F07150" stroke="#FFFCF8" stroke-width="3" />
+          <circle cx="505" cy="74" r="7" fill="#F07150" stroke="#FFFCF8" stroke-width="3" />
+          <circle cx="690" cy="36" r="8" fill="#29374E" stroke="#F07150" stroke-width="3" />
+
+          <!-- Etiquetas superiores -->
+          <text x="90" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#29374E">Piloto</text>
+          <text x="290" y="118" text-anchor="middle" font-size="12" font-weight="700" fill="#29374E">100 carros</text>
+          <text x="505" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#29374E">300 carros</text>
+          <text x="690" y="20" text-anchor="middle" font-size="12" font-weight="800" fill="#F07150">500 carros</text>
+
+          <!-- Etiquetas inferiores -->
+          <text x="90" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Validación real</text>
+          <text x="290" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Paquetes locales</text>
+          <text x="505" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Cobertura bahía</text>
+          <text x="690" y="222" text-anchor="middle" font-size="11" fill="#6B7280">Red regional</text>
+        </svg>
+
+        <div class="bar-track" style="margin-top:16px;"><div id="barMeta100" class="bar-fill" style="width:4%;"></div></div>
+        <p id="lblMeta100" style="font-size:13px;color:#6B7280;margin-top:8px;">Avance en tiempo real hacia nuestra primera etapa de 100 unidades.</p>
+      </div>
+
+      <!-- GRÁFICO 2: DIAGRAMA VISUAL DEL ECOSISTEMA EN MOVIMIENTO -->
+      <div class="graphic-panel">
+        <span class="eyebrow">Arquitectura de conectividad</span>
+        <h3>Cómo conectamos cada traslado con servicios reales</h3>
+        <p class="sub">Un flujo sin fricción: el código QR en cabina sirve al pasajero y genera datos verificados al instante.</p>
+
+        <svg class="chart-svg" viewBox="0 0 760 150" role="img" aria-label="Diagrama de conexión entre vehículo, pasajero, conductor y marcas">
+          <!-- Nodo 1: Vehículo -->
+          <rect x="12" y="26" width="160" height="96" rx="16" fill="#FBF5EC" stroke="#29374E" stroke-width="2" />
+          <circle cx="44" cy="54" r="14" fill="#F07150" fill-opacity="0.18" />
+          <rect x="36" y="46" width="16" height="16" rx="3" fill="none" stroke="#29374E" stroke-width="2" />
+          <text x="28" y="88" font-size="13.5" font-weight="800" fill="#29374E">1. QR en cabina</text>
+          <text x="28" y="106" font-size="11.5" fill="#535E72">Sin apps · 1 escaneo</text>
+
+          <!-- Flecha 1 -->
+          <line x1="176" y1="74" x2="218" y2="74" stroke="#F07150" stroke-width="2.5" stroke-dasharray="4 4" />
+          <polyline points="212,68 220,74 212,80" fill="none" stroke="#F07150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Nodo 2: Sesión verificada -->
+          <rect x="224" y="26" width="176" height="96" rx="16" fill="#1B2536" />
+          <text x="242" y="64" font-size="13.5" font-weight="800" fill="#FFFFFF">2. Sesión verificada</text>
+          <text x="242" y="84" font-size="11.5" fill="#FF9A7E">Hora de servidor real</text>
+          <text x="242" y="102" font-size="11" fill="rgba(255,255,255,0.72)">Cero conteos inflados</text>
+
+          <!-- Flecha 2 -->
+          <line x1="404" y1="74" x2="446" y2="74" stroke="#F07150" stroke-width="2.5" stroke-dasharray="4 4" />
+          <polyline points="440,68 448,74 440,80" fill="none" stroke="#F07150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+          <!-- Nodo 3: Doble valor -->
+          <rect x="452" y="14" width="296" height="54" rx="14" fill="#FFFFFF" stroke="#29374E" stroke-width="1.8" />
+          <text x="470" y="38" font-size="13" font-weight="800" fill="#29374E">Conductor: SPEI + Agenda directa</text>
+          <text x="470" y="55" font-size="11.5" fill="#535E72">Clientes privados sin comisiones + negocio extra</text>
+
+          <rect x="452" y="80" width="296" height="54" rx="14" fill="#FFFFFF" stroke="#F07150" stroke-width="1.8" />
+          <text x="470" y="104" font-size="13" font-weight="800" fill="#29374E">Marcas locales: Pantalla principal</text>
+          <text x="470" y="121" font-size="11.5" fill="#535E72">Impacto directo por zona y métricas reales</text>
+        </svg>
       </div>
     </div>
   </section>
@@ -84,20 +145,45 @@
 
       <div class="ed-rows">
         <div class="ed-row">
-          <h3>El momento exacto de confianza</h3>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <svg class="ill" viewBox="0 0 84 74" aria-hidden="true">
+              <circle class="blob" cx="44" cy="38" r="24" />
+              <rect class="sld ln" x="20" y="14" width="38" height="46" rx="8" />
+              <line class="acc-st" x1="29" y1="28" x2="49" y2="28" />
+              <line class="ln" x1="29" y1="38" x2="46" y2="38" />
+              <circle class="acc" cx="56" cy="52" r="9" />
+              <polyline points="52,52 55,55 60,49" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3>El momento exacto de confianza</h3>
+          </div>
           <p>En traslados al aeropuerto, zonas hoteleras o recorridos diarios, el pasajero pasa entre 15 y 45 minutos conversando con el conductor. Cuando el servicio es bueno, la fricción principal para volver a contratarlo es guardar su contacto y saber si tiene horario libre.</p>
         </div>
+
         <div class="ed-row">
-          <h3>Por qué fallan los volantes y tarjetas de papel</h3>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <svg class="ill" viewBox="0 0 84 74" aria-hidden="true">
+              <circle class="blob" cx="38" cy="36" r="22" />
+              <path class="sld ln" d="M18 46 C18 32, 30 22, 44 22 C58 22, 68 32, 68 44 C68 54, 58 60, 44 60 L28 60 L18 64 Z" />
+              <circle class="acc" cx="35" cy="41" r="3" />
+              <circle class="acc" cx="45" cy="41" r="3" />
+              <circle class="acc" cx="55" cy="41" r="3" />
+            </svg>
+            <h3>Por qué fallan las tarjetas de papel</h3>
+          </div>
           <p>El 90% de las tarjetas impresas se pierden en el bolsillo o en el hotel el mismo día. Un enlace digital que se queda dentro del chat de WhatsApp del pasajero permanece accesible semanas y meses después.</p>
         </div>
+
         <div class="ed-row">
-          <h3>Atención real vs. ruido en redes sociales</h3>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <svg class="ill" viewBox="0 0 84 74" aria-hidden="true">
+              <circle class="blob" cx="46" cy="38" r="24" />
+              <rect class="sld ln" x="16" y="18" width="52" height="36" rx="7" />
+              <polyline class="acc-st" points="24,44 35,34 45,39 58,26" />
+              <circle class="acc" cx="58" cy="26" r="3.5" />
+            </svg>
+            <h3>Atención real vs. ruido en redes</h3>
+          </div>
           <p>En redes sociales una marca compite contra cientos de videos cada minuto. Al escanear un código QR dentro del vehículo, la pantalla completa recibe atención directa sin distracciones y con intención real de acción.</p>
-        </div>
-        <div class="ed-row">
-          <h3>Auditoría y seguridad de datos</h3>
-          <p>Nuestra arquitectura separa completamente la información pública del vehículo de los registros administrativos y llaves de agenda, garantizando privacidad y métricas confiables para todos.</p>
         </div>
       </div>
 
