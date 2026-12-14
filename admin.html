@@ -688,6 +688,14 @@
       $('kpiMes').textContent = s30;
       $('kpiClicks').textContent = cacheClicks.length;
 
+      // Sincronizar resumen público seguro (sin exponer listas privadas de choferes)
+      db.collection('config_global').doc('metricas_publicas').set({
+        vehiculos_activos: activos,
+        negocios_conectados: negocio,
+        escaneos_mes: s30,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true }).catch(() => {});
+
       const tbody = $('resumenTbody');
       tbody.replaceChildren();
       if (!list.length) {

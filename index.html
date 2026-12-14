@@ -159,8 +159,113 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 40px;
+      margin-bottom: 36px;
+    }
+
+    .web-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .web-nav-links a {
+      color: rgba(255, 255, 255, 0.80);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .web-nav-links a:hover { color: #FFFFFF; }
+
+    .web-finder-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 780px) {
+      .web-finder-grid {
+        grid-template-columns: 1fr 1.15fr;
+        gap: 44px;
+      }
+    }
+
+    .web-form-box {
+      background: #FFFFFF;
+      border: 1px solid rgba(41, 55, 78, 0.12);
+      border-radius: 18px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .web-fg { display: flex; flex-direction: column; gap: 5px; }
+    .web-fg label { font-size: 13px; font-weight: 600; color: #29374E; }
+    .web-fg input, .web-fg select, .web-fg textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid rgba(41, 55, 78, 0.18);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: #1F2937;
+      background: #FFFCF8;
+    }
+
+    .web-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 22px;
+      padding: 28px 0;
+      border-top: 1px solid rgba(41, 55, 78, 0.14);
+      border-bottom: 1px solid rgba(41, 55, 78, 0.14);
+      margin-bottom: 28px;
+    }
+
+    .web-stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      color: #29374E;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .web-stat-num span { color: #F07150; }
+    .web-stat-lbl { font-size: 14px; color: #535E72; margin-top: 6px; }
+
+    .web-faq { border-top: 1px solid rgba(41, 55, 78, 0.13); }
+    .web-faq details {
+      border-bottom: 1px solid rgba(41, 55, 78, 0.13);
+      padding: 18px 0;
+    }
+    .web-faq summary {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #29374E;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .web-faq summary::-webkit-details-marker { display: none; }
+    .web-faq summary::after { content: '+'; color: #F07150; font-size: 20px; font-weight: 600; }
+    .web-faq details[open] summary::after { content: '−'; }
+    .web-faq details p {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #4B5563;
+      line-height: 1.62;
+      max-width: 62ch;
     }
 
     .web-brand-pill {
@@ -1050,7 +1155,14 @@
           <div class="web-brand-pill">
             <img src="logo-encavigo.svg" alt="EncaviGO" />
           </div>
-          <a id="navWaBtn" href="https://wa.me/523221592596?text=Hola%20EncaviGO%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="web-top-link">Contactar por WhatsApp</a>
+          <nav class="web-nav-links" aria-label="Navegación principal">
+            <a href="#sec-cabina">Servicios</a>
+            <a href="#sec-buscar">Encuentra tu chofer</a>
+            <a href="#sec-red">Red y métricas</a>
+            <a href="#sec-planes">Planes</a>
+            <a href="#sec-faq">Preguntas</a>
+          </nav>
+          <a id="navWaBtn" href="https://wa.me/523221592596?text=Hola%20EncaviGO%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="web-top-link">WhatsApp</a>
         </header>
 
         <div class="web-hero-grid">
@@ -1100,7 +1212,7 @@
       </div>
     </section>
 
-    <section class="web-section">
+    <section id="sec-cabina" class="web-section">
       <div class="web-container">
         <span class="web-eyebrow">En cabina</span>
         <h2>Lo que pasa cuando un pasajero escanea el QR.</h2>
@@ -1127,7 +1239,78 @@
       </div>
     </section>
 
-    <section class="web-section alt">
+    <section id="sec-buscar" class="web-section alt">
+      <div class="web-container">
+        <span class="web-eyebrow">Encuentra tu chofer</span>
+        <h2>¿Perdiste el contacto de tu conductor de confianza?</h2>
+        <p class="web-lead">Si cambiaste de teléfono, formateaste o se borró tu chat de WhatsApp, te ayudamos a recuperar el enlace oficial de tu chofer.</p>
+
+        <div class="web-finder-grid">
+          <div class="web-form-box">
+            <h3 style="font-size:18px;color:#29374E;margin:0;">Tengo el código de su QR</h3>
+            <p style="font-size:14px;color:#535E72;">Si guardaste o recuerdas el código que aparecía en su tarjeta (por ejemplo, ANDRES-01), escríbelo aquí para abrir su plataforma directo.</p>
+            <div class="web-fg">
+              <label for="findCodeInput">Código del vehículo</label>
+              <input id="findCodeInput" type="text" maxlength="40" placeholder="Ej. ANDRES-01" />
+            </div>
+            <button type="button" id="btnFindByCode" class="web-btn web-btn-navy">Abrir perfil del chofer</button>
+          </div>
+
+          <div class="web-form-box">
+            <h3 style="font-size:18px;color:#29374E;margin:0;">Solo recuerdo su nombre o auto</h3>
+            <p style="font-size:14px;color:#535E72;">Por privacidad no publicamos la lista abierta de conductores, pero si nos das estos datos lo ubicamos y te reenviamos su enlace verificado.</p>
+            <div class="web-fg">
+              <label for="findNameInput">Nombre o apodo del chofer</label>
+              <input id="findNameInput" type="text" maxlength="80" placeholder="Ej. Andrés, señor Carlos..." />
+            </div>
+            <div class="web-fg">
+              <label for="findCarInput">Auto, color o servicio extra que ofrecía</label>
+              <input id="findCarInput" type="text" maxlength="120" placeholder="Ej. Sedán gris, vendía quesos o hacía traslados al aeropuerto" />
+            </div>
+            <div class="web-fg">
+              <label for="findZoneInput">Zona donde tomaste el viaje</label>
+              <select id="findZoneInput">
+                <option value="Bahía de Banderas">Bahía de Banderas, Nay.</option>
+                <option value="Puerto Vallarta">Puerto Vallarta, Jal.</option>
+                <option value="Aeropuerto / Ambas zonas">Aeropuerto / Ambas zonas</option>
+              </select>
+            </div>
+            <button type="button" id="btnFindByHelp" class="web-btn web-btn-coral">Pedir ayuda por WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-red" class="web-section">
+      <div class="web-container">
+        <span class="web-eyebrow">Red y métricas en vivo</span>
+        <h2>Conectando servicios reales con vehículos en movimiento.</h2>
+        <p class="web-lead">
+          Nuestra visión es construir la red de movilidad independiente más confiable de la bahía: cada vehículo activo es un punto de conexión directa entre pasajeros, conductores profesionales y negocios locales.
+        </p>
+
+        <div class="web-stats-strip">
+          <div>
+            <div class="web-stat-num" id="pubStatVehiculos">2<span>+</span></div>
+            <div class="web-stat-lbl">Vehículos activos en operación</div>
+          </div>
+          <div>
+            <div class="web-stat-num" id="pubStatNegocios">1<span>+</span></div>
+            <div class="web-stat-lbl">Servicios y negocios conectados</div>
+          </div>
+          <div>
+            <div class="web-stat-num">2</div>
+            <div class="web-stat-lbl">Municipios cubiertos (Bahía y Vallarta)</div>
+          </div>
+        </div>
+
+        <p style="font-size:15px;color:#4B5563;max-width:64ch;line-height:1.65;">
+          A diferencia de la publicidad tradicional que nadie puede medir, cada unidad de EncaviGO cuenta con registro verificado por sesión en servidor. Esto nos permite crecer paso a paso con datos reales antes de abrir paquetes masivos para empresas y marcas regionales.
+        </p>
+      </div>
+    </section>
+
+    <section id="sec-planes" class="web-section alt">
       <div class="web-container">
         <span class="web-eyebrow">Empieza con nosotros</span>
         <h2>Activación directa en Bahía de Banderas y Puerto Vallarta.</h2>
@@ -1163,6 +1346,31 @@
             </div>
             <a id="landingBrandBtn2" href="https://wa.me/523221592596?text=Hola%20EncaviGO%2C%20quiero%20cotizar%20publicidad%20en%20su%20flotilla%20de%20veh%C3%ADculos" target="_blank" rel="noopener noreferrer" class="web-btn web-btn-navy">Cotizar espacio de marca</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-faq" class="web-section">
+      <div class="web-container">
+        <span class="web-eyebrow">Preguntas frecuentes</span>
+        <h2>Respuestas directas antes de empezar.</h2>
+        <div class="web-faq">
+          <details>
+            <summary>¿El pasajero tiene que descargar alguna aplicación?</summary>
+            <p>No. Todo abre directo en el navegador del celular al escanear el código QR con la cámara. Si quiere conservar a su chofer, puede guardar el acceso directo en su pantalla o desde el enlace que queda en su chat de WhatsApp.</p>
+          </details>
+          <details>
+            <summary>¿EncaviGO cobra comisión por los viajes privados del conductor?</summary>
+            <p>Nunca. El 100% de lo que cobra el conductor por sus viajes directos es para él. El plan base es únicamente un pago de instalación de $500 MXN sin mensualidades.</p>
+          </details>
+          <details>
+            <summary>¿Cómo maneja el conductor sus horarios para que no se encimen viajes?</summary>
+            <p>Cada conductor recibe un enlace privado en su celular donde toca las horas que ya tiene ocupadas y las bloquea en vivo en un segundo. Así los pasajeros solo solicitan horarios realmente disponibles.</p>
+          </details>
+          <details>
+            <summary>¿Cómo funcionan los espacios para marcas y empresas?</summary>
+            <p>Las empresas pueden mostrar su fotografía principal o campaña en la primera pantalla que aparece al escanear el QR, segmentada por zona (Bahía de Banderas o Puerto Vallarta) y con métricas reales de lecturas.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -1968,6 +2176,31 @@
     $('encaviContact1').addEventListener('click', () => logClick('contacto_encavigo'));
     $('encaviContact2').addEventListener('click', () => logClick('contacto_encavigo'));
 
+    // Buscador "Encuentra tu chofer" en portada oficial
+    $('btnFindByCode').addEventListener('click', () => {
+      const code = $('findCodeInput').value.trim();
+      if (!/^[A-Za-z0-9_-]{3,40}$/.test(code)) {
+        showToast('Escribe un código válido (ej. ANDRES-01)');
+        return;
+      }
+      window.location.href = 'index.html?c=' + encodeURIComponent(code);
+    });
+
+    $('btnFindByHelp').addEventListener('click', () => {
+      const nombre = $('findNameInput').value.trim();
+      const auto = $('findCarInput').value.trim();
+      const zona = $('findZoneInput').value;
+      if (!nombre && !auto) {
+        showToast('Escribe al menos el nombre o algún dato del auto');
+        return;
+      }
+      const msg = 'Hola EncaviGO, perdí el contacto de mi chofer y quiero encontrarlo:\n'
+        + (nombre ? '• Nombre/apodo: ' + nombre + '\n' : '')
+        + (auto ? '• Auto o servicio: ' + auto + '\n' : '')
+        + '• Zona: ' + zona;
+      openWa(encaviWhatsapp, msg);
+    });
+
     // Arranque principal
     async function boot() {
       if (isDemo) {
@@ -1975,14 +2208,27 @@
         return;
       }
 
-      // Cargar configuración global de hero (si existe)
+      // Cargar configuración global de hero y métricas públicas (si existen)
       let heroCfg = null;
+      let pubStats = null;
       try {
-        const heroSnap = await db.collection('config_global').doc('hero').get();
+        const [heroSnap, statsSnap] = await Promise.all([
+          db.collection('config_global').doc('hero').get(),
+          db.collection('config_global').doc('metricas_publicas').get()
+        ]);
         if (heroSnap.exists) heroCfg = heroSnap.data();
+        if (statsSnap.exists) pubStats = statsSnap.data();
       } catch (_) {}
 
       if (!rawCode) {
+        if (pubStats) {
+          if (Number.isFinite(pubStats.vehiculos_activos) && pubStats.vehiculos_activos > 0) {
+            $('pubStatVehiculos').textContent = String(pubStats.vehiculos_activos);
+          }
+          if (Number.isFinite(pubStats.negocios_conectados) && pubStats.negocios_conectados > 0) {
+            $('pubStatNegocios').textContent = String(pubStats.negocios_conectados);
+          }
+        }
         if (heroCfg && heroCfg.whatsapp_encavigo) {
           encaviWhatsapp = cleanPhone(heroCfg.whatsapp_encavigo) || ENCAVIGO_WA;
           const waBase = 'https://wa.me/' + encaviWhatsapp + '?text=';
