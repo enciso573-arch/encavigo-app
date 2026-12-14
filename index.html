@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-  <link rel="stylesheet" href="encavigo-web.css?v=4" />
+  <link rel="stylesheet" href="encavigo-web.css?v=5" />
   <style>
     :root {
       --bg-dark: #090B0F;
@@ -643,13 +643,14 @@
   </style>
 </head>
 <body>
-  <!-- PANTALLA DE CARGA -->
+  <!-- PANTALLA DE CARGA CON ANILLOS OFICIALES ENCAVIGO -->
   <div id="stateLoading" class="state-screen">
-    <div class="state-card">
-      <img src="logo-encavigo.svg" alt="EncaviGO" class="state-logo" />
-      <div class="spinner"></div>
-      <p class="state-desc">Cargando perfil verificado…</p>
+    <div class="encavi-ring-wrap">
+      <div class="encavi-ring encavi-ring-outer"></div>
+      <div class="encavi-ring encavi-ring-inner"></div>
+      <div class="encavi-ring-logo"><img src="isotipo-encavigo.svg" alt="EncaviGO" /></div>
     </div>
+    <p class="encavi-loader-txt" style="margin-top:16px;">Cargando EncaviGO…</p>
   </div>
 
   <!-- PÁGINA WEB OFICIAL DE ENCAVIGO.COM (Inicio del sitio multi-página) -->
@@ -1092,7 +1093,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
   <script src="sesiones-servidor.js"></script>
-  <script src="encavigo-web.js?v=3"></script>
+  <script src="encavigo-web.js?v=5"></script>
   <script>
   (function () {
     'use strict';

@@ -82,11 +82,60 @@
 
     mobBtn.addEventListener('click', () => {
       const open = drawer.classList.toggle('open');
+      header.classList.toggle('menu-open', open);
       mobBtn.textContent = open ? '✕' : '☰';
       mobBtn.setAttribute('aria-expanded', String(open));
     });
 
     container.replaceChildren(header);
+
+    // Sincronizar transparencia del header al inicio vs fondo sólido al deslizar
+    const scrollTarget = container.closest('.web-landing') || window;
+    const syncScroll = () => {
+      const top = scrollTarget === window ? (window.scrollY || document.documentElement.scrollTop) : scrollTarget.scrollTop;
+      header.classList.toggle('scrolled', top > 20);
+    };
+    scrollTarget.addEventListener('scroll', syncScroll, { passive: true });
+    syncScroll();
+  }
+
+  function ensureLoaderOverlay() {
+    let ov = document.getElementById('encaviPageLoader');
+    if (ov) return ov;
+    ov = document.createElement('div');
+    ov.id = 'encaviPageLoader';
+    ov.className = 'encavi-loader-overlay';
+    const wrap = document.createElement('div');
+    wrap.className = 'encavi-ring-wrap';
+    const r1 = document.createElement('div'); r1.className = 'encavi-ring encavi-ring-outer';
+    const r2 = document.createElement('div'); r2.className = 'encavi-ring encavi-ring-inner';
+    const badge = document.createElement('div'); badge.className = 'encavi-ring-logo';
+    const img = document.createElement('img'); img.src = 'isotipo-encavigo.svg'; img.alt = 'EncaviGO';
+    badge.append(img);
+    wrap.append(r1, r2, badge);
+    const txt = document.createElement('div');
+    txt.className = 'encavi-loader-txt';
+    txt.textContent = 'Cargando EncaviGO…';
+    ov.append(wrap, txt);
+    document.body.append(ov);
+    return ov;
+  }
+
+  function bindSmoothNavigation() {
+    const loader = ensureLoaderOverlay();
+    window.addEventListener('pageshow', () => loader.classList.remove('visible'));
+
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      if (a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const href = a.getAttribute('href') || '';
+      if (!href || href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto:')) return;
+      if (!href.endsWith('.html') && !href.includes('.html?')) return;
+      e.preventDefault();
+      loader.classList.add('visible');
+      setTimeout(() => { window.location.href = href; }, 190);
+    });
   }
 
   function buildFooter(container) {
@@ -204,6 +253,8 @@
       if (h) buildHeader(h, activeId);
       if (f) buildFooter(f);
       if (d) buildFloatingDock(d);
+      document.querySelectorAll('.page-hero, .web-section').forEach(el => el.classList.add('web-page-enter'));
+      bindSmoothNavigation();
     }
   };
 })();
