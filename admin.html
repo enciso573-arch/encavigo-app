@@ -1,1444 +1,1117 @@
 <!DOCTYPE html>
-
 <html lang="es-MX">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Admin Dashboard - EncaviGO</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<style>
-  * { box-sizing: border-box; }
-  body { font-family: 'Inter', sans-serif; background: #F3F4F6; color: #111827; margin: 0; display: flex; height: 100vh; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <script>if(location.protocol==='http:'&&location.hostname==='encavigo.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash);</script>
+  <title>EncaviGO · Panel de Control</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #F3F4F6;
+      color: #111827;
+      margin: 0;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
 
-  /* SIDEBAR */
-  .sidebar { width: 260px; border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; padding: 24px 16px; background: #F9FAFB; }
-  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; padding: 0 12px; }
-  .brand-icon { width: 32px; height: 32px; background: linear-gradient(135deg, #F97316, #EA580C); border-radius: 8px; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 20px rgba(249,115,22,0.4); }
-  .brand-name { font-weight: 700; font-size: 16px; letter-spacing: -0.5px; color: #111827; }
+    /* LOGIN */
+    #loginOverlay {
+      position: fixed;
+      inset: 0;
+      background: #0F172A;
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .login-box {
+      background: #FFFFFF;
+      padding: 36px 28px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .login-box img { height: 28px; margin-bottom: 14px; }
+    .login-box h2 { margin: 0 0 18px; font-size: 20px; color: #111827; }
+    .login-box input {
+      width: 100%;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #F9FAFB;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 12px;
+      background: #29374E;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .login-err { color: #DC2626; font-size: 12px; margin-top: 10px; display: none; }
 
-  .nav-menu { display: flex; flex-direction: column; gap: 4px; }
-  .nav-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; color: #6B7280; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; }
-  .nav-item svg { stroke: currentColor; opacity: 0.7; }
-  .nav-item:hover { color: #111827; background: #F3F4F6; }
-  .nav-item.active { background: #E5E7EB; color: #111827; box-shadow: inset 3px 0 0 #F97316; }
-  .nav-item.active svg { opacity: 1; stroke: #F97316; }
+    /* LAYOUT */
+    .app-shell { display: none; min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 245px;
+      background: #111827;
+      color: #E5E7EB;
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 24px; border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; }
+    .brand img { height: 22px; }
+    .nav-menu { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #9CA3AF;
+      padding: 11px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.06); color: #FFF; }
+    .nav-btn.active { background: #F07150; color: #FFF; }
+    .logout-btn {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.07);
+      color: #D1D5DB;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
 
-  /* MAIN CONTENT */
-  .main { flex: 1; padding: 48px; overflow-y: auto; background: #F4F5F7; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
-  .page-title { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; margin: 0; color: #111827; }
-  .btn-primary { background: #111827; color: #FFF; font-weight: 600; font-size: 13px; padding: 10px 16px; border-radius: 8px; border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: opacity 0.2s; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-  .btn-primary:hover { opacity: 0.9; }
+    .main { flex: 1; padding: 28px; min-width: 0; overflow-x: hidden; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .top-bar h1 { margin: 0; font-size: 22px; font-weight: 800; }
 
-  /* METRICS GRID */
-  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
-  .metric-card { background: #FFFFFF; border: 1px solid #E5E7EB; padding: 24px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); position: relative; overflow: hidden; }
-  .metric-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,0,0,0.05), transparent); }
-  .metric-label { display: flex; align-items: center; gap: 8px; color: #6B7280; font-size: 12px; font-weight: 500; margin-bottom: 16px; }
-  .metric-value { font-size: 32px; font-weight: 600; color: #111827; letter-spacing: -1px; margin-bottom: 8px; }
-  .metric-trend { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; }
-  .trend-up { color: #10B981; background: rgba(16,185,129,0.1); padding: 2px 6px; border-radius: 4px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: #FFF; border: 1px solid #E5E7EB; border-radius: 12px; padding: 18px; }
+    .kpi-label { font-size: 12px; color: #6B7280; font-weight: 600; margin-bottom: 6px; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: #111827; }
+    .kpi-sub { font-size: 11.5px; color: #6B7280; margin-top: 4px; }
 
-  /* DATA TABLE */
-  .data-section { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03); }
-  .data-header { padding: 20px 24px; border-bottom: 1px solid #E5E7EB; display: flex; justify-content: space-between; align-items: center; }
-  .data-header h3 { margin: 0; font-size: 14px; font-weight: 600; color: #111827; }
+    .card { background: #FFF; border: 1px solid #E5E7EB; border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+    .card h2 { margin: 0 0 14px; font-size: 16px; font-weight: 700; }
 
-  table { width: 100%; border-collapse: collapse; text-align: left; }
-  th { padding: 16px 24px; font-size: 11px; font-weight: 500; color: #6B7280; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E5E7EB; background: #F9FAFB; }
-  td { padding: 16px 24px; font-size: 13px; color: #4B5563; border-bottom: 1px solid #E5E7EB; vertical-align: middle; }
-  tr:hover td { background: #F9FAFB; cursor: pointer; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #6B7280; padding: 11px 12px; border-bottom: 1px solid #E5E7EB; background: #F9FAFB; }
+    td { padding: 12px; font-size: 13px; color: #374151; border-bottom: 1px solid #F3F4F6; vertical-align: middle; }
 
-  .business-cell { display: flex; align-items: center; gap: 16px; }
-  .biz-avatar { width: 36px; height: 36px; border-radius: 8px; background-size: cover; background-position: center; border: 1px solid #E5E7EB; }
-  .biz-info { display: flex; flex-direction: column; gap: 4px; }
-  .biz-name { font-weight: 600; color: #111827; font-size: 14px; }
-  .biz-type { font-size: 11px; color: #6B7280; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .badge-ok { background: #DCFCE7; color: #166534; }
+    .badge-off { background: #FEE2E2; color: #991B1B; }
+    .badge-pro { background: #FEF3C7; color: #92400E; }
+    .badge-base { background: #E0E7FF; color: #3730A3; }
 
-  .badge-active { background: rgba(16, 185, 129, 0.1); color: #10B981; border: 1px solid rgba(16, 185, 129, 0.2); padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 500; display: inline-block;}
-  .action-icon { color: #6B7280; cursor: pointer; transition: color 0.2s; background: none; border: none; padding: 4px; }
-  .action-icon:hover { color: #111827; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .fg { display: flex; flex-direction: column; gap: 5px; }
+    .fg label { font-size: 12px; font-weight: 600; color: #374151; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      background: #F9FAFB;
+    }
 
-  .performance-bar { width: 100%; height: 6px; background: #E5E7EB; border-radius: 3px; overflow: hidden; margin-top: 6px; }
-  .performance-fill { height: 100%; background: #F97316; border-radius: 3px; }
+    .btn {
+      background: #29374E;
+      color: #FFF;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-coral { background: #F07150; }
+    .btn-sec { background: #FFF; color: #374151; border: 1px solid #D1D5DB; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
+    .btn-danger { background: #DC2626; color: #FFF; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 6px; }
 
-  /* MODAL */
-  /* El formulario es mas alto que la pantalla. Antes se centraba y se
-     salia por arriba y por abajo, dejando los botones de guardar fuera
-     de alcance. Ahora la ventana se desplaza y los botones se quedan
-     pegados abajo, siempre visibles. */
-  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; justify-content: center; align-items: flex-start; overflow-y: auto; padding: 24px 16px; z-index: 1000; backdrop-filter: blur(4px); }
-  .modal { background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 12px; width: 450px; max-width: 100%; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); color: #111827; }
-  .modal h2 { margin: 0 0 20px 0; font-size: 18px; }
-  .form-group { margin-bottom: 15px; }
-  .form-group label { display: block; margin-bottom: 5px; font-size: 12px; color: #6B7280; font-weight: 500; }
-  .form-group input, .form-group textarea { width: 100%; padding: 10px; background: #F9FAFB; border: 1px solid #D1D5DB; border-radius: 6px; color: #111827; font-family: 'Inter', sans-serif; font-size: 13px; }
-  /* BUSCADOR DE UBICACION */
-  .ubi-box { background:#F9FAFB; border:1px solid #E5E7EB; border-radius:8px; padding:12px; }
-  .ubi-fila { display:flex; gap:8px; }
-  .ubi-fila input { flex:1; }
-  .ubi-btn { background:#111827; color:#fff; border:none; border-radius:6px; padding:0 14px;
-             font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; }
-  .ubi-btn:hover { background:#374151; }
-  .ubi-btn.sec { background:#fff; color:#374151; border:1px solid #D1D5DB; }
-  .ubi-btn.sec:hover { background:#F3F4F6; }
-  .ubi-res { list-style:none; margin:8px 0 0 0; padding:0; max-height:130px; overflow-y:auto; }
-  .ubi-res li { padding:8px 10px; font-size:12px; color:#374151; border-radius:6px; cursor:pointer; line-height:1.35; }
-  .ubi-res li:hover { background:#EEF2FF; }
-  #ubiMapa { height:190px; border-radius:8px; margin-top:10px; display:none; }
-  .ubi-aviso { font-size:11px; color:#6B7280; margin-top:8px; line-height:1.45; }
-  .ubi-ok { color:#047857; font-weight:600; }
-  .modal-actions {
-    display: flex; justify-content: flex-end; gap: 10px;
-    position: sticky; bottom: 0;
-    margin: 25px -30px -30px; padding: 16px 30px;
-    background: #FFFFFF; border-top: 1px solid #E5E7EB;
-    border-radius: 0 0 12px 12px;
-  }
-  .sem-col { border:1px solid #E5E7EB; border-radius:9px; padding:9px 8px; min-height:92px; background:#FFF; }
-  .sem-col.hoy { border-color:#F97316; box-shadow:0 0 0 1px #F97316 inset; }
-  .sem-dia { font-size:10.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-             color:#9CA3AF; margin-bottom:7px; }
-  .sem-col.hoy .sem-dia { color:#F97316; }
-  .sem-item { font-size:11.5px; line-height:1.3; color:#111827; background:#F9FAFB;
-              border-radius:5px; padding:4px 6px; margin-bottom:4px; overflow:hidden;
-              text-overflow:ellipsis; white-space:nowrap; }
-  .sem-vacio { font-size:11px; color:#D1D5DB; }
-  @media (max-width: 820px){ #semanaGrid { grid-template-columns:repeat(4,1fr); } }
-  @media (max-width: 460px){ #semanaGrid { grid-template-columns:repeat(2,1fr); } }
-  .dia-chip { position:relative; cursor:pointer; }
-  .dia-chip input { position:absolute; opacity:0; width:0; height:0; }
-  .dia-chip span { display:block; padding:7px 12px; border:1px solid #D1D5DB; border-radius:8px;
-                   font-size:12.5px; font-weight:600; color:#6B7280; background:#F9FAFB;
-                   user-select:none; transition:all .12s; }
-  .dia-chip input:checked + span { background:#111827; border-color:#111827; color:#FFF; }
-  .dia-chip input:focus-visible + span { outline:2px solid #F97316; outline-offset:2px; }
-  .dias-pastilla { display:inline-block; font-size:11px; font-weight:600; letter-spacing:.04em;
-                   color:#6B7280; background:#F3F4F6; border-radius:5px; padding:2px 7px;
-                   font-family:ui-monospace,Menlo,Consolas,monospace; }
-  .btn-cancel { background: transparent; color: #6B7280; border: none; cursor: pointer; padding: 10px 20px; font-weight: 500; }
-  .btn-cancel:hover { color: #111827; }
+    .status-msg { font-size: 13px; font-weight: 600; color: #047857; margin-top: 10px; min-height: 18px; }
+    .status-msg.err { color: #DC2626; }
+    .hidden { display: none !important; }
 
-  /* LOGIN OVERLAY */
-  #login-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #F3F4F6; z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-  .login-box { background: #FFF; padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); width: 350px; text-align: center; }
-  .login-box h2 { font-weight: 800; font-size: 24px; margin-bottom: 20px; color: #111827; }
-  .login-box input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #E5E7EB; border-radius: 8px; font-family: 'Inter', sans-serif; background: #F9FAFB; }
-  .login-box button { width: 100%; padding: 12px; background: #111827; color: #FFF; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: opacity 0.2s; }
-  .login-box button:hover { opacity: 0.9; }
-.ayuda{font-size:12px;color:#64748b;line-height:1.6}.guia{padding:14px;background:#fff7ed;border-radius:10px;margin-bottom:18px}.guia summary{cursor:pointer;font-weight:600}.guia p{font-size:13px;line-height:1.7}.guia select,.form-group select{width:100%;padding:10px}
-@media(max-width:760px){.app-container{flex-direction:column}.sidebar{width:100%;height:auto;padding:14px}.nav-menu{flex-direction:row;flex-wrap:wrap}.main{padding:18px}.metrics{grid-template-columns:1fr}.top-bar{flex-wrap:wrap;gap:12px}.data-section{overflow-x:auto}.modal{width:94vw!important;max-height:90vh;overflow-y:auto}.form-group{flex-wrap:wrap} }
-input[type="checkbox"]{width:auto}.nav-item[role="button"]:focus-visible{outline:2px solid #F97316}.guia input{max-width:100%;margin:7px 0 15px}.main{min-width:0}
-</style>
+    @media (max-width: 820px) {
+      .layout { flex-direction: column; }
+      .sidebar { width: 100%; padding: 14px; }
+      .nav-menu { flex-direction: row; flex-wrap: wrap; }
+      .nav-btn { width: auto; padding: 8px 11px; font-size: 12.5px; }
+      .main { padding: 16px; }
+    }
+  </style>
 </head>
 <body>
-<div id="login-overlay">
-<div class="login-box">
-<h2>🔒 EncaviGO Admin</h2>
-<input autocomplete="email" id="loginEmail" placeholder="Correo electrónico" type="email"/>
-<input autocomplete="current-password" id="loginPwd" placeholder="Contraseña" type="password"/>
-<button onclick="loginAdmin()">Ingresar</button>
-<p id="loginError" style="color: #EF4444; font-size: 12px; margin-top: 10px; display: none;">Credenciales incorrectas.</p>
-</div>
-</div>
-<div class="app-container" style="display:none;width:100%;height:100vh;min-height:0;">
-<div class="sidebar">
-<div class="brand">
-<div class="brand-icon">
-<svg fill="none" height="18" stroke="#FFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="18"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-</div>
-<div class="brand-name">EncaviGO</div>
-</div>
-<div class="nav-menu">
-<div class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="9" width="7" x="3" y="3"></rect><rect height="5" width="7" x="14" y="3"></rect><rect height="9" width="7" x="14" y="12"></rect><rect height="5" width="7" x="3" y="16"></rect></svg>
-      Dashboard
-    </div>
-
-<div class="nav-item" id="nav-choferes" onclick="switchTab('choferes')">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-      Flotilla Choferes
-    </div>
-<div class="nav-item" id="nav-cobros" onclick="switchTab('cobros')">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><line x1="12" x2="12" y1="1" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-      Comisiones y pagos
-    </div>
-<div class="nav-item" id="nav-codigos" onclick="switchTab('codigos')">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><rect height="7" width="7" x="3" y="3"></rect><rect height="7" width="7" x="14" y="3"></rect><rect height="7" width="7" x="3" y="14"></rect><path d="M14 14h3v3h-3zM18 18h3v3h-3z"></path></svg>
-      Códigos QR
-    </div>
-<div class="nav-item" id="nav-analiticas" onclick="switchTab('analiticas')">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-      Analíticas
-    </div>
-
-</div>
-</div>
-<div class="main"><div id="view-dashboard">
-<div class="top-bar">
-<h1 class="page-title">Métricas Principales</h1>
-<button class="btn-secondary" style="margin-right: 15px; background: #FFF; color: #111827; border: 1px solid #E5E7EB;" onclick="generarReportePDF()">
-  <svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" width="16" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-  Reporte por negocio
-</button>
-<button class="btn-primary" onclick="openAddModal();">
-<svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg>
-      Nuevo Negocio
-    </button>
-</div>
-<div class="metrics">
-<div class="metric-card">
-<div class="metric-label">Escaneos QR Totales</div>
-<div class="metric-value" id="val-scans">0</div>
-<div class="metric-trend">sin repetir: 1 por sesión de 24 horas</div>
-</div>
-<div class="metric-card">
-<div class="metric-label">Cupones Quemados</div>
-<div class="metric-value" id="val-quemados">0</div>
-<div class="metric-trend" style="color: #10B981;">canjes en caja</div>
-</div>
-<div class="metric-card">
-<div class="metric-label">Chofer con más sesiones registradas</div>
-<div class="metric-value" id="val-top-chofer">--</div>
-<div class="metric-trend" style="color: #6B7280;"><span id="val-top-scans">0 escaneos</span></div>
-</div>
-</div>
-<div class="data-section" id="cajaInteres" style="padding:22px 24px; margin-bottom:22px; display:none;">
-  <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-    <h3 style="margin:0; font-size:16px;">Lo que pide la gente</h3>
-    <span style="font-size:12.5px; color:#6B7280;">Pasajeros que abrieron la app donde todavía no hay negocios. Una respuesta por celular al día.</span>
-  </div>
-  <div id="interesLista"></div>
-</div>
-
-<div class="data-section" style="padding:22px 24px; margin-bottom:22px;">
-  <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
-    <h3 style="margin:0; font-size:16px;">La semana</h3>
-    <span style="font-size:12.5px; color:#6B7280;">Calendario de los días seleccionados al registrar las promociones. Las fechas de vigencia también se aplican.</span>
-  </div>
-  <div id="semanaGrid" style="display:grid; grid-template-columns:repeat(7,1fr); gap:8px; min-width:0;"></div>
-</div>
-
-<div class="data-section">
-<div class="data-header">
-<h3>Directorio de promociones</h3>
-<svg fill="none" height="16" stroke="#666" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-</div>
-<table>
-<thead>
-<tr>
-<th>Negocio Registrado</th>
-<th>Interacciones registradas</th>
-<th>Días que sale</th>
-<th>Estado</th>
-<th>Acciones</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-<div class="business-cell">
-<div class="biz-avatar" style="background-image: url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&amp;fit=crop&amp;w=100&amp;q=80');"></div>
-<div class="biz-info">
-<span class="biz-name">Cuentas Premium Netflix</span>
-<span class="biz-type">Streaming / Digital</span>
-</div>
-</div>
-</td>
-<td style="width: 25%;">
-<div style="font-weight: 500; color: #111827; margin-bottom: 4px;">1,245 clics</div>
-<div class="performance-bar"><div class="performance-fill" style="width: 85%;"></div></div>
-</td>
-<td>+42 Hoy</td>
-<td><span class="badge-active">Online</span></td>
-<td>
-<button class="action-icon"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
-</td>
-</tr>
-<tr>
-<td>
-<div class="business-cell">
-<div class="biz-avatar" style="background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&amp;fit=crop&amp;w=100&amp;q=80');"></div>
-<div class="biz-info">
-<span class="biz-name">Asador El Pariente</span>
-<span class="biz-type">Restaurante / Comida</span>
-</div>
-</div>
-</td>
-<td style="width: 25%;">
-<div style="font-weight: 500; color: #111827; margin-bottom: 4px;">832 clics</div>
-<div class="performance-bar"><div class="performance-fill" style="width: 60%;"></div></div>
-</td>
-<td>+15 Hoy</td>
-<td><span class="badge-active">Online</span></td>
-<td>
-<button class="action-icon"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div id="view-choferes" style="display: none;">
-<div class="top-bar">
-<h1 class="page-title">Gestión de Choferes</h1>
-</div>
-<div class="data-section">
-<div class="data-header">
-<h3>Comisiones y Rendimiento por Unidad</h3>
-</div>
-<table>
-<thead>
-<tr>
-<th>Identificador (ID)</th>
-<th>Escaneos Generados</th>
-<th>Clics a Negocios</th>
-<th>Cupones quemados</th>
-<th>Estado del QR</th>
-</tr>
-</thead>
-<tbody id="choferes-tbody">
-<!-- Dynamic from Firebase -->
-</tbody>
-</table>
-</div>
-</div>
-
-<div id="view-cobros" style="display: none;">
-  <div class="top-bar" style="margin-bottom: 20px;">
-    <h1 class="page-title">Comisiones y pagos</h1>
-    <label>Periodo <select id="cobTipo" onchange="calcularCobros()"><option value="semana">Semana</option><option value="mes">Mes</option><option value="todos">Todos / pendientes anteriores</option></select></label>
-    <input id="cobMes" type="date" style="padding:10px 14px; border:1px solid #D1D5DB; border-radius:8px; font-family:'Inter',sans-serif; font-size:14px;" onchange="calcularCobros()"/>
-  </div>
-
-  <p id="cobPeriodo" style="color:#6B7280;"></p>
-  <p>Comisiones completas para el chofer. Las mensualidades de publicidad se administran aparte. Registrar un movimiento no transfiere dinero.</p>
-  <div id="cobResumen" style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:24px;"></div>
-
-  <div style="background:#FFF; border:1px solid #E5E7EB; border-radius:16px; padding:24px; margin-bottom:24px;">
-    <h2 style="font-size:17px; margin:0 0 4px 0;">Le cobras a cada negocio</h2>
-    <p style="font-size:13px; color:#6B7280; margin:0 0 16px 0;">Solo cuentan los cupones que se quemaron en el periodo. Los marcados para revisión van aparte y no se suman.</p>
-    <table style="width:100%; border-collapse:collapse;"><thead><tr>
-      <th style="text-align:left; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Negocio</th>
-      <th style="text-align:right; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Clientes</th>
-      <th style="text-align:right; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Generado</th>
-      <th style="text-align:right; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Pendiente de cobrar</th>
-    </tr></thead><tbody id="cobNegocios"></tbody></table>
-  </div>
-
-  <div style="background:#FFF; border:1px solid #E5E7EB; border-radius:16px; padding:24px; margin-bottom:24px;">
-    <h2 style="font-size:17px; margin:0 0 4px 0;">Le pagas a cada chofer</h2>
-    <p style="font-size:13px; color:#6B7280; margin:0 0 16px 0;">La comisión del chofer es la tarifa del negocio donde se quemó el cupón.</p>
-    <table style="width:100%; border-collapse:collapse;"><thead><tr>
-      <th style="text-align:left; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Chofer</th>
-      <th style="text-align:right; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Cupones</th>
-      <th style="text-align:right; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">A pagar</th>
-    </tr></thead><tbody id="cobChoferes"></tbody></table>
-  </div>
-
-  <div style="background:white;padding:24px;border-radius:16px;margin-bottom:24px;overflow-wrap:anywhere"><h2>Detalle de canjes y movimientos</h2><div id="cobDetalle"></div></div>
-  <div id="cobRevisionCaja" style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:16px; padding:24px; margin-bottom:24px; display:none;">
-    <h2 style="font-size:17px; margin:0 0 4px 0; color:#92400E;">Cupones marcados para revisión</h2>
-    <p style="font-size:13px; color:#92400E; margin:0 0 16px 0;">No se cobran automáticamente. Revísalos y decide.</p>
-    <div id="cobRevision"></div>
-  </div>
-
-  <div style="background:#FFF; border:1px solid #E5E7EB; border-radius:16px; padding:24px;">
-    <h2 style="font-size:17px; margin:0 0 16px 0;">Lo que dijeron los clientes</h2>
-    <div id="cobOpiniones"></div>
-  </div>
-</div>
-
-
-<div id="view-codigos" style="display: none;">
-  <div class="top-bar" style="margin-bottom: 20px;">
-    <h1 class="page-title">Códigos QR</h1>
-  </div>
-
-  <div id="codHuerfanos" style="display:none; background:#FFFBEB; border:1px solid #FDE68A; border-radius:16px; padding:20px 24px; margin-bottom:20px;">
-    <h2 style="font-size:16px; margin:0 0 4px 0; color:#92400E;">Códigos en la calle sin registrar</h2>
-    <p style="font-size:13px; color:#92400E; margin:0 0 14px 0;">Están funcionando pero no sabes de quién son. Regístralos para poder darlos de baja el día que haga falta.</p>
-    <div id="codHuerfanosLista"></div>
-  </div>
-
-  <div style="background:#FFF; border:1px solid #E5E7EB; border-radius:16px; padding:24px; margin-bottom:24px;">
-    <h2 style="font-size:17px; margin:0 0 4px 0;">Dar de alta un código</h2>
-    <p style="font-size:13px; color:#6B7280; margin:0 0 18px 0;">El sistema arma el código, para que nunca se repita ni se pueda adivinar. Tú solo dices de quién es.</p>
-
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; align-items:end;">
-      <div>
-        <label style="display:block; font-size:12px; color:#6B7280; margin-bottom:6px; font-weight:600;">Tipo de código</label>
-        <select id="codTipo" onchange="codPintarCampos()" style="width:100%; padding:10px 12px; border:1px solid #D1D5DB; border-radius:8px; font-family:'Inter',sans-serif; font-size:14px;">
-          <option value="vehiculo">Acrílico de vehículo</option>
-          <option value="caja">Acrílico de caja (mostrador)</option>
-          <option value="calcomania">Calcomanía de afuera</option>
-        </select>
-      </div>
-      <div>
-        <label style="display:block; font-size:12px; color:#6B7280; margin-bottom:6px; font-weight:600;"><span id="codLblPrefijo">Sitio o base</span></label>
-        <input id="codPrefijo" placeholder="Ej. ALFA" style="width:100%; padding:10px 12px; border:1px solid #D1D5DB; border-radius:8px; font-family:'Inter',sans-serif; font-size:14px; text-transform:uppercase;"/>
-      </div>
-      <div>
-        <label style="display:block; font-size:12px; color:#6B7280; margin-bottom:6px; font-weight:600;"><span id="codLblTitular">Nombre del chofer</span></label>
-        <input id="codTitular" placeholder="Ej. Juan Pérez" style="width:100%; padding:10px 12px; border:1px solid #D1D5DB; border-radius:8px; font-family:'Inter',sans-serif; font-size:14px;"/>
-      </div>
-      <div>
-        <label style="display:block; font-size:12px; color:#6B7280; margin-bottom:6px; font-weight:600;">Teléfono (opcional)</label>
-        <input id="codTel" placeholder="322 000 0000" style="width:100%; padding:10px 12px; border:1px solid #D1D5DB; border-radius:8px; font-family:'Inter',sans-serif; font-size:14px;"/>
-      </div>
-      <div>
-        <label style="display:block; font-size:12px; color:#6B7280; margin-bottom:6px; font-weight:600;"><span id="codLblNota">Placas o número de unidad</span></label>
-        <input id="codNota" placeholder="Opcional" style="width:100%; padding:10px 12px; border:1px solid #D1D5DB; border-radius:8px; font-family:'Inter',sans-serif; font-size:14px;"/>
-      </div>
-    </div>
-    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:18px;">
-      <button class="btn-primary" onclick="codGenerar()">Generar y registrar</button>
-      <p id="codAviso" style="font-size:13px; margin:0;"></p>
+  <!-- LOGIN -->
+  <div id="loginOverlay">
+    <div class="login-box">
+      <img src="logo-encavigo.svg" alt="EncaviGO" />
+      <h2>Panel de Administración</h2>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="Correo administrador" />
+      <input id="loginPwd" type="password" autocomplete="current-password" placeholder="Contraseña" />
+      <button type="button" id="btnLogin">Ingresar</button>
+      <p id="loginErr" class="login-err"></p>
     </div>
   </div>
 
-  <div style="background:#FFF; border:1px solid #E5E7EB; border-radius:16px; padding:24px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; gap:12px; flex-wrap:wrap;">
-      <h2 style="font-size:17px; margin:0;">Todos los códigos</h2>
-      <select id="codFiltro" onchange="codPintarLista()" style="padding:9px 12px; border:1px solid #D1D5DB; border-radius:8px; font-family:'Inter',sans-serif; font-size:13px;">
-        <option value="activo">Solo activos</option>
-        <option value="todos">Todos</option>
-        <option value="baja">Solo dados de baja</option>
-      </select>
-    </div>
-    <div style="overflow-x:auto;">
-      <table style="width:100%; border-collapse:collapse; min-width:720px;"><thead><tr>
-        <th style="text-align:left; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Código</th>
-        <th style="text-align:left; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Tipo</th>
-        <th style="text-align:left; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">De quién es</th>
-        <th style="text-align:right; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Escaneos</th>
-        <th style="text-align:left; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;">Estado</th>
-        <th style="text-align:right; padding:10px; font-size:12px; color:#6B7280; border-bottom:1px solid #E5E7EB;"></th>
-      </tr></thead><tbody id="codLista"></tbody></table>
-    </div>
-  </div>
-
-<p class="ayuda">Usa la demostración para ensayar. Los canjes y pagos reales conservan su historial y no se borran desde el panel.</p>
-</div>
-<div id="view-analiticas" style="display:none"><h1>Actividad registrada</h1><p>Hasta 31 días con actividad reciente. Son sesiones e interacciones; no representan personas únicas. Para el detalle mensual de un negocio, abre su reporte.</p><p><a href="dashboard.html">Abrir reporte por negocio</a></p><div class="data-section"><table><thead><tr><th>Fecha local</th><th>Sesiones QR</th><th>Interacciones</th><th>Canjes</th></tr></thead><tbody id="anaDias"></tbody></table></div></div>
-</div></div>
-<script src="admin-seguridad.js"></script>
-<script src="comisiones.js"></script>
-<script src="calculadora-promociones.js"></script>
-<script src="operacion.js"></script>
-<script src="publicidad.js"></script>
-<!-- FIREBASE SDK -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyBS87d1Dv9nx6Yg_dqq-E3x9GI4gpSA7ps",
-    authDomain: "encavi-go.firebaseapp.com",
-    projectId: "encavi-go",
-    storageBucket: "encavi-go.firebasestorage.app",
-    messagingSenderId: "1073579842188",
-    appId: "1:1073579842188:web:0b415778424a7bce5639a9"
-  };
-  firebase.initializeApp(firebaseConfig);
-  const db = firebase.firestore();
-</script>
-<script>
-    // FIREBASE AUTHENTICATION LOGIC
-    const auth = firebase.auth();
-
-    let panelIniciado=false; const panelSuscripciones=[];
- function seguir(ref,ok,error){const unsub=ref.onSnapshot(ok,error||((e)=>console.error('Error de lectura',e)));panelSuscripciones.push(unsub);}
- auth.onAuthStateChanged(async user=>{
-   await new Promise(resolve=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',resolve,{once:true}):resolve());
-   const permitido=EncaviOperacion.esAdmin(user);
-   document.getElementById('login-overlay').style.display=permitido?'none':'flex';
-   document.querySelector('.app-container').style.display=permitido?'flex':'none';
-   if(permitido){if(!panelIniciado){iniciarPanel();panelIniciado=true;}contarQuemadosPorChofer();}
-   else{panelSuscripciones.splice(0).forEach(fn=>fn());panelIniciado=false;}
- });
-
-    function loginAdmin() {
-        const email = document.getElementById('loginEmail').value;
-        const pwd = document.getElementById('loginPwd').value;
-        const errObj = document.getElementById('loginError');
-        errObj.style.display = 'none';
-
-        auth.signInWithEmailAndPassword(email, pwd)
-            .then(async cred => {
-                if (!EncaviOperacion.esAdmin(cred.user)) {
-                    await auth.signOut();
-                    errObj.textContent = 'Esta cuenta no es la administradora de EncaviGO.';
-                    errObj.style.display = 'block';
-                }
-            })
-            .catch(error => {
-                errObj.textContent = error.code === 'auth/network-request-failed'
-                    ? 'No se pudo conectar. Revisa tu conexión e inténtalo otra vez.'
-                    : 'No se pudo iniciar sesión. Revisa el correo y la contraseña de tu cuenta administradora.';
-                errObj.style.display = 'block';
-            });
-    }
-
-    function logoutAdmin() {
-        auth.signOut();
-    }
-
-    function iniciarPanel(){
-        const valScans = document.getElementById('val-scans');
-        const valClicks = document.getElementById('val-clicks');
-        const tbody = document.querySelector('tbody');
-
-        /* Los dos numeros de arriba salian de un contador global que
-           subia con cada recarga de la app. Ahora salen de los
-           registros reales, que ya vienen sin repetir: un escaneo por
-           celular, por chofer y por dia; un click por celular, por
-           promocion y por dia. Son mas chicos y son ciertos. */
-        cargarInteres();
-
-        seguir(db.collection('scan_log'), snap => {
-            refrescarChoferes(); if (valScans) valScans.innerText = snap.size.toLocaleString();
-        }, () => { if (valScans) valScans.innerText = '—'; });
-
-        seguir(db.collection('click_log'), snap => {
-            refrescarChoferes(); if (valClicks) valClicks.innerText = snap.size.toLocaleString();
-        }, () => { if (valClicks) valClicks.innerText = '—'; });
-
-        // Leer Top Chofer
-        // Contar tickets quemados
-        seguir(db.collection('tickets').where('status', '==', 'quemado'), snap => {
-            refrescarChoferes(); const total = snap.size;
-            const el = document.getElementById('val-quemados');
-            if(el) el.innerText = total;
-        });
-
-
-
-        // LEER CAMPAÑAS EN VIVO Y PINTAR LA TABLA
-        seguir(db.collection('campaigns'),snapshot=>{window.panelCampanas=snapshot;pintarCampanas(snapshot);pintarSemana(snapshot);});
-        const choferesTbody = document.getElementById('choferes-tbody');
-
-
-seguir(db.collection('codigos'),()=>refrescarChoferes());
-}
-
-
-
-    /* ───────────────────────────────────────────
-       UBICACION DEL NEGOCIO
-       Busca la direccion y llena lat/lng solo.
-       Tambien se puede picar el punto en el mapa.
-    ─────────────────────────────────────────── */
-    let ubiMapa = null, ubiPin = null;
-    const VALLARTA = [20.6534, -105.2253];
-
-    function ubiEstado(txt, ok) {
-        const el = document.getElementById('ubiAviso');
-        el.textContent = txt;
-        el.className = 'ubi-aviso' + (ok ? ' ubi-ok' : '');
-    }
-
-    function abrirMapaUbi() {
-        const cont = document.getElementById('ubiMapa');
-        cont.style.display = 'block';
-        if (!ubiMapa) {
-            ubiMapa = L.map(cont).setView(VALLARTA, 13);
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap'
-            }).addTo(ubiMapa);
-            ubiMapa.on('click', e => ponerPunto(e.latlng.lat, e.latlng.lng, true));
-        }
-        setTimeout(() => ubiMapa.invalidateSize(), 60);
-    }
-
-    function ponerPunto(lat, lng, acercar) {
-        lat = Number(lat); lng = Number(lng);
-        document.getElementById('cLat').value = lat.toFixed(6);
-        document.getElementById('cLng').value = lng.toFixed(6);
-        abrirMapaUbi();
-        if (!ubiPin) {
-            ubiPin = L.marker([lat, lng], { draggable: true }).addTo(ubiMapa);
-            ubiPin.on('dragend', () => {
-                const p = ubiPin.getLatLng();
-                document.getElementById('cLat').value = p.lat.toFixed(6);
-                document.getElementById('cLng').value = p.lng.toFixed(6);
-                ubiEstado('Punto ajustado a mano. Ya quedó guardado en los campos de abajo.', true);
-            });
-        } else {
-            ubiPin.setLatLng([lat, lng]);
-        }
-        if (acercar) ubiMapa.setView([lat, lng], Math.max(ubiMapa.getZoom(), 17));
-        ubiEstado('Ubicación lista. Si el pin no cayó justo en la puerta del negocio, arrástralo.', true);
-    }
-
-    function buscarUbicacion() {
-        const q = document.getElementById('ubiTexto').value.trim();
-        const lista = document.getElementById('ubiRes');
-        lista.innerHTML = '';
-        if (q.length < 4) { ubiEstado('Escribe al menos la calle y la colonia.', false); return; }
-
-        ubiEstado('Buscando…', false);
-        /* Acotado a la bahía para que no traiga direcciones de otro estado */
-        const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=6'
-                  + '&countrycodes=mx&viewbox=-105.45,20.45,-105.10,20.85&bounded=1'
-                  + '&q=' + encodeURIComponent(q);
-
-        fetch(url, { headers: { 'Accept': 'application/json' } })
-            .then(r => r.json())
-            .then(res => {
-                if (!res || res.length === 0) {
-                    ubiEstado('No encontré esa dirección. Prueba con calle y colonia, o pica el punto en el mapa.', false);
-                    abrirMapaUbi();
-                    return;
-                }
-                ubiEstado('Elige cuál es:', false);
-                res.forEach(r => {
-                    const li = document.createElement('li');
-                    li.textContent = r.display_name;
-                    li.onclick = () => {
-                        document.getElementById('ubiTexto').value = r.display_name.split(',').slice(0,2).join(',');
-                        lista.innerHTML = '';
-                        ponerPunto(r.lat, r.lon, true);
-                    };
-                    lista.appendChild(li);
-                });
-            })
-            .catch(() => {
-                ubiEstado('No se pudo buscar ahora mismo. Pica el punto en el mapa.', false);
-                abrirMapaUbi();
-            });
-    }
-
-    function usarMiUbicacion() {
-        if (!navigator.geolocation) { ubiEstado('Este navegador no da ubicación.', false); return; }
-        ubiEstado('Leyendo tu ubicación…', false);
-        navigator.geolocation.getCurrentPosition(
-            pos => ponerPunto(pos.coords.latitude, pos.coords.longitude, true),
-            ()  => ubiEstado('No me diste permiso de ubicación. Búscala o pícala en el mapa.', false),
-            { enableHighAccuracy: true, timeout: 10000 }
-        );
-    }
-
-    /* Al abrir el modal: si la promo ya traía coordenadas, mostrarlas. */
-    function sincronizarMapaUbi() {
-        const lat = parseFloat(document.getElementById('cLat').value);
-        const lng = parseFloat(document.getElementById('cLng').value);
-        document.getElementById('ubiRes').innerHTML = '';
-        document.getElementById('ubiTexto').value = '';
-        if (isFinite(lat) && isFinite(lng)) {
-            ponerPunto(lat, lng, true);
-        } else {
-            if (ubiPin && ubiMapa) { ubiMapa.removeLayer(ubiPin); ubiPin = null; }
-            document.getElementById('ubiMapa').style.display = 'none';
-            ubiEstado('Busca la dirección, o pica el punto exacto en el mapa. Puedes arrastrar el pin para ajustarlo.', false);
-        }
-    }
-
-    let editModeId = null;
-
-    /* El boton de editar no existia: openEditModal estaba escrita pero
-       nadie la llamaba, asi que la unica forma de cambiar algo era
-       borrar la promocion y volverla a capturar. */
-    /* Marca las casillas de los días. Se hace aparte y no como un
-       argumento más de openEditModal, que ya lleva doce: agregarle
-       otro es justo donde se cuelan los errores de orden. */
-    /* La semana de un vistazo: qué sale cada día y qué día quedó
-       vacío. Es el control de la promesa de tres por semana. */
-    /* Lo que piden los pasajeros donde todavia no hay negocios.
-       Es el unico dato que se genera solo mientras no hay nada
-       cargado, y es el que te dice que negocio ir a buscar en esa
-       zona — y con que argumento tocarle la puerta. */
-    function cargarInteres() {
-        seguir(db.collection('interes'), function (snap) {
-            const caja = document.getElementById('cajaInteres');
-            const lista = document.getElementById('interesLista');
-            if (!caja || !lista) return;
-            if (snap.empty) { caja.style.display = 'none'; return; }
-
-            const NOMBRES = {
-                comida:'Comida', bar:'Bar o café', belleza:'Belleza y barbería',
-                spa:'Spa y masaje', tours:'Tours y paseos', compras:'Tiendas'
-            };
-            const cuenta = {};
-            snap.forEach(function (d) {
-                const g = (d.data() || {}).giro || 'otro';
-                cuenta[g] = (cuenta[g] || 0) + 1;
-            });
-            const filas = Object.keys(cuenta).map(function (g) { return [g, cuenta[g]]; })
-                                .sort(function (a, b) { return b[1] - a[1]; });
-            const total = snap.size;
-            const tope = filas[0][1];
-
-            caja.style.display = 'block';
-            lista.innerHTML = filas.map(function (f) {
-                const ancho = Math.round((f[1] / tope) * 100);
-                return '<div style="display:flex; align-items:center; gap:12px; padding:7px 0;">' +
-                         '<span style="width:150px; font-size:13.5px; flex:0 0 auto;">' + codEsc(NOMBRES[f[0]] || f[0]) + '</span>' +
-                         '<div style="flex:1; height:8px; background:#F3F4F6; border-radius:99px; overflow:hidden;">' +
-                           '<div style="width:' + ancho + '%; height:100%; background:#F97316; border-radius:99px;"></div>' +
-                         '</div>' +
-                         '<span style="width:38px; text-align:right; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums;">' + f[1] + '</span>' +
-                       '</div>';
-            }).join('') +
-            '<p style="font-size:12.5px; color:#6B7280; margin:12px 0 0;">' + total +
-            (total === 1 ? ' respuesta en total.' : ' respuestas en total.') + '</p>';
-        }, function () { /* sin permiso o sin red: no se muestra */ });
-    }
-
-    function pintarSemana(snapshot) {
-        const caja = document.getElementById('semanaGrid');
-        if (!caja) return;
-        const NOMBRES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-        const ORDEN = [1,2,3,4,5,6,0];
-        const hoy = new Date().getDay();
-        const porDia = {0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
-
-        snapshot.forEach(function (doc) {
-            const c = doc.data();
-            if (c.active === false) return;
-            const d = Array.isArray(c.dias) && c.dias.length ? c.dias.map(Number) : [0,1,2,3,4,5,6];
-            d.forEach(function (n) { if (porDia[n]) porDia[n].push(c.title || 'Sin título'); });
-        });
-
-        caja.innerHTML = ORDEN.map(function (n) {
-            const items = porDia[n];
-            return '<div class="sem-col' + (n === hoy ? ' hoy' : '') + '">' +
-                     '<div class="sem-dia">' + NOMBRES[n].slice(0,3) + (n === hoy ? ' · hoy' : '') + '</div>' +
-                     (items.length
-                        ? items.map(function (t) { return '<div class="sem-item" title="' + codEsc(t) + '">' + codEsc(t) + '</div>'; }).join('')
-                        : '<div class="sem-vacio">Sin promoción</div>') +
-                   '</div>';
-        }).join('');
-    }
-
-    function marcarDias(dias) {
-        const lista = Array.isArray(dias) ? dias.map(Number) : [];
-        document.querySelectorAll('#cDias input').forEach(function (c) {
-            c.checked = lista.indexOf(parseInt(c.value, 10)) !== -1;
-        });
-    }
-
-    /* Texto corto para la tabla: "L M J" o "Todos los días". */
-    function diasTexto(dias) {
-        const N = { 0:'D', 1:'L', 2:'M', 3:'X', 4:'J', 5:'V', 6:'S' };
-        if (!Array.isArray(dias) || dias.length === 0 || dias.length === 7) return 'Todos los días';
-        return [1,2,3,4,5,6,0].filter(function (d) { return dias.indexOf(d) !== -1; })
-                              .map(function (d) { return N[d]; }).join(' ');
-    }
-
-    /* ¿Sale hoy? Misma regla que usa la app del pasajero. */
-    function saleHoy(camp) {
-        if (camp.active === false) return false;if(camp.desde_ms!=null&&Date.now()<camp.desde_ms)return false;if(camp.hasta_ms!=null&&Date.now()>=camp.hasta_ms)return false;
-        const d = camp.dias;
-        if (!Array.isArray(d) || d.length === 0) return true;
-        return d.map(Number).indexOf(new Date(Date.now()-21600000).getUTCDay()) !== -1;
-    }
-
-    /* Duplicar: abre el formulario con todo copiado menos el nombre,
-       para dar de alta el siguiente negocio sin volver a escribir
-       tarifa, días, inventario ni ubicación. Cargar diez negocios a
-       mano, campo por campo, es donde se abandona el trabajo. */
-    function duplicarCampana(id) {
-        return db.collection('campaigns').doc(id).get().then(function (d) {
-            if (!d.exists) { alert('Esa promoción ya no existe.'); return; }
-            const c = d.data();
-            openEditModal(null, c.title, c.desc, c.img, c.badge, c.lat, c.lng,
-                          c.stock, c.caja_id, c.startDate, c.endDate, c.tarifa);
-            marcarDias(c.dias);document.getElementById('cActive').checked=c.active!==false;document.getElementById('cPlan').value=c.tipo_campana||'local';document.getElementById('cAction').value=c.action_url||'';document.getElementById('cMunicipio').value=c.municipio||'';ajustarPlan();
-
-            /* editModeId se limpia a propósito: esto se guarda como una
-               promoción nueva, no encima de la que copiamos. */
-            editModeId = null;
-
-            const t = document.getElementById('cTitle');
-            t.value = c.title;
-            t.placeholder = 'Nombre del mismo negocio';
-            t.focus();
-            return prepararEvaluacionPromocion(id,true);
-        }).catch(function (e) { alert('No se pudo duplicar: ' + e.message); });
-    }
-
-    function editarCampana(id) {
-        return db.collection('campaigns').doc(id).get().then(function (d) {
-            if (!d.exists) { alert('Esa promoción ya no existe.'); return; }
-            const c = d.data();
-            openEditModal(id, c.title, c.desc, c.img, c.badge, c.lat, c.lng,
-                          c.stock, c.caja_id, c.startDate, c.endDate, c.tarifa);
-            marcarDias(c.dias);document.getElementById('cActive').checked=c.active!==false;document.getElementById('cPlan').value=c.tipo_campana||'local';document.getElementById('cAction').value=c.action_url||'';document.getElementById('cMunicipio').value=c.municipio||'';ajustarPlan();
-            return prepararEvaluacionPromocion(id);
-        }).catch(function (e) { alert('No se pudo abrir: ' + e.message); });
-    }
-
-    function openEditModal(id, title, desc, img, badge, lat, lng, stock, caja_id, start, end, tarifa) {
-        document.getElementById('cTitle').value = title || '';
-        document.getElementById('cDesc').value = desc || '';
-        document.getElementById('cImg').value = img || '';
-        document.getElementById('cBadge').value = badge || '';
-        document.getElementById('cLat').value = lat ?? '';
-        document.getElementById('cLng').value = lng ?? '';
-        document.getElementById('cStock').value = stock ?? ''; window.stockOriginal=stock;
-        document.getElementById('cCaja').value = caja_id || '';
-        document.getElementById('cTarifa').value = (tarifa === 0 || tarifa) ? String(tarifa) : '25';
-        document.getElementById('cStart').value = start || '';
-        document.getElementById('cEnd').value = end || '';
-
-        editModeId = id;
-        prepararEvaluacionPromocion(null);
-        document.getElementById('addModal').style.display = 'flex';
-        cajaLlenarLista(caja_id || '');
-        sincronizarMapaUbi();
-    }
-
-    function openAddModal() {
-        limpiarFormulario();
-        prepararEvaluacionPromocion(null);
-        document.getElementById('addModal').style.display = 'flex';
-        cajaLlenarLista('');
-        sincronizarMapaUbi();
-    }
-
-    /* ── El codigo del acrilico de caja ya no se teclea ──
-       Antes era un campo libre y ahi acabaron codigos de relleno como
-       "Netflix1", que cualquiera adivina desde su casa. Ese codigo es
-       la prueba de que el cliente estuvo en el mostrador, asi que
-       ahora solo puede salir del generador. */
-    async function cajaLlenarLista(seleccionado) {
-        const sel = document.getElementById('cCaja');
-        const avi = document.getElementById('cCajaAviso');
-        if (!sel) return;
-
-        let lista = [];
-        try {
-            const snap = await db.collection('codigos').get();
-            lista = snap.docs.map(d => Object.assign({ id: d.id }, d.data()))
-                             .filter(c => c.tipo === 'caja' && c.estado !== 'baja')
-                             .sort((a, b) => a.id.localeCompare(b.id));
-        } catch (e) { /* sin lista, queda solo la opcion vacia */ }
-
-        sel.innerHTML = '<option value="">— Sin código asignado —</option>' +
-            lista.map(c => '<option value="' + codEsc(c.id) + '">' +
-                            codEsc(c.id) + ' — ' + codEsc(c.titular || 'sin nombre') +
-                           '</option>').join('');
-
-        const existe = lista.some(c => c.id === seleccionado);
-        sel.value = existe ? seleccionado : '';
-
-        if (seleccionado && !existe) {
-            avi.textContent = 'El código anterior (' + seleccionado + ') no está registrado. Al guardar se elimina.';
-            avi.style.color = '#B45309';
-        } else if (!seleccionado) {
-            avi.textContent = 'Sin código, el cliente no puede quemar el cupón en este negocio.';
-            avi.style.color = '#B45309';
-        } else {
-            avi.textContent = 'Varias promociones del mismo negocio deben usar este mismo código.';
-            avi.style.color = '#6B7280';
-        }
-    }
-
-    /* Genera el codigo de caja sin salir del formulario de la promo. */
-    async function cajaGenerarDesdeCampana() {
-        const nombre = (document.getElementById('cTitle').value || '').trim();
-        if (!nombre) { alert('Escribe primero el nombre del negocio arriba: el código se registra a su nombre.'); return; }
-
-        const sugerido = codLimpiar(nombre).slice(0, 6) || 'NEG';
-        const prefijo = codLimpiar(prompt('Abreviatura para el código (3 a 6 letras):', sugerido) || '');
-        if (!prefijo) return;
-
-        let codigo = null;
-        for (let i = 0; i < 6 && !codigo; i++) {
-            const t = prefijo + '-' + codCola(4);
-            const ya = await db.collection('codigos').doc(t).get();
-            if (!ya.exists) codigo = t;
-        }
-        if (!codigo) { alert('No se pudo generar un código libre. Inténtalo otra vez.'); return; }
-
-        try {
-            await EncaviOperacion.registrarCodigo(db,codigo,{tipo:'caja',titular:nombre},()=>firebase.firestore.FieldValue.serverTimestamp());
-        } catch (e) { alert('No se pudo guardar el código: ' + e.message); return; }
-
-        await cajaLlenarLista(codigo);
-        document.getElementById('cCajaAviso').textContent =
-            'Listo: ' + codigo + '. Imprímelo desde la pestaña Códigos QR.';
-        document.getElementById('cCajaAviso').style.color = '#059669';
-    }
-
-function closeModal() {
-        document.getElementById('addModal').style.display = 'none';
-    }
-
-    async function saveCampaign(){
- const boton=document.getElementById('guardarCampana');boton.disabled=true;
- try{const val=id=>document.getElementById(id).value;
- const data=EncaviOperacion.promocion({title:val('cTitle'),desc:val('cDesc'),img:val('cImg'),badge:val('cBadge'),lat:val('cLat'),lng:val('cLng'),stock:val('cStock'),tarifa:val('cTarifa'),caja_id:val('cCaja'),startDate:val('cStart'),endDate:val('cEnd'),dias:[...document.querySelectorAll('#cDias input:checked')].map(c=>Number(c.value)),active:document.getElementById('cActive').checked,tipo_campana:val('cPlan'),action_url:val('cAction'),municipio:val('cMunicipio')});
- const evaluacion=obtenerEvaluacionPromocion(data);
- await EncaviOperacion.guardarPromocion(db,editModeId,data,window.stockOriginal,()=>firebase.firestore.FieldValue.serverTimestamp(),evaluacion);
- alert('Promoción guardada.');closeModal();limpiarFormulario();
- }catch(e){alert('No se guardó: '+e.message);}finally{boton.disabled=false;}
- }
-
-    function limpiarFormulario() {document.getElementById('cActive').checked=true;document.getElementById('cPlan').value='local';document.getElementById('cAction').value='';window.stockOriginal=undefined;document.getElementById('cMunicipio').value='';ajustarPlan();
-        document.getElementById('cTitle').value = ''; document.getElementById('cDesc').value = ''; document.getElementById('cImg').value = ''; document.getElementById('cBadge').value = ''; document.getElementById('cLat').value = ''; document.getElementById('cLng').value = ''; document.getElementById('cStock').value = ''; document.getElementById('cCaja').value = ''; document.getElementById('cTarifa').value = '25'; document.getElementById('cStart').value = ''; document.getElementById('cEnd').value = ''; marcarDias([]); if(typeof editModeId !== 'undefined') editModeId = null;
-    }
-
-    function deleteCampaign(id) {
-        if(confirm('¿Seguro que quieres borrar este negocio? Desaparecerá de los taxis inmediatamente.')) {
-            db.collection('campaigns').doc(id).delete();
-        }
-    }
-
-
-    /* Cuenta los cupones quemados de cada chofer, historico. Se corre
-       al entrar para que la tabla de choferes no muestre cero. */
-    function contarQuemadosPorChofer() {
-        db.collection('tickets').get().then(function (snap) {
-            const acc = {};
-            snap.forEach(function (d) {
-                const t = d.data();
-                if (t.revisar) return;
-                const c = t.chofer || 'orgánico';
-                acc[c] = (acc[c] || 0) + 1;
-            });
-            window.quemadosPorChofer = acc;
-            /* refresca la tabla que ya se pinto */
-            document.querySelectorAll('[data-chofer]').forEach(function (celda) {
-                celda.textContent = acc[celda.getAttribute('data-chofer')] || 0;
-            });
-        }).catch(function (e) { console.error('quemados:', e); });
-    }
-
-    /* ══ COBROS DEL MES ═══════════════════════════════════════════
-       Todo sale de los cupones quemados en el periodo. Nada estimado,
-       nada supuesto: si no hay cupon, no hay cobro.
-    ═════════════════════════════════════════════════════════════ */
-    window.quemadosPorChofer = Object.create(null);
-
-    function tarjetaCobro(titulo, valor, nota, color) {
-        return '<div style="background:#FFF; border:1px solid #E5E7EB; border-radius:16px; padding:20px;">' +
-               '<div style="font-size:12px; color:#6B7280; text-transform:uppercase; letter-spacing:.5px;">' + titulo + '</div>' +
-               '<div style="font-size:30px; font-weight:800; color:' + (color || '#111827') + '; margin:6px 0 2px;">' + valor + '</div>' +
-               '<div style="font-size:12px; color:#9CA3AF;">' + nota + '</div></div>';
-    }
-
-    const pesos = n => '$' + Number(n || 0).toLocaleString('es-MX');
-
-    /* ══ CODIGOS QR ══════════════════════════════════════════════
-       El libro de todos los acrilicos y calcomanias que salen a la
-       calle. Antes no habia ninguno: el codigo del unico vehiculo no
-       tenia dueno, ni fecha, ni forma de darse de baja.
-    ═══════════════════════════════════════════════════════════════ */
-    window.codTodos = [];
-
-    /* Sin vocales ni caracteres que se confundan (0/O, 1/I/L).
-       El pasajero a veces lo teclea a mano. */
-    const COD_ALFABETO = 'ACDEFGHJKMNPQRTUVWXY34679';
-
-    function codCola(n) {
-        let t = '';
-        const a = new Uint32Array(n);
-        (window.crypto || window.msCrypto).getRandomValues(a);
-        for (let i = 0; i < n; i++) t += COD_ALFABETO[a[i] % COD_ALFABETO.length];
-        return t;
-    }
-
-    function codLimpiar(t) {
-        return String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
-    }
-
-    function codPintarCampos() {
-        const tipo = document.getElementById('codTipo').value;
-        const P = document.getElementById('codLblPrefijo');
-        const T = document.getElementById('codLblTitular');
-        const N = document.getElementById('codLblNota');
-        const iP = document.getElementById('codPrefijo');
-        if (tipo === 'vehiculo') {
-            P.textContent = 'Sitio o base'; iP.placeholder = 'Ej. ALFA';
-            T.textContent = 'Nombre del chofer';
-            N.textContent = 'Placas o número de unidad';
-        } else {
-            P.textContent = 'Abreviatura del negocio'; iP.placeholder = 'Ej. TACOS';
-            T.textContent = 'Nombre del negocio';
-            N.textContent = 'Domicilio o referencia';
-        }
-    }
-
-    function codAvisar(texto, color) {
-        const el = document.getElementById('codAviso');
-        el.textContent = texto || '';
-        el.style.color = color || '#6B7280';
-    }
-
-    async function codGenerar() {
-        const tipo     = document.getElementById('codTipo').value;
-        const prefijo  = codLimpiar(document.getElementById('codPrefijo').value);
-        const titular  = document.getElementById('codTitular').value.trim();
-        const tel      = document.getElementById('codTel').value.trim();
-        const nota     = document.getElementById('codNota').value.trim();
-
-        if (!prefijo)  { codAvisar('Falta la abreviatura: es lo que te deja reconocer el código de un vistazo.', '#DC2626'); return; }
-        if (!titular)  { codAvisar('Falta de quién es. Un código sin dueño es justo el problema que estamos resolviendo.', '#DC2626'); return; }
-
-        /* Se reintenta por si la casualidad repite una cola. */
-        let codigo = null;
-        for (let i = 0; i < 6 && !codigo; i++) {
-            const tentativa = prefijo + '-' + codCola(4);
-            const ya = await db.collection('codigos').doc(tentativa).get();
-            if (!ya.exists) codigo = tentativa;
-        }
-        if (!codigo) { codAvisar('No se pudo generar un código libre. Inténtalo otra vez.', '#DC2626'); return; }
-
-        try {
-            await EncaviOperacion.registrarCodigo(db,codigo,{tipo,titular,tel,nota,zona:document.getElementById('codZona').value},()=>firebase.firestore.FieldValue.serverTimestamp());
-        } catch (e) { codAvisar('No se pudo guardar: ' + e.message, '#DC2626'); return; }
-
-        document.getElementById('codTitular').value = '';
-        document.getElementById('codTel').value = '';
-        document.getElementById('codNota').value = '';
-        codAvisar('Listo: ' + codigo + '. Ya puedes imprimirlo desde la lista de abajo.', '#059669');
-        codCargar();
-    }
-
-    async function codBaja(codigo){
- const motivo=prompt('Motivo de baja (ej. cambió de unidad o terminó el acuerdo):');if(!motivo || !motivo.trim())return;
- try{await EncaviOperacion.estadoCodigo(db,codigo,false,motivo,()=>firebase.firestore.FieldValue.serverTimestamp());codCargar();}catch(e){alert('No se cambió el estado: '+e.message);}
- }
-
-    async function codReactivar(codigo){
- if(!confirm('¿Reactivar '+codigo+'?'))return;const motivo=null;
- try{await EncaviOperacion.estadoCodigo(db,codigo,true,motivo,()=>firebase.firestore.FieldValue.serverTimestamp());codCargar();}catch(e){alert('No se cambió el estado: '+e.message);}
- }
-
-    /* Registra un codigo que ya anda en la calle pero nunca se anoto. */
-    async function codAdoptar(codigo,tipo){const titular=prompt('Nombre del titular de '+codigo+':');if(!titular)return;try{await EncaviOperacion.registrarCodigo(db,codigo,{tipo,titular,nota:'Registrado después, ya estaba en uso',zona:tipo==='vehiculo'?prompt('Municipio de operación: escribe vallarta o bahia')||'':null},()=>firebase.firestore.FieldValue.serverTimestamp());codCargar();}catch(e){alert(e.message);}}
-
-    async function codCargar() {
-        try {
-            const snap = await db.collection('codigos').get();
-            window.codTodos = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
-        } catch (e) {
-            document.getElementById('codLista').innerHTML =
-                '<tr><td colspan="6" style="padding:16px; color:#DC2626;">No se pudo leer el registro: ' + e.message + '</td></tr>';
-            return;
-        }
-        codPintarLista();
-        codBuscarHuerfanos();
-    }
-
-    /* Codigos que el sistema ya esta usando pero que no estan en el
-       libro: el del vehiculo y los de las cajas de cada promocion. */
-    async function codBuscarHuerfanos() {
-        const caja = document.getElementById('codHuerfanos');
-        const lista = document.getElementById('codHuerfanosLista');
-        const registrados = new Set(window.codTodos.map(c => c.id));
-        const faltan = [];
-
-        try {
-            const ch = await db.collection('choferes').get();
-            ch.forEach(d => { if (!registrados.has(d.id)) faltan.push({ id: d.id, tipo: 'vehiculo', que: 'Vehículo en uso' }); });
-            const ca = await db.collection('campaigns').get();
-            const porCaja = {};
-            ca.forEach(d => {
-                const k = (d.data().caja_id || '').trim();
-                if (!k || registrados.has(k)) return;
-                if (!porCaja[k]) porCaja[k] = { titulos: [], ids: [] };
-                porCaja[k].titulos.push(d.data().title || 'un negocio');
-                porCaja[k].ids.push(d.id);
-            });
-            Object.keys(porCaja).forEach(k => faltan.push({
-                id: k, tipo: 'caja', ids: porCaja[k].ids,
-                que: 'Caja de ' + porCaja[k].titulos.join(', ')
-            }));
-        } catch (e) { /* si falla, simplemente no se muestra el aviso */ }
-
-        if (faltan.length === 0) { caja.style.display = 'none'; return; }
-        caja.style.display = 'block';
-        window.codFaltan = faltan;
-        lista.innerHTML = faltan.map((f, i) =>
-            '<div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:9px 0; border-top:1px solid #FDE68A;">' +
-              '<code style="font-weight:700; color:#92400E;">' + codEsc(f.id) + '</code>' +
-              '<span style="font-size:13px; color:#92400E;">' + codEsc(f.que) + '</span>' +
-              '<span style="margin-left:auto; display:flex; gap:8px;">' +
-                (f.tipo === 'caja'
-                  ? '<button class="btn-cancel" style="padding:7px 10px; font-size:12px; color:#B91C1C;" ' +
-                      'onclick="codDescartarCaja(' + i + ')">Descartar</button>' : '') +
-                '<button class="btn-primary" style="padding:7px 12px; font-size:12px;" ' +
-                  'onclick="codAdoptar(\'' + codEsc(f.id) + '\',\'' + f.tipo + '\')">Registrar</button>' +
-              '</span>' +
-            '</div>').join('');
-    }
-
-    /* Tira un codigo de caja que nunca debio existir: lo quita de las
-       promociones que lo traen. Despues el negocio necesita uno
-       generado de verdad para que se puedan quemar sus cupones. */
-    async function codDescartarCaja(i) {
-        const f = (window.codFaltan || [])[i];
-        if (!f) return;
-        if (!confirm('Quitar el código "' + f.id + '" de ' + f.ids.length +
-                     (f.ids.length === 1 ? ' promoción.' : ' promociones.') +
-                     '\n\nMientras no les asignes un código generado, sus cupones no se van a poder quemar.\n\n¿Seguro?')) return;
-        try {
-            for (const id of f.ids) {
-                await db.collection('campaigns').doc(id).update({ caja_id: '' });
-            }
-            codCargar();
-        } catch (e) { alert('No se pudo quitar: ' + e.message); }
-    }
-
-    function codEsc(t) {
-        return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    function codPintarLista() {
-        const filtro = document.getElementById('codFiltro').value;
-        const cuerpo = document.getElementById('codLista');
-        const nombres = { vehiculo: 'Vehículo', caja: 'Caja', calcomania: 'Calcomanía' };
-
-        let lista = window.codTodos.slice();
-        if (filtro !== 'todos') lista = lista.filter(c => (c.estado || 'activo') === filtro);
-        lista.sort((a, b) => a.id.localeCompare(b.id));
-
-        if (lista.length === 0) {
-            cuerpo.innerHTML = '<tr><td colspan="6" style="padding:16px; color:#6B7280;">Todavía no hay códigos aquí.</td></tr>';
-            return;
-        }
-
-        cuerpo.innerHTML = lista.map(function (c) {
-            const baja = (c.estado === 'baja');
-            const estado = baja
-                ? '<span style="background:#FEE2E2; color:#B91C1C; border:1px solid #FECACA; padding:4px 8px; border-radius:6px; font-size:11px; font-weight:600;">De baja</span>'
-                : '<span class="badge-active">Activo</span>';
-            const motivo = baja && c.motivo_baja
-                ? '<div style="font-size:11px; color:#9CA3AF; margin-top:3px;">' + codEsc(c.motivo_baja) + '</div>' : '';
-            const quien = codEsc(c.titular || '—') +
-                (c.tel  ? '<div style="font-size:11px; color:#9CA3AF;">' + codEsc(c.tel) + '</div>' : '') +
-                (c.nota ? '<div style="font-size:11px; color:#9CA3AF;">' + codEsc(c.nota) + '</div>' : '');
-            const acciones = baja
-                ? '<button class="btn-cancel" style="font-size:12px; padding:6px 10px;" onclick="codReactivar(\'' + codEsc(c.id) + '\')">Reactivar</button>'
-                : '<button class="btn-cancel" style="font-size:12px; padding:6px 10px;" onclick="codImprimir(\'' + codEsc(c.id) + '\')">Acrílico</button>' +
-                  (c.tipo === 'vehiculo'
-                    ? '<button class="btn-cancel" style="font-size:12px; padding:6px 10px;" onclick="codReferido(\'' + codEsc(c.id) + '\')">Para negocios</button>'
-                    : '') +
-                  '<button class="btn-cancel" style="font-size:12px; padding:6px 10px; color:#DC2626;" onclick="codBaja(\'' + codEsc(c.id) + '\')">Dar de baja</button>';
-            return '<tr style="border-bottom:1px solid #F3F4F6;' + (baja ? ' opacity:.65;' : '') + '">' +
-                '<td style="padding:12px 10px;"><code style="font-weight:700; font-size:13px;">' + codEsc(c.id) + '</code></td>' +
-                '<td style="padding:12px 10px; font-size:13px; color:#6B7280;">' + (nombres[c.tipo] || c.tipo || '—') + '</td>' +
-                '<td style="padding:12px 10px; font-size:13px;">' + quien + '</td>' +
-                '<td style="padding:12px 10px; font-size:13px; text-align:right;">' + (c.tipo==='vehiculo'?(window.scansPorCodigo?.[c.id]||0):'No aplica') + '</td>' +
-                '<td style="padding:12px 10px;">' + estado + motivo + '</td>' +
-                '<td style="padding:12px 10px; text-align:right; white-space:nowrap;">' + acciones + '</td>' +
-            '</tr>';
-        }).join('');
-    }
-
-    /* La hoja lista para imprimir. Cada tipo lleva su propio texto
-       porque no los lee la misma persona: el del vehiculo lo ve un
-       pasajero sentado, el de la caja lo ve alguien pagando, y la
-       calcomania la ve alguien pasando por la banqueta. */
-    /* El QR que el chofer le enseña a un negocio.
-       Lleva su código pegado, así que cuando ese dueño pida informes
-       el mensaje llega diciendo quién lo mandó. El chofer no explica
-       nada: la página se lo explica por él.
-       No hace falta imprimirlo — el chofer lo guarda como foto en su
-       teléfono y lo enseña en pantalla. */
-    function codReferido(codigo) {
-        const c = window.codTodos.find(x => x.id === codigo);
-        if (!c) { alert('No encontré ese código.'); return; }
-
-        const url = 'https://encavigo.com/negocios/?ref=' + encodeURIComponent(codigo);
-        const v = window.open('', '_blank');
-        if (!v) { alert('El navegador bloqueó la ventana. Permite las ventanas emergentes e inténtalo otra vez.'); return; }
-
-        v.document.write(
-'<!doctype html><html><head><meta charset="utf-8"><title>' + codEsc(codigo) + ' — para negocios</title>' +
-'<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>' +
-'<style>' +
-'  @page { margin: 12mm; }' +
-'  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin:0; padding:24px;' +
-'         display:flex; justify-content:center; background:#F3F4F6; }' +
-'  .hoja { width:105mm; background:#FBF2E1; border:3px solid #29374E; border-radius:16px;' +
-'          padding:22px 20px 18px; text-align:center; color:#29374E; }' +
-'  .marca { font-size:13px; font-weight:900; letter-spacing:2px; margin:0 0 14px; }' +
-'  h1 { font-size:19px; font-weight:900; line-height:1.25; margin:0 0 10px; }' +
-'  p.baj { font-size:12.5px; line-height:1.45; margin:0 0 16px; color:#3F4E68; }' +
-'  #qr { display:flex; justify-content:center; margin-bottom:14px; }' +
-'  #qr img, #qr canvas { display:block; }' +
-'  .cod { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:13px; font-weight:700;' +
-'         letter-spacing:1.5px; color:#6B7280; }' +
-'  .como { max-width:105mm; margin-top:20px; font-size:12.5px; line-height:1.55; color:#374151; }' +
-'  .como strong { color:#111827; }' +
-'  .imprimir { margin-top:18px; text-align:center; }' +
-'  .imprimir button { font-size:14px; padding:11px 22px; border:none; border-radius:9px;' +
-'                     background:#111827; color:#FFF; font-weight:600; cursor:pointer; }' +
-'  @media print { body { background:#FFF; padding:0; } .imprimir, .como { display:none; } }' +
-'</style></head><body><div><div class="hoja">' +
-'  <p class="marca">ENCAVIGO</p>' +
-'  <h1>Clientes que llegan desde el viaje</h1>' +
-'  <p class="baj">Escanee para ver cómo funciona y cuánto cuesta. Sin compromiso.</p>' +
-'  <div id="qr"></div>' +
-'  <div class="cod">' + codEsc(codigo) + '</div>' +
-'</div>' +
-'<div class="como">' +
-'  <p><strong>Para ' + codEsc(c.titular || 'el chofer') + ':</strong> guarda esta imagen en tu teléfono. ' +
-'  Cuando veas un negocio que le pueda servir, se la enseñas y le dices:</p>' +
-'  <p style="background:#FFF; border-left:3px solid #F97316; padding:10px 12px; border-radius:0 8px 8px 0;">' +
-'  “Oiga, traigo algo que le puede servir para traerle gente. Escanee esto y ahí viene todo.”</p>' +
-'  <p>Ese código es tuyo. Su solicitud llevará tu código de referido.</p>' +
-'</div>' +
-'<div class="imprimir"><button onclick="window.print()">Imprimir</button></div></div>' +
-'<script>' +
-'  window.addEventListener("load", function(){' +
-'    new QRCode(document.getElementById("qr"), {' +
-'      text: ' + JSON.stringify(url) + ', width: 230, height: 230,' +
-'      colorDark: "#29374E", colorLight: "#FBF2E1",' +
-'      correctLevel: QRCode.CorrectLevel.H });' +
-'  });' +
-'<\/script></body></html>');
-        v.document.close();
-    }
-
-    function codImprimir(codigo) {
-        const c = window.codTodos.find(x => x.id === codigo);
-        if (!c) { alert('No encontré ese código.'); return; }
-
-        const base = 'https://encavigo.com/';
-        let contenido, titulo, bajada, pie, ancho;
-
-        if (c.tipo === 'vehiculo') {
-            contenido = base + '?chofer=' + encodeURIComponent(codigo);
-            titulo = 'Promociones para tu viaje';
-            bajada = 'Escanea con la cámara de tu teléfono y mira las promociones de los negocios por los que vas pasando.';
-            pie    = 'Válido 24 horas desde que escaneas.';
-            ancho  = '105mm';
-        } else if (c.tipo === 'calcomania') {
-            contenido = base + 'negocios/?ref=' + encodeURIComponent(codigo);
-            titulo = 'Este negocio se mueve con EncaviGO';
-            bajada = 'Escanea para conocer EncaviGO. Para acceder a los cupones, escanea el QR de un vehículo afiliado.';
-            pie    = '';
-            ancho  = '90mm';
-        } else {
-            contenido = codigo;
-            titulo = 'Código de este negocio';
-            bajada = 'Escanéalo al usar tu cupón de EncaviGO. Si no puedes escanear, escribe el código a mano.';
-            pie    = '';
-            ancho  = '105mm';
-        }
-
-        const v = window.open('', '_blank');
-        if (!v) { alert('El navegador bloqueó la ventana. Permite las ventanas emergentes e inténtalo otra vez.'); return; }
-
-        v.document.write(
-'<!doctype html><html><head><meta charset="utf-8"><title>' + codEsc(codigo) + '</title>' +
-'<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>' +
-'<style>' +
-'  @page { margin: 12mm; }' +
-'  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin:0; padding:24px;' +
-'         display:flex; justify-content:center; background:#F3F4F6; }' +
-'  .hoja { width:' + ancho + '; background:#FBF2E1; border:3px solid #29374E; border-radius:16px;' +
-'          padding:22px 20px 18px; text-align:center; color:#29374E; }' +
-'  .marca { font-size:13px; font-weight:900; letter-spacing:2px; margin:0 0 14px; }' +
-'  h1 { font-size:19px; font-weight:900; line-height:1.25; margin:0 0 10px; }' +
-'  p.baj { font-size:12.5px; line-height:1.45; margin:0 0 16px; color:#3F4E68; }' +
-'  #qr { display:flex; justify-content:center; margin-bottom:14px; }' +
-'  #qr img, #qr canvas { display:block; }' +
-'  .cod { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:22px; font-weight:800;' +
-'         letter-spacing:2px; background:#29374E; color:#FBF2E1; border-radius:9px; padding:9px 0; }' +
-'  p.pie { font-size:11px; color:#6B7280; margin:12px 0 0; }' +
-'  .imprimir { margin-top:20px; text-align:center; }' +
-'  .imprimir button { font-size:14px; padding:11px 22px; border:none; border-radius:9px;' +
-'                     background:#111827; color:#FFF; font-weight:600; cursor:pointer; }' +
-'  @media print { body { background:#FFF; padding:0; } .imprimir { display:none; } }' +
-'</style></head><body><div><div class="hoja">' +
-'  <p class="marca">ENCAVIGO</p>' +
-'  <h1>' + codEsc(titulo) + '</h1>' +
-'  <p class="baj">' + codEsc(bajada) + '</p>' +
-'  <div id="qr"></div>' +
-'  <div class="cod">' + codEsc(codigo) + '</div>' +
-   (pie ? '<p class="pie">' + codEsc(pie) + '</p>' : '') +
-'</div>' +
-'<div class="imprimir"><button onclick="window.print()">Imprimir</button></div></div>' +
-'<script>' +
-'  window.addEventListener("load", function(){' +
-'    new QRCode(document.getElementById("qr"), {' +
-'      text: ' + JSON.stringify(contenido) + ', width: 230, height: 230,' +
-'      colorDark: "#29374E", colorLight: "#FBF2E1",' +
-'      correctLevel: QRCode.CorrectLevel.H });' +
-'  });' +
-'<\/script></body></html>');
-        v.document.close();
-    }
-
-    /* ══ CERRAR LA ETAPA DE PRUEBAS ══════════════════════════════
-       Todo lo que hay en la base salio de probar los formularios:
-       un chofer de ejemplo, dos promociones de relleno, y contadores
-       que no corresponden a nadie. Mientras sigan ahi, la pagina de
-       negocios publica unidades que no existen.
-       Los codigos QR NO se borran: pueden estar impresos ya.
-    ═══════════════════════════════════════════════════════════════ */
-    const LIMPIEZA_COLECCIONES = [
-        ['tickets',    'Cupones quemados'],
-        ['opiniones',  'Opiniones de clientes'],
-        ['scan_log',   'Registro de escaneos'],
-        ['click_log',  'Registro de clicks'],
-        ['calco_log',  'Escaneos de calcomanías'],
-        ['choferes',   'Choferes'],
-        ['campaigns',  'Promociones']
-    ];
-
-
-
-
-
-    function switchTab(tab) {
-        const publicidad=document.getElementById('view-publicidad');if(publicidad)publicidad.style.display=tab==='publicidad'?'block':'none';if(tab==='publicidad')cargarPublicidad();
-        // Update nav UI
-        document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-        document.getElementById('nav-' + tab).classList.add('active');
-
-        // Update views
-        document.getElementById('view-dashboard').style.display = (tab === 'dashboard') ? 'block' : 'none';
-        document.getElementById('view-choferes').style.display = (tab === 'choferes') ? 'block' : 'none';
-        const vAna = document.getElementById('view-analiticas');
-        if(vAna) vAna.style.display = (tab === 'analiticas') ? 'flex' : 'none';
-        const vCod = document.getElementById('view-codigos');
-        if (vCod) {
-            vCod.style.display = (tab === 'codigos') ? 'block' : 'none';
-            if (tab === 'codigos') codCargar();
-        }
-        const vCob = document.getElementById('view-cobros');
-        if(vCob) {
-            vCob.style.display = (tab === 'cobros') ? 'block' : 'none';
-            if (tab === 'cobros') calcularCobros();
-        }
-
-
-    }
-
-    function generarReportePDF(){window.open('dashboard.html','_blank','noopener');}
-
-
-</script>
-<div class="modal-overlay" id="addModal">
-<div class="modal">
-<h2>Negocio y promoción</h2><p class="ayuda">Los ejemplos de abajo son una guía. No se guardan hasta que pulses Guardar.</p>
-<div class="form-group"><label for="cPlan">Tipo de campaña</label><select id="cPlan" onchange="ajustarPlan()"><option value="local">Plan Local: cupón en caja y comisión</option><option value="municipal">Campaña Municipal: enlace de contacto, sin canje ni comisión</option></select></div>
-<div id="grupoAction" class="form-group" hidden><label for="cAction">Enlace al WhatsApp, catálogo o mapa del negocio</label><input id="cAction" placeholder="https://wa.me/523220000000"/><p class="ayuda">Pega el enlace HTTPS aprobado por el negocio. El botón abrirá ese destino.</p></div>
-<div id="grupoMunicipio" class="form-group" hidden><label for="cMunicipio">Municipio contratado</label><select id="cMunicipio"><option value="">Elige uno</option><option value="vallarta">Puerto Vallarta</option><option value="bahia">Bahía de Banderas</option></select><p class="ayuda">Se muestra en los vehículos registrados para ese municipio. Programa inicio y fin: hasta 30 días por campaña.</p></div>
-<details class="guia"><summary>Ver ejemplo completo para una fonda</summary><p>Ejemplo hipotético: Fonda Ejemplo. Desayuno habitual de $220 por $175 con el mismo contenido; válida de lunes a viernes, una por código, consumo en el local. Comprueba el precio en la carta y calcula los costos con el negocio antes de publicar. Imagen: foto autorizada del platillo. Ubicación: la puerta del negocio. Inventario: 30 canjes acordados. Caja: genera FONDA-… una sola vez y reutilízala en todas sus promociones. Tarifa: $25 si así lo acordaron; los espacios gratuitos de publicidad no eliminan la comisión automáticamente. Fechas: las acordadas con el negocio.</p></details>
-<div class="form-group">
-<label>Nombre del Negocio (Título)</label>
-<input id="cTitle" placeholder="Ej. Fonda Ejemplo" type="text"/>
-</div>
-<div class="form-group">
-<label>Descripción Corta</label>
-<textarea id="cDesc" placeholder="Ej. Desayuno habitual $220 por $175, con el mismo contenido. Lun–vie, consumo en el local, un canje por código." rows="2"></textarea>
-</div>
-<div class="form-group">
-<label>Imagen del negocio (opcional)</label>
-<p style="font-size: 12px; color: #64748b; margin-top: 4px; margin-bottom: 8px; line-height: 1.4;">
-    <strong>Formato Ideal:</strong> Vertical (9:16) estilo TikTok/Reels.<br>
-    <strong>Medidas Recomendadas:</strong> 1080 x 1920 píxeles (Mínimo 720 x 1280).<br>
-    <strong>Peso:</strong> Menor a 500KB (Formato JPG o WEBP) para que no gaste los datos del pasajero.<br>
-    <em>Nota: Si subes una foto cuadrada u horizontal, el sistema la recortará automáticamente (Zoom) para llenar la pantalla vertical.</em>
-</p>
-<p class="ayuda">Pega el enlace directo a una imagen autorizada (no la página donde está la foto). Si lo dejas vacío, se usa el logotipo de EncaviGO.</p><input id="cImg" placeholder="https://tu-sitio.com/foto-del-negocio.jpg" type="text"/>
-</div>
-<div class="form-group" style="display:flex; gap:10px;">
-<div style="flex:1;">
-<label>Etiqueta Superior</label>
-<input id="cBadge" placeholder="Ej. 🚀 PROMO FLASH" type="text"/>
-</div>
-
-</div>
-<div class="form-group">
-  <label>Ubicación del negocio</label>
-  <div class="ubi-box">
-    <div class="ubi-fila">
-      <input id="ubiTexto" type="text" placeholder="Calle y número, o el nombre del lugar" onkeydown="if(event.key==='Enter'){event.preventDefault();buscarUbicacion();}"/>
-      <button type="button" class="ubi-btn" onclick="buscarUbicacion()">Buscar</button>
-      <button type="button" class="ubi-btn sec" onclick="usarMiUbicacion()">Aquí estoy</button>
-    </div>
-    <ul class="ubi-res" id="ubiRes"></ul>
-    <div id="ubiMapa"></div>
-    <div class="ubi-aviso" id="ubiAviso">Busca la dirección, o pica el punto exacto en el mapa. Puedes arrastrar el pin para ajustarlo.</div>
-  </div>
-</div>
-
-<div class="form-group" style="display:flex; gap:10px;">
-        <div style="flex:1;">
-            <label>Latitud GPS (Para Radar)</label>
-            <input id="cLat" placeholder="Ej. 20.6025" type="text"/>
+  <!-- APP -->
+  <div id="appShell" class="app-shell">
+    <div class="layout">
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <img src="isotipo-encavigo.svg" alt="EncaviGO" />
+            <strong style="font-size:15px;">EncaviGO Admin</strong>
+          </div>
+          <nav class="nav-menu">
+            <button type="button" class="nav-btn active" data-tab="resumen">Resumen y Flotilla</button>
+            <button type="button" class="nav-btn" data-tab="choferes">Choferes y QR</button>
+            <button type="button" class="nav-btn" data-tab="pagos">Pagos ($500 / $400)</button>
+            <button type="button" class="nav-btn" data-tab="hero">Imagen Superior</button>
+            <button type="button" class="nav-btn" data-tab="metricas">Métricas y Opiniones</button>
+          </nav>
         </div>
-        <div style="flex:1;">
-            <label>Longitud GPS (Para Radar)</label>
-            <input id="cLng" placeholder="Ej. -105.2325" type="text"/>
-        </div>
-    </div>
-    <div class="form-group" style="display:flex; gap:10px; margin-top: 15px;">
-        <div style="flex:1;">
-            <label>Fecha de Inicio (Opcional)</label>
-            <input id="cStart" type="date"/>
-        </div>
-        <div style="flex:1;">
-            <label>Fecha de Fin (Opcional)</label>
-            <input id="cEnd" type="date"/>
-        </div>
-    </div>
-    <div class="form-group" style="display:flex; gap:10px; margin-top: 15px;">
-        <div style="flex:1;">
-            <label>Canjes disponibles</label><p class="ayuda">Ejemplo: 30 si el negocio autorizó 30. Cero significa agotada; guardar sin cambiarlo conserva los canjes que se hayan usado mientras editas.</p>
-            <input id="cStock" placeholder="Ej. 30 canjes autorizados" type="number" min="0" step="1"/>
-        </div>
-        <div style="flex:1;">
-            <label>Código del acrílico de caja</label>
-            <select id="cCaja" style="width:100%; padding:10px; background:#F9FAFB; border:1px solid #D1D5DB; border-radius:6px; color:#111827; font-family:'Inter',sans-serif; font-size:13px;">
-                <option value="">— Sin código asignado —</option>
-            </select>
-            <div style="display:flex; align-items:center; gap:10px; margin-top:7px; flex-wrap:wrap;">
-                <button type="button" onclick="cajaGenerarDesdeCampana()" style="border:none; cursor:pointer; background:#F3F4F6; color:#111827; font-size:12px; font-weight:600; padding:7px 11px; border-radius:6px;">Generar uno nuevo</button>
-                <span id="cCajaAviso" style="font-size:11.5px; color:#6B7280;"></span>
+        <button type="button" id="btnLogout" class="logout-btn">Cerrar sesión</button>
+      </aside>
+
+      <main class="main">
+        <!-- TAB 1: RESUMEN -->
+        <section id="tab-resumen">
+          <div class="top-bar">
+            <h1>Resumen Operativo</h1>
+            <button type="button" class="btn btn-coral" id="btnQuickNew">+ Nuevo chofer</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi">
+              <div class="kpi-label">Choferes activos</div>
+              <div class="kpi-val" id="kpiActivos">0</div>
+              <div class="kpi-sub" id="kpiTotalSub">0 registrados en total</div>
             </div>
-        </div>
-    </div>
+            <div class="kpi">
+              <div class="kpi-label">Plan Negocio ($400/mes)</div>
+              <div class="kpi-val" id="kpiNegocio">0</div>
+              <div class="kpi-sub">Con Pantalla 3 activa</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Escaneos QR · Hoy</div>
+              <div class="kpi-val" id="kpiHoy">0</div>
+              <div class="kpi-sub">Sesiones reales hoy</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Escaneos · 7 días</div>
+              <div class="kpi-val" id="kpiSemana">0</div>
+              <div class="kpi-sub">Última semana</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Escaneos · 30 días</div>
+              <div class="kpi-val" id="kpiMes">0</div>
+              <div class="kpi-sub">Último mes</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Acciones de pasajeros</div>
+              <div class="kpi-val" id="kpiClicks">0</div>
+              <div class="kpi-sub">CLABE, viajes y catálogo</div>
+            </div>
+          </div>
 
-    <div class="form-group" style="margin-top:15px;">
-        <label>Días que sale esta promoción</label>
-        <div id="cDias" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
-            <label class="dia-chip"><input type="checkbox" value="1"><span>Lun</span></label>
-            <label class="dia-chip"><input type="checkbox" value="2"><span>Mar</span></label>
-            <label class="dia-chip"><input type="checkbox" value="3"><span>Mié</span></label>
-            <label class="dia-chip"><input type="checkbox" value="4"><span>Jue</span></label>
-            <label class="dia-chip"><input type="checkbox" value="5"><span>Vie</span></label>
-            <label class="dia-chip"><input type="checkbox" value="6"><span>Sáb</span></label>
-            <label class="dia-chip"><input type="checkbox" value="0"><span>Dom</span></label>
-        </div>
-        <p style="font-size:11.5px; color:#6B7280; margin:7px 0 0;">Sin días marcados, se muestra todos los días. El canje también debe ocurrir en un día y fecha vigentes de la promoción; el código del pasajero dura 24 horas.</p>
-    </div>
+          <div class="card">
+            <h2>Rendimiento por chofer (Día / Semana / Mes)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Chofer / Código</th>
+                    <th>Zona</th>
+                    <th>Plan</th>
+                    <th>Hoy</th>
+                    <th>7 días</th>
+                    <th>30 días</th>
+                    <th>Total</th>
+                    <th>Acciones</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="resumenTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-    <div class="form-group" style="margin-top:15px;">
-        <label>Tarifa por cliente que llega</label>
-        <select id="cTarifa" style="width:100%; padding:10px; background:#F9FAFB; border:1px solid #D1D5DB; border-radius:6px; color:#111827; font-family:'Inter',sans-serif; font-size:13px;">
-            <option value="25">$25 — ticket hasta $250 (taquerías, cafés, fondas, barberías)</option>
-            <option value="45">$45 — ticket de $250 a $500 (restaurantes, bares, estéticas)</option>
-            <option value="80">$80 — ticket de $500 a $1,000 (spas, tours, talleres, clínicas)</option>
-            <option value="0">Sin costo — cortesía o prueba</option>
-        </select>
-        <p style="font-size:11px; color:#6B7280; margin-top:6px; line-height:1.5;">
-            Se fija al firmar, según el ticket promedio del negocio. De aquí sale el corte de cobro.
-        </p>
+        <!-- TAB 2: CHOFERES Y QR -->
+        <section id="tab-choferes" class="hidden">
+          <div class="top-bar">
+            <h1>Alta de Choferes y Códigos QR</h1>
+            <button type="button" class="btn btn-sec" id="btnResetForm">Limpiar formulario</button>
+          </div>
+
+          <div class="card">
+            <h2 id="formTitle">Registrar nuevo vehículo</h2>
+            <div class="form-grid">
+              <div class="fg">
+                <label for="fCodigo">Código único del QR (ej. ANDRES-01)</label>
+                <input id="fCodigo" placeholder="Se genera si lo dejas vacío" maxlength="40" />
+              </div>
+              <div class="fg">
+                <label for="fNombre">Nombre del chofer *</label>
+                <input id="fNombre" placeholder="Ej. Andrés González" maxlength="100" />
+              </div>
+              <div class="fg">
+                <label for="fZona">Zona de operación *</label>
+                <select id="fZona">
+                  <option value="bahia">Bahía de Banderas, Nay.</option>
+                  <option value="vallarta">Puerto Vallarta, Jal.</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label for="fVehiculo">Vehículo y placas</label>
+                <input id="fVehiculo" placeholder="Ej. Sedán Confort · Placas JRS-4821" maxlength="120" />
+              </div>
+              <div class="fg">
+                <label for="fWhatsapp">WhatsApp del chofer (10 dígitos) *</label>
+                <input id="fWhatsapp" placeholder="Ej. 3221234567" maxlength="20" />
+              </div>
+              <div class="fg">
+                <label for="fTarifa">Tarifa base por km (MXN)</label>
+                <input id="fTarifa" type="number" min="5" max="200" value="15" />
+              </div>
+              <div class="fg">
+                <label for="fBanco">Banco (SPEI)</label>
+                <input id="fBanco" placeholder="Ej. BBVA, Banorte, Nu" maxlength="40" />
+              </div>
+              <div class="fg">
+                <label for="fClabe">CLABE Interbancaria (18 dígitos)</label>
+                <input id="fClabe" placeholder="0125 8001 ..." maxlength="30" />
+              </div>
+              <div class="fg">
+                <label for="fTarjeta">Número de tarjeta (opcional)</label>
+                <input id="fTarjeta" placeholder="4152 3138 ..." maxlength="30" />
+              </div>
+              <div class="fg">
+                <label for="fFoto">Foto del chofer (URL HTTPS opcional)</label>
+                <input id="fFoto" placeholder="https://..." maxlength="400" />
+              </div>
+              <div class="fg">
+                <label for="fPlan">Plan contratado</label>
+                <select id="fPlan">
+                  <option value="base">Plan Base ($500 único · 2 pantallas)</option>
+                  <option value="negocio">Plan Negocio Extra ($400/mes · 3 pantallas)</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label for="fNota">Notas internas (privadas, solo admin)</label>
+                <input id="fNota" placeholder="Ej. Segundo carro de Andrés" maxlength="200" />
+              </div>
+            </div>
+
+            <div id="pantalla3Fields" class="hidden" style="margin-top:16px;padding-top:16px;border-top:1px solid #E5E7EB;">
+              <h3 style="margin:0 0 12px;font-size:14px;">Configuración Pantalla 3 (Negocio Extra del chofer)</h3>
+              <div class="form-grid">
+                <div class="fg">
+                  <label for="fP3Titulo">Título del servicio extra</label>
+                  <input id="fP3Titulo" placeholder="Ej. Lácteos para tu hogar o negocio" maxlength="100" />
+                </div>
+                <div class="fg">
+                  <label for="fP3Url">Enlace a catálogo externo (HTTPS opcional)</label>
+                  <input id="fP3Url" placeholder="https://..." maxlength="400" />
+                </div>
+              </div>
+              <div class="fg" style="margin-top:10px;">
+                <label for="fP3Desc">Descripción breve</label>
+                <textarea id="fP3Desc" rows="2" maxlength="300" placeholder="¿Tienes negocio o necesitas surtir...?"></textarea>
+              </div>
+              <div class="fg" style="margin-top:10px;">
+                <label for="fP3Items">Lista rápida de productos/servicios (uno por línea: Nombre | Precio)</label>
+                <textarea id="fP3Items" rows="4" placeholder="Queso Panela (1 kg) | $145&#10;Queso Oaxaca (1 kg) | $165"></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+              <button type="button" class="btn btn-coral" id="btnGuardarChofer">Guardar chofer y generar QR</button>
+              <span id="choferStatus" class="status-msg" style="margin:0;"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Todos los vehículos registrados</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Chofer y vehículo</th>
+                    <th>Plan</th>
+                    <th>Estado</th>
+                    <th>Herramientas y QR</th>
+                  </tr>
+                </thead>
+                <tbody id="choferesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: PAGOS -->
+        <section id="tab-pagos" class="hidden">
+          <div class="top-bar"><h1>Pagos y Cobros</h1></div>
+          <div class="card">
+            <h2>Registrar cobro recibido (historial inmutable)</h2>
+            <div class="form-grid">
+              <div class="fg">
+                <label for="pChofer">Chofer</label>
+                <select id="pChofer"></select>
+              </div>
+              <div class="fg">
+                <label for="pConcepto">Concepto</label>
+                <select id="pConcepto">
+                  <option value="instalacion">Instalación QR ($500 único)</option>
+                  <option value="negocio_mensual">Mensualidad Plan Negocio ($400/mes)</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label for="pImporte">Importe recibido (MXN)</label>
+                <input id="pImporte" type="number" min="1" step="1" value="500" />
+              </div>
+              <div class="fg">
+                <label for="pPeriodo">Mes / Periodo</label>
+                <input id="pPeriodo" type="month" />
+              </div>
+              <div class="fg">
+                <label for="pRef">Referencia de pago</label>
+                <input id="pRef" maxlength="200" placeholder="Ej. Transferencia BBVA o efectivo entregado" />
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn" id="btnRegistrarPago">Registrar pago</button>
+              <p id="pagoStatus" class="status-msg"></p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Historial de pagos</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Chofer</th>
+                    <th>Concepto</th>
+                    <th>Periodo</th>
+                    <th>Importe</th>
+                    <th>Referencia</th>
+                  </tr>
+                </thead>
+                <tbody id="pagosTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: IMAGEN SUPERIOR / PUBLICIDAD -->
+        <section id="tab-hero" class="hidden">
+          <div class="top-bar"><h1>Imagen Superior (Espacio de Marca EncaviGO)</h1></div>
+          <div class="card">
+            <h2>Control centralizado de la Pantalla 1</h2>
+            <p style="font-size:13px;color:#6B7280;margin-top:0;">
+              Cambia aquí la foto principal que ven todos los pasajeros al escanear el QR. Si lo dejas vacío, se muestra la tarjeta oscura mate por defecto.
+            </p>
+            <div class="form-grid">
+              <div class="fg">
+                <label for="hWaEncavi">WhatsApp oficial de EncaviGO (10 dígitos)</label>
+                <input id="hWaEncavi" placeholder="3221000000" maxlength="20" />
+              </div>
+              <div class="fg">
+                <label for="hImgGlobal">Imagen Global (URL HTTPS)</label>
+                <input id="hImgGlobal" placeholder="https://..." maxlength="400" />
+              </div>
+              <div class="fg">
+                <label for="hEtGlobal">Etiqueta patrocinador global (opcional)</label>
+                <input id="hEtGlobal" placeholder="Ej. Conoce Restaurante X" maxlength="60" />
+              </div>
+              <div class="fg">
+                <label for="hUrlGlobal">Enlace patrocinador global (HTTPS opcional)</label>
+                <input id="hUrlGlobal" placeholder="https://..." maxlength="400" />
+              </div>
+              <div class="fg">
+                <label for="hImgBahia">Imagen exclusiva Bahía de Banderas (opcional)</label>
+                <input id="hImgBahia" placeholder="https://..." maxlength="400" />
+              </div>
+              <div class="fg">
+                <label for="hImgVallarta">Imagen exclusiva Puerto Vallarta (opcional)</label>
+                <input id="hImgVallarta" placeholder="https://..." maxlength="400" />
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <button type="button" class="btn btn-coral" id="btnGuardarHero">Guardar configuración global</button>
+              <p id="heroStatus" class="status-msg"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: MÉTRICAS Y OPINIONES -->
+        <section id="tab-metricas" class="hidden">
+          <div class="top-bar"><h1>Métricas Diarias y Opiniones</h1></div>
+          <div class="card">
+            <h2>Actividad diaria (últimos 31 días)</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fecha (México)</th>
+                    <th>Escaneos QR</th>
+                    <th>Acciones (CLABE / Viajes / Catálogo)</th>
+                  </tr>
+                </thead>
+                <tbody id="diasTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Moderación de opiniones</h2>
+            <div id="opinionesAdminList"></div>
+          </div>
+        </section>
+      </main>
     </div>
-<div class="form-group"><label><input id="cActive" type="checkbox" checked/> Publicar promoción (desmarca para dejarla pausada)</label></div>
-<div class="modal-actions">
-<button class="btn-cancel" onclick="closeModal()">Cancelar</button>
-<button class="btn-primary" id="guardarCampana" onclick="saveCampaign()">Guardar Campaña</button>
-</div>
-</div>
-</div>
-<script src="admin-comisiones.js"></script>
-<script src="admin-operacion.js"></script>
-<script src="admin-calculadora.js"></script>
-<script src="admin-publicidad.js"></script>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    const ADMIN_UID = 'ZS4cI7hnMXVPpCaQECFg208TLbL2';
+    const firebaseConfig = {
+      apiKey: "AIzaSyBS87d1Dv9nx6Yg_dqq-E3x9GI4gpSA7ps",
+      authDomain: "encavi-go.firebaseapp.com",
+      projectId: "encavi-go",
+      storageBucket: "encavi-go.firebasestorage.app",
+      messagingSenderId: "1073579842188",
+      appId: "1:1073579842188:web:0b415778424a7bce5639a9"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const $ = id => document.getElementById(id);
+    const esAdmin = u => !!u && u.uid === ADMIN_UID;
+
+    let cacheChoferes = new Map();
+    let cacheCodigos = new Map();
+    let cacheLlaves = new Map();
+    let cacheScans = [];
+    let cacheClicks = [];
+    let editandoId = null;
+
+    function safeHttps(val) {
+      val = String(val || '').trim();
+      if (!val) return '';
+      const u = new URL(val);
+      if (u.protocol !== 'https:') throw new Error('Solo se permiten enlaces HTTPS.');
+      return u.href;
+    }
+
+    function genSecretKey() {
+      const bytes = new Uint8Array(32);
+      crypto.getRandomValues(bytes);
+      return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function genCodeFromName(name) {
+      const clean = String(name || 'CHOF').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'UNIT';
+      const rand = new Uint8Array(2);
+      crypto.getRandomValues(rand);
+      return clean + '-' + Array.from(rand, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function localDay(ts) {
+      const d = ts && ts.toDate ? ts.toDate() : new Date(ts);
+      if (isNaN(d)) return '';
+      return new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Mexico_City' }).format(d);
+    }
+
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function setMsg(id, txt, isErr) {
+      const el = $(id);
+      el.textContent = txt;
+      el.className = 'status-msg' + (isErr ? ' err' : '');
+    }
+
+    // AUTH
+    auth.onAuthStateChanged(async user => {
+      if (esAdmin(user)) {
+        $('loginOverlay').style.display = 'none';
+        $('appShell').style.display = 'block';
+        $('pPeriodo').value = localDay(new Date()).slice(0, 7);
+        await cargarTodo();
+      } else {
+        if (user) await auth.signOut();
+        $('loginOverlay').style.display = 'flex';
+        $('appShell').style.display = 'none';
+      }
+    });
+
+    $('btnLogin').addEventListener('click', async () => {
+      const email = $('loginEmail').value.trim();
+      const pwd = $('loginPwd').value;
+      const err = $('loginErr');
+      err.style.display = 'none';
+      try {
+        const cred = await auth.signInWithEmailAndPassword(email, pwd);
+        if (!esAdmin(cred.user)) {
+          await auth.signOut();
+          err.textContent = 'Esta cuenta no es administradora de EncaviGO.';
+          err.style.display = 'block';
+        }
+      } catch (e) {
+        err.textContent = 'Credenciales incorrectas o sin conexión.';
+        err.style.display = 'block';
+      }
+    });
+
+    $('btnLogout').addEventListener('click', () => auth.signOut());
+
+    // TABS
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      ['resumen', 'choferes', 'pagos', 'hero', 'metricas'].forEach(t => {
+        $('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    $('btnQuickNew').addEventListener('click', () => { resetForm(); switchTab('choferes'); });
+    $('fPlan').addEventListener('change', () => {
+      $('pantalla3Fields').classList.toggle('hidden', $('fPlan').value !== 'negocio');
+    });
+    $('pConcepto').addEventListener('change', () => {
+      $('pImporte').value = $('pConcepto').value === 'instalacion' ? 500 : 400;
+    });
+
+    async function cargarTodo() {
+      const [chSnap, codSnap, llSnap, scSnap, clSnap, pagSnap, heroSnap, opSnap] = await Promise.all([
+        db.collection('choferes').get(),
+        db.collection('codigos').get(),
+        db.collection('agenda_llaves').get(),
+        db.collection('scan_log').get(),
+        db.collection('click_log').get(),
+        db.collection('pagos_choferes').get(),
+        db.collection('config_global').doc('hero').get(),
+        db.collection('opiniones').get()
+      ]);
+
+      cacheChoferes = new Map(chSnap.docs.map(d => [d.id, { ...d.data(), id: d.id }]));
+      cacheCodigos = new Map(codSnap.docs.map(d => [d.id, { ...d.data(), id: d.id }]));
+      cacheLlaves = new Map(llSnap.docs.map(d => [d.id, d.data().llave]));
+      cacheScans = scSnap.docs.map(d => d.data());
+      cacheClicks = clSnap.docs.map(d => d.data());
+
+      pintarResumen();
+      pintarTablaChoferes();
+      pintarPagos(pagSnap.docs.map(d => d.data()));
+      pintarHero(heroSnap.exists ? heroSnap.data() : {});
+      pintarMetricasYOp(opSnap.docs.map(d => ({ ...d.data(), id: d.id })));
+    }
+
+    function pintarResumen() {
+      const hoyStr = localDay(new Date());
+      const ms7 = Date.now() - 7 * 86400000;
+      const ms30 = Date.now() - 30 * 86400000;
+
+      const list = [...cacheChoferes.values()];
+      const activos = list.filter(c => c.activo === true).length;
+      const negocio = list.filter(c => c.activo === true && c.pantalla3_activa === true).length;
+
+      let sHoy = 0, s7 = 0, s30 = 0;
+      const porChofer = new Map();
+      const getStat = id => {
+        if (!porChofer.has(id)) porChofer.set(id, { hoy: 0, sem: 0, mes: 0, tot: 0, clicks: 0 });
+        return porChofer.get(id);
+      };
+
+      for (const s of cacheScans) {
+        const dt = s.fecha && s.fecha.toDate ? s.fecha.toDate() : new Date(s.fecha);
+        const st = getStat(s.chofer);
+        st.tot++;
+        if (localDay(dt) === hoyStr) { sHoy++; st.hoy++; }
+        if (dt.getTime() >= ms7) { s7++; st.sem++; }
+        if (dt.getTime() >= ms30) { s30++; st.mes++; }
+      }
+      for (const c of cacheClicks) {
+        getStat(c.chofer).clicks++;
+      }
+
+      $('kpiActivos').textContent = activos;
+      $('kpiTotalSub').textContent = list.length + ' registrados en total';
+      $('kpiNegocio').textContent = negocio;
+      $('kpiHoy').textContent = sHoy;
+      $('kpiSemana').textContent = s7;
+      $('kpiMes').textContent = s30;
+      $('kpiClicks').textContent = cacheClicks.length;
+
+      const tbody = $('resumenTbody');
+      tbody.replaceChildren();
+      if (!list.length) {
+        const tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = 9;
+        td.textContent = 'Aún no hay choferes registrados. Crea el primero en "Choferes y QR".';
+        tr.append(td); tbody.append(tr);
+        return;
+      }
+
+      for (const ch of list) {
+        const st = getStat(ch.id);
+        const tr = document.createElement('tr');
+        const cols = [
+          ch.nombre + ' · ' + ch.id,
+          ch.zona === 'vallarta' ? 'Puerto Vallarta' : 'Bahía de Banderas',
+          ch.pantalla3_activa ? 'Negocio ($400/m)' : 'Base ($500)',
+          String(st.hoy), String(st.sem), String(st.mes), String(st.tot), String(st.clicks),
+          ch.activo ? 'Activo' : 'Baja'
+        ];
+        cols.forEach((val, idx) => {
+          const td = document.createElement('td');
+          if (idx === 8) {
+            const b = document.createElement('span');
+            b.className = 'badge ' + (ch.activo ? 'badge-ok' : 'badge-off');
+            b.textContent = val;
+            td.append(b);
+          } else if (idx === 2) {
+            const b = document.createElement('span');
+            b.className = 'badge ' + (ch.pantalla3_activa ? 'badge-pro' : 'badge-base');
+            b.textContent = val;
+            td.append(b);
+          } else {
+            td.textContent = val;
+          }
+          tr.append(td);
+        });
+        tbody.append(tr);
+      }
+    }
+
+    function pintarTablaChoferes() {
+      const tbody = $('choferesTbody');
+      tbody.replaceChildren();
+      const selPago = $('pChofer');
+      selPago.replaceChildren();
+
+      const list = [...cacheChoferes.values()];
+      if (!list.length) {
+        const tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = 5; td.textContent = 'Sin choferes aún.';
+        tr.append(td); tbody.append(tr);
+        return;
+      }
+
+      for (const ch of list) {
+        const opt = document.createElement('option');
+        opt.value = ch.id;
+        opt.textContent = ch.nombre + ' · ' + ch.id;
+        selPago.append(opt);
+
+        const tr = document.createElement('tr');
+        const tdId = document.createElement('td'); tdId.textContent = ch.id;
+        const tdInfo = document.createElement('td');
+        const strong = document.createElement('strong'); strong.textContent = ch.nombre;
+        const small = document.createElement('div'); small.style.cssText = 'font-size:12px;color:#6B7280;'; small.textContent = ch.vehiculo || '';
+        tdInfo.append(strong, small);
+
+        const tdPlan = document.createElement('td');
+        const bp = document.createElement('span');
+        bp.className = 'badge ' + (ch.pantalla3_activa ? 'badge-pro' : 'badge-base');
+        bp.textContent = ch.pantalla3_activa ? 'Negocio ($400/m)' : 'Base ($500)';
+        tdPlan.append(bp);
+
+        const tdEst = document.createElement('td');
+        const be = document.createElement('span');
+        be.className = 'badge ' + (ch.activo ? 'badge-ok' : 'badge-off');
+        be.textContent = ch.activo ? 'Activo' : 'Baja';
+        tdEst.append(be);
+
+        const tdAcc = document.createElement('td');
+        const row = document.createElement('div');
+        row.className = 'actions-row';
+
+        const mkBtn = (txt, cls, fn) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn btn-sm ' + cls; b.textContent = txt;
+          b.addEventListener('click', fn);
+          return b;
+        };
+
+        row.append(
+          mkBtn('Imprimir QR', 'btn-coral', () => imprimirQR(ch)),
+          mkBtn('Link pasajero', 'btn-sec', () => copiarTexto('https://encavigo.com/?c=' + encodeURIComponent(ch.id), 'Link pasajero copiado')),
+          mkBtn('Link agenda', 'btn-sec', () => {
+            const k = cacheLlaves.get(ch.id);
+            if (!k) { alert('Este chofer no tiene llave; pulsa Rotar llave.'); return; }
+            copiarTexto('https://encavigo.com/agenda.html?c=' + encodeURIComponent(ch.id) + '#k=' + encodeURIComponent(k), 'Link privado de agenda copiado');
+          }),
+          mkBtn('Rotar llave', 'btn-sec', () => rotarLlave(ch.id)),
+          mkBtn('Editar', 'btn-sec', () => cargarEnFormulario(ch.id)),
+          mkBtn(ch.activo ? 'Dar de baja' : 'Reactivar', ch.activo ? 'btn-danger' : '', () => toggleEstado(ch.id, !ch.activo))
+        );
+        tdAcc.append(row);
+
+        tr.append(tdId, tdInfo, tdPlan, tdEst, tdAcc);
+        tbody.append(tr);
+      }
+    }
+
+    async function copiarTexto(txt, aviso) {
+      try { await navigator.clipboard.writeText(txt); setMsg('choferStatus', aviso, false); }
+      catch (_) { prompt('Copia este enlace:', txt); }
+    }
+
+    function resetForm() {
+      editandoId = null;
+      $('formTitle').textContent = 'Registrar nuevo vehículo';
+      $('fCodigo').disabled = false;
+      ['fCodigo','fNombre','fVehiculo','fWhatsapp','fBanco','fClabe','fTarjeta','fFoto','fNota','fP3Titulo','fP3Url','fP3Desc','fP3Items'].forEach(id => $(id).value = '');
+      $('fTarifa').value = 15;
+      $('fZona').value = 'bahia';
+      $('fPlan').value = 'base';
+      $('pantalla3Fields').classList.add('hidden');
+      setMsg('choferStatus', '', false);
+    }
+    $('btnResetForm').addEventListener('click', resetForm);
+
+    function cargarEnFormulario(id) {
+      const ch = cacheChoferes.get(id);
+      const cod = cacheCodigos.get(id) || {};
+      if (!ch) return;
+      editandoId = id;
+      $('formTitle').textContent = 'Editando: ' + ch.nombre + ' (' + id + ')';
+      $('fCodigo').value = id;
+      $('fCodigo').disabled = true;
+      $('fNombre').value = ch.nombre || '';
+      $('fZona').value = ch.zona || 'bahia';
+      $('fVehiculo').value = ch.vehiculo || '';
+      $('fWhatsapp').value = ch.whatsapp || '';
+      $('fTarifa').value = ch.tarifa_km || 15;
+      $('fBanco').value = ch.banco || '';
+      $('fClabe').value = ch.clabe || '';
+      $('fTarjeta').value = ch.tarjeta || '';
+      $('fFoto').value = ch.foto || '';
+      $('fNota').value = cod.nota || '';
+      $('fPlan').value = ch.pantalla3_activa ? 'negocio' : 'base';
+      $('pantalla3Fields').classList.toggle('hidden', !ch.pantalla3_activa);
+      $('fP3Titulo').value = ch.pantalla3_titulo || '';
+      $('fP3Url').value = ch.pantalla3_url || '';
+      $('fP3Desc').value = ch.pantalla3_desc || '';
+      $('fP3Items').value = Array.isArray(ch.pantalla3_items)
+        ? ch.pantalla3_items.map(i => i.nombre + ' | ' + i.precio).join('\n') : '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    $('btnGuardarChofer').addEventListener('click', async () => {
+      try {
+        const nombre = $('fNombre').value.trim();
+        const whatsapp = $('fWhatsapp').value.replace(/\D/g, '');
+        if (!nombre) throw new Error('Escribe el nombre del chofer.');
+        if (whatsapp.length < 10) throw new Error('Escribe un WhatsApp válido (10 dígitos).');
+
+        const codigo = editandoId || ($('fCodigo').value.trim() || genCodeFromName(nombre));
+        if (!/^[A-Za-z0-9_-]{3,40}$/.test(codigo)) throw new Error('El código solo puede tener letras, números y guiones (3-40 caracteres).');
+
+        const zona = $('fZona').value === 'vallarta' ? 'vallarta' : 'bahia';
+        const ciudad = zona === 'vallarta' ? 'Puerto Vallarta, Jal.' : 'Bahía de Banderas, Nay.';
+        const foto = safeHttps($('fFoto').value);
+        const plan = $('fPlan').value === 'negocio' ? 'negocio' : 'base';
+        const p3Activa = plan === 'negocio';
+        const p3Url = p3Activa ? safeHttps($('fP3Url').value) : '';
+        const p3Items = p3Activa ? $('fP3Items').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+          const [n, p] = l.split('|').map(x => (x || '').trim());
+          return { nombre: n.slice(0, 80), precio: (p || '').slice(0, 30) };
+        }) : [];
+
+        const ts = firebase.firestore.FieldValue.serverTimestamp();
+        const batch = db.batch();
+
+        // Perfil público (solo lo que ve el pasajero, cero datos privados)
+        batch.set(db.collection('choferes').doc(codigo), {
+          nombre: nombre.slice(0, 100),
+          zona,
+          ciudad,
+          vehiculo: $('fVehiculo').value.trim().slice(0, 120),
+          whatsapp: whatsapp.length === 10 ? '52' + whatsapp : whatsapp,
+          tarifa_km: Math.max(5, Math.min(200, Number($('fTarifa').value) || 15)),
+          banco: $('fBanco').value.trim().slice(0, 40),
+          clabe: $('fClabe').value.trim().slice(0, 30),
+          tarjeta: $('fTarjeta').value.trim().slice(0, 30),
+          foto,
+          activo: editandoId ? (cacheChoferes.get(codigo)?.activo !== false) : true,
+          pantalla3_activa: p3Activa,
+          pantalla3_titulo: p3Activa ? $('fP3Titulo').value.trim().slice(0, 100) : '',
+          pantalla3_desc: p3Activa ? $('fP3Desc').value.trim().slice(0, 300) : '',
+          pantalla3_url: p3Url,
+          pantalla3_items: p3Items,
+          updatedAt: ts
+        }, { merge: true });
+
+        // Registro administrativo privado
+        batch.set(db.collection('codigos').doc(codigo), {
+          tipo: 'vehiculo',
+          titular: nombre.slice(0, 100),
+          tel: whatsapp,
+          zona,
+          plan,
+          nota: $('fNota').value.trim().slice(0, 200),
+          estado: editandoId ? (cacheCodigos.get(codigo)?.estado || 'activo') : 'activo',
+          updatedAt: ts
+        }, { merge: true });
+
+        // Si es nuevo (o no tiene llave), generar llave secreta de 256 bits para agenda.html
+        if (!cacheLlaves.has(codigo)) {
+          batch.set(db.collection('agenda_llaves').doc(codigo), {
+            llave: genSecretKey(),
+            creada: ts
+          });
+        }
+
+        await batch.commit();
+        setMsg('choferStatus', 'Chofer guardado correctamente (' + codigo + ') ✓', false);
+        resetForm();
+        await cargarTodo();
+      } catch (e) {
+        setMsg('choferStatus', e.message || 'Error al guardar.', true);
+      }
+    });
+
+    async function rotarLlave(codigo) {
+      if (!confirm('¿Generar una nueva llave secreta de agenda para ' + codigo + '? El enlace anterior dejará de funcionar.')) return;
+      await db.collection('agenda_llaves').doc(codigo).set({
+        llave: genSecretKey(),
+        creada: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      await cargarTodo();
+      setMsg('choferStatus', 'Llave de agenda rotada para ' + codigo + ' ✓', false);
+    }
+
+    async function toggleEstado(codigo, activar) {
+      const ts = firebase.firestore.FieldValue.serverTimestamp();
+      const batch = db.batch();
+      batch.set(db.collection('choferes').doc(codigo), { activo: activar, updatedAt: ts }, { merge: true });
+      batch.set(db.collection('codigos').doc(codigo), { estado: activar ? 'activo' : 'baja', updatedAt: ts }, { merge: true });
+      if (activar) batch.delete(db.collection('bajas').doc(codigo));
+      else batch.set(db.collection('bajas').doc(codigo), { fecha: ts });
+      await batch.commit();
+      await cargarTodo();
+      setMsg('choferStatus', activar ? 'Unidad reactivada ✓' : 'Unidad dada de baja de inmediato ✓', false);
+    }
+
+    function imprimirQR(ch) {
+      const url = 'https://encavigo.com/?c=' + encodeURIComponent(ch.id);
+      const v = window.open('', '_blank');
+      if (!v) { alert('Permite las ventanas emergentes para imprimir el QR.'); return; }
+      v.document.write(
+'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>QR ' + escHtml(ch.id) + '</title>' +
+'<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"><\/script>' +
+'<style>' +
+'  @page { margin: 12mm; }' +
+'  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin:0; padding:24px; display:flex; justify-content:center; background:#F3F4F6; }' +
+'  .card { width: 95mm; background:#FBF2E1; border:3px solid #29374E; border-radius:18px; padding:22px 18px 18px; text-align:center; color:#29374E; }' +
+'  .kicker { font-size:11px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:#F07150; margin:0 0 8px; }' +
+'  h1 { font-size:21px; font-weight:900; line-height:1.18; margin:0 0 8px; }' +
+'  p.sub { font-size:12.5px; line-height:1.4; margin:0 0 16px; color:#3F4E68; }' +
+'  #qr { display:flex; justify-content:center; margin-bottom:14px; }' +
+'  .name { font-size:15px; font-weight:800; margin:0 0 4px; }' +
+'  .meta { font-size:11.5px; color:#4B5563; margin:0 0 12px; }' +
+'  .foot { font-size:10px; color:#6B7280; border-top:1px solid rgba(41,55,78,0.18); padding-top:8px; }' +
+'  .actions { margin-top:18px; text-align:center; }' +
+'  .actions button { padding:11px 22px; background:#29374E; color:#FFF; border:none; border-radius:9px; font-weight:700; cursor:pointer; }' +
+'  @media print { body { background:#FFF; padding:0; } .actions { display:none; } }' +
+'</style></head><body><div><div class="card">' +
+'  <p class="kicker">CONTACTO DIRECTO</p>' +
+'  <h1>Descubre mis otros servicios</h1>' +
+'  <p class="sub">Escanea con tu cámara para pago rápido por transferencia o apartar tu próximo viaje directo conmigo.</p>' +
+'  <div id="qr"></div>' +
+'  <p class="name">' + escHtml(ch.nombre) + '</p>' +
+'  <p class="meta">' + escHtml(ch.vehiculo || ch.ciudad || '') + '</p>' +
+'  <div class="foot">Respaldado por EncaviGO · ' + escHtml(ch.id) + '</div>' +
+'</div><div class="actions"><button onclick="window.print()">Imprimir tarjeta QR</button></div></div>' +
+'<script>window.addEventListener("load",function(){new QRCode(document.getElementById("qr"),{text:' + JSON.stringify(url).replace(/</g, '\\u003c') + ',width:220,height:220,colorDark:"#29374E",colorLight:"#FBF2E1",correctLevel:QRCode.CorrectLevel.H});});<\/script></body></html>'
+      );
+      v.document.close();
+    }
+
+    // PAGOS
+    function pintarPagos(pagos) {
+      const tbody = $('pagosTbody');
+      tbody.replaceChildren();
+      if (!pagos.length) {
+        const tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = 5; td.textContent = 'Aún no hay pagos registrados.';
+        tr.append(td); tbody.append(tr);
+        return;
+      }
+      pagos.sort((a, b) => String(b.periodo || '').localeCompare(String(a.periodo || '')));
+      for (const p of pagos) {
+        const tr = document.createElement('tr');
+        [
+          p.titular + ' · ' + p.chofer,
+          p.concepto === 'instalacion' ? 'Instalación QR' : 'Plan Negocio Mensual',
+          p.periodo || '',
+          (Number(p.importe_centavos || 0) / 100).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' }),
+          p.referencia || ''
+        ].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+        tbody.append(tr);
+      }
+    }
+
+    $('btnRegistrarPago').addEventListener('click', async () => {
+      try {
+        const chofer = $('pChofer').value;
+        const ch = cacheChoferes.get(chofer);
+        if (!ch) throw new Error('Selecciona un chofer.');
+        const concepto = $('pConcepto').value;
+        const importe = Math.round(Number($('pImporte').value) * 100);
+        const periodo = $('pPeriodo').value;
+        const referencia = $('pRef').value.trim();
+        if (!Number.isSafeInteger(importe) || importe <= 0) throw new Error('Importe inválido.');
+        if (!referencia) throw new Error('Escribe la referencia del pago recibido.');
+
+        const id = chofer + '_' + concepto + '_' + (periodo || Date.now());
+        await db.collection('pagos_choferes').doc(id).set({
+          chofer,
+          titular: ch.nombre,
+          concepto,
+          periodo: periodo || localDay(new Date()).slice(0, 7),
+          importe_centavos: importe,
+          referencia: referencia.slice(0, 200),
+          admin_uid: auth.currentUser.uid,
+          fecha: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        $('pRef').value = '';
+        setMsg('pagoStatus', 'Pago registrado en historial inmutable ✓', false);
+        await cargarTodo();
+      } catch (e) {
+        setMsg('pagoStatus', e.message || 'No se pudo guardar (puede que ese periodo ya esté cobrado).', true);
+      }
+    });
+
+    // HERO GLOBAL
+    function pintarHero(h) {
+      $('hWaEncavi').value = h.whatsapp_encavigo || '';
+      $('hImgGlobal').value = h.imagen_global || '';
+      $('hEtGlobal').value = h.etiqueta_global || '';
+      $('hUrlGlobal').value = h.enlace_global || '';
+      $('hImgBahia').value = h.imagen_bahia || '';
+      $('hImgVallarta').value = h.imagen_vallarta || '';
+    }
+
+    $('btnGuardarHero').addEventListener('click', async () => {
+      try {
+        await db.collection('config_global').doc('hero').set({
+          whatsapp_encavigo: $('hWaEncavi').value.replace(/\D/g, ''),
+          imagen_global: safeHttps($('hImgGlobal').value),
+          etiqueta_global: $('hEtGlobal').value.trim().slice(0, 60),
+          enlace_global: safeHttps($('hUrlGlobal').value),
+          imagen_bahia: safeHttps($('hImgBahia').value),
+          imagen_vallarta: safeHttps($('hImgVallarta').value),
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        setMsg('heroStatus', 'Configuración global actualizada en todos los vehículos ✓', false);
+      } catch (e) {
+        setMsg('heroStatus', e.message || 'Error al guardar.', true);
+      }
+    });
+
+    // MÉTRICAS DIARIAS Y OPINIONES
+    function pintarMetricasYOp(opiniones) {
+      const tbody = $('diasTbody');
+      tbody.replaceChildren();
+      const dias = new Set([...cacheScans, ...cacheClicks].map(x => localDay(x.fecha)).filter(Boolean));
+      const ordenados = [...dias].sort().reverse().slice(0, 31);
+      if (!ordenados.length) {
+        const tr = document.createElement('tr'), td = document.createElement('td');
+        td.colSpan = 3; td.textContent = 'Las métricas diarias aparecerán con el primer escaneo real.';
+        tr.append(td); tbody.append(tr);
+      } else {
+        for (const dia of ordenados) {
+          const tr = document.createElement('tr');
+          [
+            dia,
+            String(cacheScans.filter(s => localDay(s.fecha) === dia).length),
+            String(cacheClicks.filter(c => localDay(c.fecha) === dia).length)
+          ].forEach(v => { const td = document.createElement('td'); td.textContent = v; tr.append(td); });
+          tbody.append(tr);
+        }
+      }
+
+      const opCont = $('opinionesAdminList');
+      opCont.replaceChildren();
+      if (!opiniones.length) {
+        const p = document.createElement('p');
+        p.style.color = '#6B7280';
+        p.textContent = 'Sin opiniones registradas todavía.';
+        opCont.append(p);
+        return;
+      }
+      for (const op of opiniones) {
+        const box = document.createElement('div');
+        box.style.cssText = 'padding:12px 0;border-bottom:1px solid #F3F4F6;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;';
+        const left = document.createElement('div');
+        const h = document.createElement('strong');
+        h.textContent = (op.autor || 'Pasajero') + ' → ' + op.chofer + ' (' + '★'.repeat(Math.max(1, Math.min(5, op.estrellas || 5))) + ')';
+        const p = document.createElement('div');
+        p.style.cssText = 'font-size:13px;color:#4B5563;margin-top:3px;';
+        p.textContent = op.comentario || '';
+        left.append(h, p);
+
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-sm ' + (op.visible ? 'btn-sec' : '');
+        b.textContent = op.visible ? 'Ocultar' : 'Mostrar';
+        b.addEventListener('click', async () => {
+          await db.collection('opiniones').doc(op.id).update({ visible: !op.visible });
+          await cargarTodo();
+        });
+        box.append(left, b);
+        opCont.append(box);
+      }
+    }
+  })();
+  </script>
 </body>
 </html>

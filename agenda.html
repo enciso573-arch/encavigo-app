@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090B0F" />
+  <meta name="referrer" content="no-referrer" />
+  <script>if(location.protocol==='http:'&&location.hostname==='encavigo.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash);</script>
+  <title>Mi Agenda · EncaviGO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #090B0F;
+      color: #FFFFFF;
+      min-height: 100svh;
+      padding: 20px 16px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .top img { height: 24px; }
+    .badge {
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: rgba(255,255,255,0.85);
+    }
+    .card {
+      background: #12161E;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.35rem; font-weight: 800; }
+    p.sub { font-size: 0.88rem; color: rgba(255,255,255,0.74); line-height: 1.45; }
+    input[type="date"] {
+      width: 100%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #FFF;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .quick-dates { display: flex; gap: 8px; }
+    .quick-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      color: #FFF;
+      border-radius: 12px;
+      padding: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .slot {
+      border-radius: 12px;
+      padding: 11px 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid rgba(16,185,129,0.35);
+      background: rgba(16,185,129,0.14);
+      color: #A7F3D0;
+      cursor: pointer;
+    }
+    .slot.busy {
+      border-color: rgba(239,68,68,0.45);
+      background: rgba(239,68,68,0.22);
+      color: #FCA5A5;
+      text-decoration: line-through;
+    }
+    .btn-primary {
+      width: 100%;
+      background: #F4F1EC;
+      color: #111318;
+      border: none;
+      border-radius: 999px;
+      padding: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-ghost {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      color: #FFF;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status { font-size: 0.84rem; text-align: center; min-height: 20px; color: #93C5FD; }
+    .err { color: #FCA5A5; }
+    .ok { color: #6EE7B7; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <img src="logo-encavigo.svg" alt="EncaviGO" />
+      <span class="badge" id="unitBadge">Agenda Privada</span>
+    </div>
+
+    <div id="errorBox" class="card hidden">
+      <h1>Enlace incompleto</h1>
+      <p class="sub" id="errorText">Este enlace privado no contiene una llave válida. Pide tu enlace actualizado a EncaviGO.</p>
+    </div>
+
+    <div id="mainBox" class="card hidden">
+      <h1 id="driverTitle">Mi Agenda</h1>
+      <p class="sub">Toca una hora para marcarla como <strong style="color:#FCA5A5;">Ocupada</strong> (rojo) o <strong style="color:#6EE7B7;">Libre</strong> (verde) y luego pulsa Guardar.</p>
+
+      <div class="quick-dates">
+        <button type="button" class="quick-btn" id="btnHoy">Hoy</button>
+        <button type="button" class="quick-btn" id="btnManana">Mañana</button>
+      </div>
+
+      <input type="date" id="fechaInput" />
+
+      <div id="slotsGrid" class="grid"></div>
+
+      <button type="button" class="btn-primary" id="btnGuardar">Guardar horarios</button>
+      <p id="statusMsg" class="status" role="status"></p>
+
+      <button type="button" class="btn-ghost" id="btnCopiarLink">Copiar mi link para mandar por WhatsApp</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    const SLOTS = ['06:00','07:00','08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+    const firebaseConfig = {
+      apiKey: "AIzaSyBS87d1Dv9nx6Yg_dqq-E3x9GI4gpSA7ps",
+      authDomain: "encavi-go.firebaseapp.com",
+      projectId: "encavi-go",
+      storageBucket: "encavi-go.firebasestorage.app",
+      messagingSenderId: "1073579842188",
+      appId: "1:1073579842188:web:0b415778424a7bce5639a9"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    const $ = id => document.getElementById(id);
+    const params = new URLSearchParams(window.location.search);
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const choferId = (params.get('c') || '').trim();
+    const llave = (hashParams.get('k') || params.get('k') || '').trim();
+
+    let ocupadas = new Set();
+
+    function localDateStr(offsetDays) {
+      const d = new Date(Date.now() + offsetDays * 86400000);
+      return new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Mexico_City' }).format(d);
+    }
+
+    function randomOpId() {
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      return 'OP-' + Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function setStatus(txt, cls) {
+      const el = $('statusMsg');
+      el.textContent = txt;
+      el.className = 'status' + (cls ? ' ' + cls : '');
+    }
+
+    function renderSlots() {
+      const grid = $('slotsGrid');
+      grid.replaceChildren();
+      SLOTS.forEach(h => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slot' + (ocupadas.has(h) ? ' busy' : '');
+        b.textContent = h;
+        b.addEventListener('click', () => {
+          if (ocupadas.has(h)) ocupadas.delete(h);
+          else ocupadas.add(h);
+          renderSlots();
+          setStatus('Tienes cambios sin guardar', '');
+        });
+        grid.append(b);
+      });
+    }
+
+    async function cargarDia(fecha) {
+      ocupadas = new Set();
+      setStatus('Cargando horarios…', '');
+      try {
+        const snap = await db.collection('agenda_dia').doc(choferId + '_' + fecha).get();
+        if (snap.exists && Array.isArray(snap.data().horas)) {
+          snap.data().horas.forEach(h => ocupadas.add(String(h)));
+        }
+        renderSlots();
+        setStatus('', '');
+      } catch (_) {
+        renderSlots();
+        setStatus('No se pudo leer el día seleccionado', 'err');
+      }
+    }
+
+    $('btnHoy').addEventListener('click', () => {
+      $('fechaInput').value = localDateStr(0);
+      cargarDia($('fechaInput').value);
+    });
+    $('btnManana').addEventListener('click', () => {
+      $('fechaInput').value = localDateStr(1);
+      cargarDia($('fechaInput').value);
+    });
+    $('fechaInput').addEventListener('change', e => cargarDia(e.target.value));
+
+    $('btnGuardar').addEventListener('click', async () => {
+      const fecha = $('fechaInput').value;
+      if (!fecha) return;
+      $('btnGuardar').disabled = true;
+      setStatus('Guardando en tiempo real…', '');
+      try {
+        if (!auth.currentUser) await auth.signInAnonymously();
+        const opId = randomOpId();
+        const horasArr = [...ocupadas].sort();
+        const ts = firebase.firestore.FieldValue.serverTimestamp();
+        const batch = db.batch();
+        // Escritura atómica blindada: la llave solo viaja al registro privado (agenda_ops), nunca al público (agenda_dia)
+        batch.set(db.collection('agenda_ops').doc(opId), {
+          chofer: choferId,
+          fecha,
+          horas: horasArr,
+          llave,
+          ts
+        });
+        batch.set(db.collection('agenda_dia').doc(choferId + '_' + fecha), {
+          chofer: choferId,
+          fecha,
+          horas: horasArr,
+          opId,
+          updatedAt: ts
+        });
+        await batch.commit();
+        setStatus('Horarios actualizados en vivo ✓', 'ok');
+      } catch (e) {
+        setStatus('Llave inválida o unidad dada de baja. Contacta a EncaviGO.', 'err');
+      } finally {
+        $('btnGuardar').disabled = false;
+      }
+    });
+
+    $('btnCopiarLink').addEventListener('click', async () => {
+      const link = 'https://encavigo.com/?c=' + encodeURIComponent(choferId);
+      const txt = 'Aquí puedes ver mis horarios libres y apartar tu viaje directo: ' + link;
+      try {
+        await navigator.clipboard.writeText(txt);
+        setStatus('Mensaje con tu link copiado para WhatsApp ✓', 'ok');
+      } catch (_) {
+        setStatus(link, 'ok');
+      }
+    });
+
+    async function boot() {
+      if (!/^[A-Za-z0-9_-]{3,40}$/.test(choferId) || llave.length < 32) {
+        $('errorBox').classList.remove('hidden');
+        return;
+      }
+      try {
+        const snap = await db.collection('choferes').doc(choferId).get();
+        if (!snap.exists || snap.data().activo !== true) {
+          $('errorText').textContent = 'Esta unidad no está activa.';
+          $('errorBox').classList.remove('hidden');
+          return;
+        }
+        $('unitBadge').textContent = choferId;
+        $('driverTitle').textContent = 'Agenda de ' + snap.data().nombre;
+        $('mainBox').classList.remove('hidden');
+        const hoy = localDateStr(0);
+        $('fechaInput').value = hoy;
+        $('fechaInput').min = hoy;
+        await cargarDia(hoy);
+      } catch (_) {
+        $('errorText').textContent = 'No se pudo conectar con EncaviGO.';
+        $('errorBox').classList.remove('hidden');
+      }
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>

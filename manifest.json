@@ -1,50 +1,16 @@
 {
-  "name": "EncaviGO — Promociones en tu Ruta",
+  "name": "EncaviGO",
   "short_name": "EncaviGO",
-  "description": "Descubre promociones exclusivas mientras viajas en Uber, taxi o colectivo por Puerto Vallarta y Bahía de Banderas.",
-  "start_url": "./index.html",
-  "scope": "./",
+  "description": "Tarjeta Digital y Agenda Privada para Conductores",
+  "start_url": "/index.html",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#000814",
-  "background_color": "#000814",
-  "lang": "es-MX",
-  "dir": "ltr",
-  "categories": ["lifestyle", "travel", "shopping"],
+  "background_color": "#090B0F",
+  "theme_color": "#090B0F",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "src": "/isotipo-encavigo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
-  ],
-  "shortcuts": [
-    {
-      "name": "Ver Promos",
-      "short_name": "Promos",
-      "url": "./index.html",
-      "description": "Feed de promociones activas ahora mismo"
-    },
-    {
-      "name": "Ver Mapa",
-      "short_name": "Mapa",
-      "url": "./mapa.html",
-      "description": "Mapa interactivo de promos cercanas"
-    },
-    {
-      "name": "Anunciarme",
-      "short_name": "Registro",
-      "url": "./registro.html",
-      "description": "Registrar mi negocio en EncaviGO"
-    }
-  ],
-  "screenshots": [],
-  "prefer_related_applications": false
+  ]
 }

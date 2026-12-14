@@ -1,353 +1,224 @@
-// Reglas preparadas localmente; publicar solo junto con el nuevo cliente.
-// Cuenta propietaria confirmada por el usuario. Otros usuarios autenticados no son administradores.
-// Canje: stock y ticket deben cambiar juntos; no se permite repetir un ticket.
-// Sesiones: fecha validada con request.time e identidad de Firebase Auth. Pendiente: presencia física y abuso de identidades/telemetría.
+// EncaviGO v2 — Tarjeta Digital y Agenda Privada para Conductores
+// Reglas blindadas de Firestore (Plan Spark — sin Cloud Functions).
+// Cuenta propietaria única: ZS4cI7hnMXVPpCaQECFg208TLbL2
+// Publicar SIEMPRE junto con index.html, agenda.html y admin.html.
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     function esAdmin() {
       return request.auth != null && request.auth.uid == 'ZS4cI7hnMXVPpCaQECFg208TLbL2';
     }
+
+    function idValido(v) {
+      return v is string && v.matches('^[A-Za-z0-9_-]{3,40}$');
+    }
+
+    function fechaValida(v) {
+      return v is string && v.matches('^20[2-9][0-9]-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
     function vehiculoValido(codigo) {
-      return exists(/databases/$(database)/documents/codigos/$(codigo))
-        && get(/databases/$(database)/documents/codigos/$(codigo)).data.tipo == 'vehiculo'
-        && get(/databases/$(database)/documents/codigos/$(codigo)).data.estado == 'activo'
+      return idValido(codigo)
+        && exists(/databases/$(database)/documents/choferes/$(codigo))
+        && get(/databases/$(database)/documents/choferes/$(codigo)).data.activo == true
         && !exists(/databases/$(database)/documents/bajas/$(codigo));
     }
-    function cajaValida(codigo) {
-      return exists(/databases/$(database)/documents/codigos/$(codigo))
-        && get(/databases/$(database)/documents/codigos/$(codigo)).data.tipo == 'caja'
-        && get(/databases/$(database)/documents/codigos/$(codigo)).data.estado == 'activo'
-        && !exists(/databases/$(database)/documents/bajas/$(codigo));
-    }
-    function campanaVigente(c) {
-      // Puerto Vallarta y Bahía de Banderas: UTC-6; final exclusivo.
-      let ahora = request.time.toMillis();
-      let dia = (int((ahora - 21600000) / 86400000) + 4) % 7;
-      return c.active == true
-        && (c.get('desde_ms', null) == null || ahora >= c.desde_ms)
-        && (c.get('hasta_ms', null) == null || ahora < c.hasta_ms)
-        && (c.get('dias', []).size() == 0 || dia in c.dias);
-    }
+
     function sesionValida(code, chofer) {
       let s = get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data;
-      return request.auth != null && s.code == code && s.chofer == chofer
-        && s.issuedAt <= request.time && request.time < s.issuedAt + duration.value(24, 'h')
+      return request.auth != null
+        && s.code == code
+        && s.chofer == chofer
+        && s.issuedAt <= request.time
+        && request.time < s.issuedAt + duration.value(24, 'h')
         && vehiculoValido(chofer);
     }
+
     function nuevaSesionValida(uid) {
       let d = request.resource.data;
-      return request.auth != null && request.auth.uid == uid
-        && d.keys().hasAll(['code','chofer','issuedAt','juegoJugado'])
-        && d.keys().hasOnly(['code','chofer','issuedAt','juegoJugado'])
-        && d.code is string && d.code.matches('ENC-[A-F0-9]{8}')
-        && d.chofer is string && d.chofer.matches('[A-Za-z0-9_-]{1,80}')
-        && d.issuedAt == request.time && d.juegoJugado == false && vehiculoValido(d.chofer)
+      return request.auth != null
+        && request.auth.uid == uid
+        && d.keys().hasAll(['code', 'chofer', 'issuedAt', 'juegoJugado'])
+        && d.keys().hasOnly(['code', 'chofer', 'issuedAt', 'juegoJugado'])
+        && d.code is string && d.code.matches('^ENC-[A-F0-9]{8}$')
+        && idValido(d.chofer)
+        && d.issuedAt == request.time
+        && d.juegoJugado == false
+        && vehiculoValido(d.chofer)
         && !exists(/databases/$(database)/documents/reservas_codigos/$(d.code))
         && getAfter(/databases/$(database)/documents/reservas_codigos/$(d.code)).data.uid == uid
         && getAfter(/databases/$(database)/documents/reservas_codigos/$(d.code)).data.issuedAt == request.time;
     }
+
+    // ─── SESIONES ANÓNIMAS DE PASAJERO (24h, hora de servidor) ───
     match /sesiones/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid
         && (resource == null || vehiculoValido(resource.data.chofer));
       allow list, delete: if false;
       allow create: if nuevaSesionValida(uid);
       allow update: if (
-        request.time >= resource.data.issuedAt + duration.value(24, 'h') && nuevaSesionValida(uid)
-      ) || (
-        request.auth != null && request.auth.uid == uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['juegoJugado'])
-        && resource.data.juegoJugado == false && request.resource.data.juegoJugado == true
-        && sesionValida(resource.data.code, resource.data.chofer)
-      );
+          request.time >= resource.data.issuedAt + duration.value(24, 'h')
+          || resource.data.chofer != request.resource.data.chofer
+        ) && nuevaSesionValida(uid);
     }
+
     match /reservas_codigos/{code} {
       allow create: if request.auth != null
-        && request.resource.data.keys().hasOnly(['uid','issuedAt'])
-        && request.resource.data.uid == request.auth.uid && request.resource.data.issuedAt == request.time
+        && code.matches('^ENC-[A-F0-9]{8}$')
+        && request.resource.data.keys().hasOnly(['uid', 'issuedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.issuedAt == request.time
         && getAfter(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code == code
         && getAfter(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.issuedAt == request.time;
       allow read, update, delete: if false;
     }
-    function operacionNuevaValida(opId, campId) {
-      let op = getAfter(/databases/$(database)/documents/operaciones_canje/$(opId)).data;
-      let t = getAfter(/databases/$(database)/documents/tickets/$(op.ticket_id)).data;
-      return !exists(/databases/$(database)/documents/operaciones_canje/$(opId))
-        && !exists(/databases/$(database)/documents/tickets/$(op.ticket_id))
-        && op.camp_id == campId && op.fecha == request.time
-        && t.camp_id == campId && t.status == 'quemado' && t.fecha == request.time;
-    }
-    // Índice privado: el identificador visible en campaigns no revela el código.
-    match /operaciones_canje/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['ticket_id','camp_id','fecha'])
-        && request.resource.data.ticket_id is string && request.resource.data.camp_id is string
-        && request.resource.data.fecha == request.time
-        && operacionNuevaValida(id, request.resource.data.camp_id)
-        && getAfter(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.ultima_operacion == id;
-      allow read, delete: if esAdmin();
-      allow update: if false;
-    }
-    match /stats/{doc} {
-      allow read: if true;
 
-
-      allow update: if esAdmin();
-
-      allow create, delete: if esAdmin();
-    }
-    match /choferes/{doc} {
-      allow read: if true;
-
-
-      allow update: if esAdmin();
-
-      allow create, delete: if esAdmin();
-    }
-    function importeValido(n) {
-      return n is int && n >= 0 && n <= 10000000;
-    }
-    function evaluacionValida(e) {
-      let n = e.numeros;
-      let r = e.resultado;
-      let ahorro = n.precio_habitual - n.precio_oferta + n.valor_extra;
-      let contribucion = n.precio_oferta - n.costo_base - n.costo_extra - n.costo_trabajo - n.empaque - n.comision;
-      return e.keys().hasOnly(['version','confirmado','numeros','resultado','referencia','beneficio','aprobador','publicacion','admin_uid','fecha'])
-        && e.version == 1 && e.confirmado == true
-        && e.admin_uid == 'ZS4cI7hnMXVPpCaQECFg208TLbL2'
-        && e.referencia is string && e.referencia.size() > 0 && e.referencia.size() <= 600
-        && e.beneficio is string && e.beneficio.size() > 0 && e.beneficio.size() <= 600
-        && e.aprobador is string && e.aprobador.size() > 0 && e.aprobador.size() <= 120
-        && n.keys().hasOnly(['tipo','precio_habitual','precio_oferta','costo_base','costo_extra','costo_trabajo','empaque','valor_extra','comision','minimo','canjes'])
-        && n.tipo in ['descuento','complemento','paquete']
-        && importeValido(n.precio_habitual) && n.precio_habitual > 0
-        && importeValido(n.precio_oferta) && n.precio_oferta > 0 && n.precio_oferta <= n.precio_habitual
-        && importeValido(n.costo_base) && importeValido(n.costo_extra) && importeValido(n.costo_trabajo)
-        && importeValido(n.empaque) && importeValido(n.valor_extra)
-        && n.comision in [0,2500,4500,8000] && n.comision is int
-        && importeValido(n.minimo) && n.minimo > 0
-        && n.canjes is int && n.canjes > 0 && n.canjes <= 1000000
-        && ((n.tipo == 'complemento' && n.valor_extra > 0) || (n.tipo != 'complemento' && n.valor_extra == 0))
-        && ahorro > 0 && contribucion >= n.minimo
-        && r.keys().hasOnly(['ahorro','contribucion','desembolso','limite'])
-        && r.ahorro == ahorro && r.contribucion == contribucion && r.limite == n.canjes
-        && r.desembolso == n.costo_extra + n.comision + n.precio_habitual - n.precio_oferta;
-    }
-    function publicacionEvaluada(c) {
-      return {'title':c.get('title',''),'desc':c.get('desc',''),'img':c.get('img',''),'badge':c.get('badge',''),
-        'lat':c.get('lat',null),'lng':c.get('lng',null),'caja_id':c.get('caja_id',''),'tarifa':c.get('tarifa',null),
-        'dias':c.get('dias',[]),'startDate':c.get('startDate',null),'endDate':c.get('endDate',null),
-        'desde_ms':c.get('desde_ms',null),'hasta_ms':c.get('hasta_ms',null)};
-    }
-    function campanaLista(c,id) {
-      return c.active == false || (
-        c.get('tipo_campana','local') == 'municipal' && c.stock == 0 && c.tarifa == 0 && c.caja_id == ''
-      ) || (
-        c.get('tipo_campana','local') == 'local'
-        && evaluacionValida(getAfter(/databases/$(database)/documents/evaluaciones_promocion/$(id)).data)
-        && getAfter(/databases/$(database)/documents/evaluaciones_promocion/$(id)).data.publicacion == publicacionEvaluada(c)
-        && getAfter(/databases/$(database)/documents/evaluaciones_promocion/$(id)).data.numeros.comision == c.tarifa * 100
-        && c.stock is int && c.stock >= 0
-        && c.stock <= getAfter(/databases/$(database)/documents/evaluaciones_promocion/$(id)).data.numeros.canjes
-      );
-    }
-    // Los costos quedan separados del catálogo, que es público.
-    match /evaluaciones_promocion/{id} {
-      allow read: if esAdmin();
-      allow create, update: if esAdmin() && evaluacionValida(request.resource.data)
-        && request.resource.data.fecha == request.time
-        && request.resource.data.publicacion == publicacionEvaluada(getAfter(/databases/$(database)/documents/campaigns/$(id)).data);
-      allow delete: if false;
-    }
-    match /campaigns/{doc} {
-      allow read: if true;
-
-      allow update: if (
-                      request.resource.data.diff(resource.data)
-                        .affectedKeys().hasOnly(['stock', 'ultima_operacion'])
-                      && resource.data.stock is int && resource.data.stock > 0
-                      && request.resource.data.stock == resource.data.stock - 1
-                      && request.resource.data.ultima_operacion is string
-                      && operacionNuevaValida(request.resource.data.ultima_operacion, doc)
-                    ) || (
-
-                      esAdmin() && campanaLista(request.resource.data,doc)
-                    );
-
-      allow create: if esAdmin() && campanaLista(request.resource.data,doc);
-      allow delete: if esAdmin();
-    }
-    match /tickets/{id} {
-      allow create: if request.auth != null
-                    && sesionValida(request.resource.data.code, request.resource.data.chofer)
-                    && cajaValida(request.resource.data.negocio)
-                    && campanaVigente(get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data)
-                    && get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.get('tipo_campana','local') == 'local'
-                    && request.resource.data.keys().hasOnly(
-                         ['camp_id','negocio','code','chofer','dev','status',
-                          'lat','lng','acc','dist_m','revisar','fecha',
-                          'comision_centavos','moneda','negocio_nombre'])
-                    && request.resource.data.moneda == 'MXN'
-                    && request.resource.data.comision_centavos is int
-                    && request.resource.data.comision_centavos in [0,2500,4500,8000]
-                    && request.resource.data.comision_centavos == get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.tarifa * 100
-                    && request.resource.data.negocio_nombre == get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.title
-                    && request.resource.data.camp_id is string
-                    && request.resource.data.negocio is string
-                    && request.resource.data.code    is string
-                    && request.resource.data.dev     is string
-                    && (request.resource.data.revisar == null || request.resource.data.revisar in ['sin_ubicacion','gps_impreciso','negocio_sin_ubicacion'])
-                    && request.resource.data.status == 'quemado'
-
-                    && id == request.resource.data.negocio + '_' + request.resource.data.code
-
-                    && exists(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id))
-                    && get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.active == true
-                    && get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.stock is int
-                    && get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.stock > 0
-                    && get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.caja_id == request.resource.data.negocio
-                    && request.resource.data.chofer is string
-                    && request.resource.data.chofer.size() > 0
-                    && request.resource.data.code.size() > 0 && request.resource.data.code.size() <= 128
-                    && request.resource.data.dev.size() > 0 && request.resource.data.dev.size() <= 128
-                    && request.resource.data.fecha == request.time
-                    && getAfter(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.stock
-                       == get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.stock - 1
-                    && getAfter(/databases/$(database)/documents/operaciones_canje/$(getAfter(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data.ultima_operacion)).data.ticket_id == id;
-
-      allow read: if esAdmin();
-      allow update, delete: if false; // Historial de canjes inmutable, también para administración.
-    }
-    function movimientoValido(id) {
-      let d = request.resource.data;
-      let t = get(/databases/$(database)/documents/tickets/$(d.ticket_id)).data;
-      let revision = d.tipo in ['aprobar','rechazar'];
-      return d.keys().hasOnly(['ticket_id','tipo','referencia','importe_centavos','admin_uid','fecha'])
-        && d.ticket_id is string && d.admin_uid == request.auth.uid && d.fecha == request.time
-        && d.referencia is string && d.referencia.size() > 0 && d.referencia.size() <= 200
-        && t.moneda == 'MXN' && t.comision_centavos in [0,2500,4500,8000]
-        && ((revision && t.revisar != null && id == d.ticket_id + '_revision' && d.importe_centavos == 0)
-          || (d.tipo in ['cobro','pago'] && id == d.ticket_id + '_' + d.tipo
-            && d.importe_centavos == t.comision_centavos && t.comision_centavos > 0
-            && (t.revisar == null || get(/databases/$(database)/documents/movimientos_comision/$(d.ticket_id + '_revision')).data.tipo == 'aprobar')));
-    }
-    match /movimientos_comision/{id} {
-      allow read: if esAdmin();
-      allow create: if esAdmin() && movimientoValido(id);
-      allow update, delete: if false;
-    }
-    match /contratos_publicidad/{id} {
-      allow read: if esAdmin();
-      allow create, update: if esAdmin()
-        && request.resource.data.keys().hasOnly(['nombre','importe_centavos','plan','activo'])
-        && request.resource.data.nombre is string && request.resource.data.nombre.size() > 0 && request.resource.data.nombre.size() <= 120
-        && request.resource.data.importe_centavos is int && request.resource.data.importe_centavos >= 0 && request.resource.data.importe_centavos <= 10000000
-        && request.resource.data.plan in ['local','municipal','cortesia']
-        && (request.resource.data.plan != 'cortesia' || request.resource.data.importe_centavos == 0)
-        && request.resource.data.activo is bool;
-      allow delete: if false;
-    }
-    match /pagos_publicidad/{id} {
-      allow read: if esAdmin();
-      allow create: if esAdmin()
-        && request.resource.data.keys().hasOnly(['negocio','periodo','referencia','importe_centavos','nombre','plan','admin_uid','fecha'])
-        && request.resource.data.negocio is string
-        && request.resource.data.periodo.matches('[0-9]{4}-(0[1-9]|1[0-2])')
-        && id == request.resource.data.negocio + '_' + request.resource.data.periodo
-        && request.resource.data.admin_uid == request.auth.uid && request.resource.data.fecha == request.time
-        && request.resource.data.referencia is string && request.resource.data.referencia.size() > 0 && request.resource.data.referencia.size() <= 200
-        && request.resource.data.importe_centavos is int && request.resource.data.importe_centavos > 0
-        && get(/databases/$(database)/documents/contratos_publicidad/$(request.resource.data.negocio)).data.activo == true
-        && request.resource.data.importe_centavos == get(/databases/$(database)/documents/contratos_publicidad/$(request.resource.data.negocio)).data.importe_centavos
-        && request.resource.data.nombre == get(/databases/$(database)/documents/contratos_publicidad/$(request.resource.data.negocio)).data.nombre
-        && request.resource.data.plan == get(/databases/$(database)/documents/contratos_publicidad/$(request.resource.data.negocio)).data.plan;
-      allow update, delete: if false;
-    }
-    match /opiniones/{doc} {
-      allow create: if request.auth != null
-                    && get(/databases/$(database)/documents/tickets/$(doc)).data.code == get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code
-                    && get(/databases/$(database)/documents/tickets/$(doc)).data.camp_id == request.resource.data.camp_id
-                    && get(/databases/$(database)/documents/tickets/$(doc)).data.chofer == request.resource.data.chofer
-                    && request.resource.data.keys().hasOnly(
-                         ['camp_id','negocio','chofer','respetado',
-                          'estrellas','comentario','atendida','fecha'])
-                    && request.resource.data.respetado is bool
-                    && request.resource.data.estrellas is int
-                    && request.resource.data.estrellas >= 0
-                    && request.resource.data.estrellas <= 5
-                    && request.resource.data.comentario is string
-                    && request.resource.data.comentario.size() <= 600
-                    && request.resource.data.camp_id is string
-                    && request.resource.data.negocio is string
-                    && request.resource.data.chofer is string
-                    && request.resource.data.atendida == false
-                    && request.resource.data.fecha == request.time;
-
-      allow read, update, delete: if esAdmin();
-    }
-    match /codigos/{codigo} {
-
-      allow read: if esAdmin();
-
-
-      allow create, delete: if esAdmin();
-      allow update: if esAdmin();
-    }
-    match /bajas/{codigo} {
-      allow read: if true;
+    // ─── PERFIL PÚBLICO DEL CHOFER (SIN LISTADO PÚBLICO) ───
+    // Quien escanea ?c=ANDRES solo puede leer ese documento (get), nunca listar toda la flotilla.
+    match /choferes/{codigo} {
+      allow get: if true;
+      allow list: if esAdmin();
       allow create, update, delete: if esAdmin();
     }
-    match /calco_log/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['codigo','dev','fecha'])
-                    && request.resource.data.codigo is string
-                    && request.resource.data.dev is string;
-      allow read: if esAdmin();
 
-      allow update: if false;
-      allow delete: if esAdmin();
+    // ─── REGISTRO PRIVADO DE CÓDIGOS Y CONTRATOS (SOLO ADMIN) ───
+    match /codigos/{codigo} {
+      allow read, create, update, delete: if esAdmin();
     }
-    match /premios/{id} {
-      allow create: if false; // Premio desactivado también en servidor durante piloto.
-      allow read: if true;
-      allow update: if false;
-      allow delete: if esAdmin();
+
+    // ─── BAJAS INMEDIATAS (bloqueo instantáneo del QR) ───
+    match /bajas/{codigo} {
+      allow get: if true;
+      allow list: if esAdmin();
+      allow create, update, delete: if esAdmin();
     }
-    match /interes/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['giro','dev','fecha'])
-                    && request.resource.data.giro is string
-                    && request.resource.data.giro.size() <= 20
-                    && request.resource.data.dev is string;
+
+    // ─── LLAVES SECRETAS DE AGENDA POR CHOFER (NUNCA PÚBLICAS) ───
+    match /agenda_llaves/{codigo} {
+      allow read, create, update, delete: if esAdmin();
+    }
+
+    // ─── OPERACIONES ATÓMICAS DE AGENDA (AUDITORÍA PRIVADA, INMUTABLE) ───
+    // El chofer envía su llave secreta aquí; nunca se guarda en agenda_dia (público).
+    match /agenda_ops/{opId} {
       allow read: if esAdmin();
-      allow update: if false;
-      allow delete: if esAdmin();
-    }
-    match /click_log/{id} {
       allow create: if request.auth != null
-                    && id == request.resource.data.camp_id + '_' + request.auth.uid + '_' + get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code
-                    && sesionValida(get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code, request.resource.data.chofer)
-                    && campanaVigente(get(/databases/$(database)/documents/campaigns/$(request.resource.data.camp_id)).data)
-                    && request.resource.data.keys().hasAll(['camp_id','chofer','fecha'])
-                    && request.resource.data.keys().hasOnly(['camp_id','chofer','fecha'])
-                    && request.resource.data.camp_id is string
-                    && request.resource.data.chofer is string
-                    && request.resource.data.fecha == request.time;
-      allow read: if esAdmin();
+        && opId.matches('^[A-Za-z0-9_-]{12,64}$')
+        && request.resource.data.keys().hasOnly(['chofer', 'fecha', 'horas', 'llave', 'ts'])
+        && idValido(request.resource.data.chofer)
+        && fechaValida(request.resource.data.fecha)
+        && request.resource.data.horas is list
+        && request.resource.data.horas.size() <= 24
+        && request.resource.data.llave is string
+        && request.resource.data.llave.size() >= 32
+        && request.resource.data.llave.size() <= 128
+        && request.resource.data.ts == request.time
+        && vehiculoValido(request.resource.data.chofer)
+        && exists(/databases/$(database)/documents/agenda_llaves/$(request.resource.data.chofer))
+        && get(/databases/$(database)/documents/agenda_llaves/$(request.resource.data.chofer)).data.llave == request.resource.data.llave;
+      allow update, delete: if false;
+    }
 
-      allow update: if false;
+    // ─── AGENDA PÚBLICA POR DÍA: agenda_dia/{chofer}_{YYYY-MM-DD} ───
+    // El pasajero solo hace get del día que consulta; jamás contiene llaves ni datos privados.
+    match /agenda_dia/{docId} {
+      allow get: if true;
+      allow list: if esAdmin();
+      allow create, update: if esAdmin() || (
+        request.auth != null
+        && request.resource.data.keys().hasOnly(['chofer', 'fecha', 'horas', 'opId', 'updatedAt'])
+        && idValido(request.resource.data.chofer)
+        && fechaValida(request.resource.data.fecha)
+        && docId == request.resource.data.chofer + '_' + request.resource.data.fecha
+        && request.resource.data.horas is list
+        && request.resource.data.horas.size() <= 24
+        && request.resource.data.opId is string
+        && request.resource.data.updatedAt == request.time
+        && !exists(/databases/$(database)/documents/agenda_ops/$(request.resource.data.opId))
+        && getAfter(/databases/$(database)/documents/agenda_ops/$(request.resource.data.opId)).data.chofer == request.resource.data.chofer
+        && getAfter(/databases/$(database)/documents/agenda_ops/$(request.resource.data.opId)).data.fecha == request.resource.data.fecha
+        && getAfter(/databases/$(database)/documents/agenda_ops/$(request.resource.data.opId)).data.horas == request.resource.data.horas
+        && getAfter(/databases/$(database)/documents/agenda_ops/$(request.resource.data.opId)).data.ts == request.time
+      );
       allow delete: if esAdmin();
     }
+
+    // ─── IMAGEN SUPERIOR / PUBLICIDAD GLOBAL (SOLO ADMIN ESCRIBE) ───
+    match /config_global/{docId} {
+      allow get: if true;
+      allow list: if esAdmin();
+      allow create, update, delete: if esAdmin();
+    }
+
+    // ─── MÉTRICAS REALES DE ESCANEOS QR (INMUTABLES, LIGADAS A SESIÓN) ───
     match /scan_log/{id} {
       allow create: if request.auth != null
-                    && id == request.auth.uid + '_' + get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code
-                    && sesionValida(get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code, request.resource.data.chofer)
-                    && request.resource.data.keys().hasAll(['chofer','fecha'])
-                    && request.resource.data.keys().hasOnly(['chofer','fecha'])
-                    && request.resource.data.chofer is string
-                    && request.resource.data.fecha == request.time;
+        && id == request.auth.uid + '_' + get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code
+        && sesionValida(get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code, request.resource.data.chofer)
+        && request.resource.data.keys().hasAll(['chofer', 'fecha'])
+        && request.resource.data.keys().hasOnly(['chofer', 'fecha'])
+        && idValido(request.resource.data.chofer)
+        && request.resource.data.fecha == request.time;
       allow read: if esAdmin();
-
-      allow update: if false;
-      allow delete: if esAdmin();
+      allow update, delete: if false;
     }
+
+    // ─── MÉTRICAS REALES DE ACCIONES DEL PASAJERO (INMUTABLES) ───
+    match /click_log/{id} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll(['accion', 'chofer', 'fecha'])
+        && request.resource.data.keys().hasOnly(['accion', 'chofer', 'fecha'])
+        && request.resource.data.accion in [
+          'copiar_clabe', 'copiar_tarjeta', 'comprobante_wa',
+          'pedir_viaje', 'compartir_viaje', 'ver_catalogo', 'contacto_encavigo'
+        ]
+        && id == request.resource.data.accion + '_' + request.auth.uid + '_' + get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code
+        && sesionValida(get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code, request.resource.data.chofer)
+        && idValido(request.resource.data.chofer)
+        && request.resource.data.fecha == request.time;
+      allow read: if esAdmin();
+      allow update, delete: if false;
+    }
+
+    // ─── OPINIONES DE PASAJEROS (1 POR SESIÓN QR, MODERABLES POR ADMIN) ───
+    match /opiniones/{id} {
+      allow create: if request.auth != null
+        && id == request.auth.uid + '_' + get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code
+        && sesionValida(get(/databases/$(database)/documents/sesiones/$(request.auth.uid)).data.code, request.resource.data.chofer)
+        && request.resource.data.keys().hasOnly(['chofer', 'autor', 'estrellas', 'comentario', 'visible', 'fecha'])
+        && idValido(request.resource.data.chofer)
+        && request.resource.data.autor is string
+        && request.resource.data.autor.size() >= 1 && request.resource.data.autor.size() <= 60
+        && request.resource.data.estrellas is int
+        && request.resource.data.estrellas >= 1 && request.resource.data.estrellas <= 5
+        && request.resource.data.comentario is string
+        && request.resource.data.comentario.size() >= 3 && request.resource.data.comentario.size() <= 300
+        && request.resource.data.visible == true
+        && request.resource.data.fecha == request.time;
+      allow get: if esAdmin() || resource.data.visible == true;
+      allow list: if esAdmin() || (resource.data.visible == true && request.query.limit <= 20);
+      allow update, delete: if esAdmin();
+    }
+
+    // ─── HISTORIAL FINANCIERO DE CHOFERES ($500 INSTALACIÓN / $400 MES) ───
+    // Inmutable: nadie puede alterar ni borrar pagos registrados.
+    match /pagos_choferes/{id} {
+      allow read: if esAdmin();
+      allow create: if esAdmin()
+        && request.resource.data.keys().hasOnly(['chofer', 'titular', 'concepto', 'periodo', 'importe_centavos', 'referencia', 'admin_uid', 'fecha'])
+        && idValido(request.resource.data.chofer)
+        && request.resource.data.titular is string && request.resource.data.titular.size() >= 1 && request.resource.data.titular.size() <= 120
+        && request.resource.data.concepto in ['instalacion', 'negocio_mensual']
+        && request.resource.data.periodo is string && request.resource.data.periodo.size() <= 20
+        && request.resource.data.importe_centavos is int && request.resource.data.importe_centavos > 0 && request.resource.data.importe_centavos <= 10000000
+        && request.resource.data.referencia is string && request.resource.data.referencia.size() >= 1 && request.resource.data.referencia.size() <= 200
+        && request.resource.data.admin_uid == request.auth.uid
+        && request.resource.data.fecha == request.time;
+      allow update, delete: if false;
+    }
+
+    // ─── BLOQUEO TOTAL POR DEFECTO ───
     match /{document=**} {
       allow read, write: if false;
     }

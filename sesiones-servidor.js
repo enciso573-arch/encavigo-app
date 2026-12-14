@@ -14,13 +14,13 @@
             const ref = db.collection('sesiones').doc(uid);
             const snap = await ref.get({ source:'server' });
             const actual = presentar(snap.exists ? snap.data() : null, uid);
-            if (actual && !actual.caducada) return actual;
+            if (actual && !actual.caducada && (!chofer || actual.chofer === chofer)) return actual;
             if (!chofer) return actual;
             const code = codigoNuevo();
             await db.runTransaction(async tx => {
                 const fresco = await tx.get(ref);
                 const sesion = presentar(fresco.exists ? fresco.data() : null, uid);
-                if (sesion && !sesion.caducada) return;
+                if (sesion && !sesion.caducada && sesion.chofer === chofer) return;
                 const issuedAt = marcaServidor();
                 tx.set(ref, { code, chofer, issuedAt, juegoJugado:false });
                 tx.set(db.collection('reservas_codigos').doc(code), { uid, issuedAt });
